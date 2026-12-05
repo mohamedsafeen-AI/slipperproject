@@ -274,9 +274,430 @@
             border-color: #F87171;
             box-shadow: 0 0 16px rgba(248, 113, 113, 0.4), inset 0 0 12px rgba(248, 113, 113, 0.12);
         }
+
+        /* ============================================================
+         *  OWNER-ONLY LIVE UNREAD ORDERS BANNER
+         *  Floating top banner shown ONLY while a valid admin session
+         *  exists. Live count comes from the backend (?action=unreadcount,
+         *  = Orders rows still in status "New Order"). Tap → opens the
+         *  admin dashboard. Never rendered for customers/guests.
+         * ============================================================ */
+        #ownerBanner {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            z-index: 60;               /* above header (z-40), below admin overlay (z-70+) */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #B91C1C 0%, #DC2626 45%, #F97316 100%);
+            color: #FFF7ED;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.2px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            animation: ownerBannerIn 0.35s ease both;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #ownerBanner.hidden { display: none; }
+        @keyframes ownerBannerIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to   { transform: none; opacity: 1; }
+        }
+        #ownerBanner .ob-pulse {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #FDE68A;
+            box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.8);
+            animation: ownerBannerPulse 1.6s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes ownerBannerPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.8); }
+            70%  { box-shadow: 0 0 0 10px rgba(253, 230, 138, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0); }
+        }
+        #ownerBanner .ob-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #B91C1C;
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+        #ownerBanner .ob-action {
+            margin-left: auto;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+        #ownerBanner:active { transform: scale(0.985); }
+
+        /* ============================================================
+         *  OWNER-ONLY UNREAD ORDERS HEADER ICON
+         *  Bell button in the top header — rendered ONLY while a valid
+         *  admin session exists (JS-gated, display:none otherwise). The
+         *  count pill over it = live pending "New Order" rows from the
+         *  backend (?action=unreadcount). Hidden for guests/customers.
+         * ============================================================ */
+        #ownerOrdersBtn {
+            position: relative;
+            display: none;             /* JS flips to inline-flex for the owner only */
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.10);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: #F5D878;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #ownerOrdersBtn:hover {
+            background: rgba(212, 175, 55, 0.20);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+        }
+        #ownerOrdersBtn:active { transform: scale(0.94); }
+        #ownerOrdersBtn .onb-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #DC2626, #F97316);
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 900;
+            line-height: 17px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            animation: onbPop 0.3s ease both;
+        }
+        #ownerOrdersBtn .onb-count.hidden { display: none; }
+        @keyframes onbPop {
+            from { transform: scale(0); }
+            to   { transform: scale(1); }
+        }
+
+        /* ============================================================
+         *  OWNER-ONLY FLOATING ADMIN BELL (FAB)
+         *  WhatsApp-style floating bubble pinned to the bottom-right of
+         *  the storefront. Rendered ONLY while a valid owner session is
+         *  active (JS-gated) — guests never see it. Luxury theme:
+         *  deep burgundy → navy gradient body, gold ring + breathing
+         *  pulse, live red unread count pill. Tap = admin dashboard.
+         *  z-index 55: above header (z-40), below the admin overlay
+         *  (z-70+) — the dashboard always covers it while open.
+         * ============================================================ */
+        #ownerBellFab {
+            position: fixed;
+            right: 16px;
+            bottom: 22px;
+            z-index: 55;
+            display: flex;             /* JS toggles the .hidden class (banner pattern) */
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4C0517 0%, #7F1D1D 52%, #1E2A4A 100%);
+            border: 2px solid rgba(212, 175, 55, 0.65);
+            color: #F5D878;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(76, 5, 23, 0.55),
+                        0 4px 10px rgba(0, 0, 0, 0.45),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            animation: ownerFabIn 0.35s ease both;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #ownerBellFab.hidden { display: none !important; }   /* dashboard-open / guest state */
+        #ownerBellFab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(76, 5, 23, 0.65),
+                        0 0 18px rgba(212, 175, 55, 0.45),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        #ownerBellFab:active { transform: scale(0.92); }
+        /* Breathing gold ring around the bubble */
+        #ownerBellFab::after {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            animation: ownerFabPulse 2.6s ease-out infinite;
+            pointer-events: none;
+        }
+        @keyframes ownerFabPulse {
+            0%   { transform: scale(0.92); opacity: 0.9; }
+            70%  { transform: scale(1.18); opacity: 0; }
+            100% { transform: scale(1.18); opacity: 0; }
+        }
+        @keyframes ownerFabIn {
+            from { transform: translateY(40px) scale(0.4); opacity: 0; }
+            to   { transform: none; opacity: 1; }
+        }
+        #ownerBellFab .obf-count {
+            position: absolute;
+            top: -5px;
+            right: -3px;
+            min-width: 23px;
+            height: 23px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #DC2626, #F97316);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 22px;
+            text-align: center;
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+            animation: onbPop 0.3s ease both;
+        }
+        #ownerBellFab .obf-count.hidden { display: none; }
+
+        /* ============================================================
+         *  FIRST-PAINT OWNER OVERRIDE (IIFE-driven, boot window only)
+         *  The synchronous boot IIFE adds "bf-owner-live" to <html> the
+         *  moment a persisted owner session is verified in storage —
+         *  BEFORE any module, network call or deferred timer. These
+         *  !important rules force-reveal the floating FAB and the header
+         *  bell on the very first paint. The real render path
+         *  (restoreOwnerStateImmediate → updateOwnerBanner) removes the
+         *  class once it has taken over, so dashboard-open hiding etc.
+         *  keeps working normally afterwards.
+         * ============================================================ */
+        html.bf-owner-live #ownerOrdersBtn { display: inline-flex !important; }
+        html.bf-owner-live #ownerBellFab,
+        html.bf-owner-live #ownerBellFab.hidden { display: flex !important; }
+
+        /* ============================================================
+         *  NEW-ORDER LIVE ALERT (dashboard only)
+         *  Prominent luxury card that slides in when a genuinely new
+         *  order arrives from another device WHILE the admin dashboard
+         *  is open. Sits above the dashboard overlay (z-85 > z-70).
+         *  Carries customer name + COD total + quick actions
+         *  (View Order → scroll & highlight the row in the orders list).
+         * ============================================================ */
+        /* PERSISTENT ALERT STACKS — one fixed STACK per payment mode (COD
+         * top-RIGHT, Online Paid top-LEFT — never mixed up). Cards live
+         * INSIDE the stack and NEVER auto-dismiss: each stays until the
+         * owner taps ✕ on that specific card. Newest order sits on TOP. */
+        .noa-stack {
+            position: fixed;
+            top: 84px;
+            z-index: 85;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 350px;
+            max-width: calc(100vw - 32px);
+            max-height: 72vh;
+            overflow-y: auto;
+            pointer-events: none;
+        }
+        .noa-stack.hidden { display: none; }
+        .noa-stack > * { pointer-events: auto; }
+        #newOrderStackCod { right: 16px; }
+        #newOrderStackUpi { left: 16px; }
+        .noa-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #4C0517 0%, #7F1D1D 55%, #1E2A4A 100%);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: #F5D878;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 175, 55, 0.18);
+            animation: noaIn 0.4s ease both;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes noaIn {
+            from { transform: translateY(-24px) scale(0.95); opacity: 0; }
+            to   { transform: none; opacity: 1; }
+        }
+        .noa-card .noa-icon {
+            font-size: 26px;
+            line-height: 1;
+            flex-shrink: 0;
+            animation: noaBell 1.2s ease-in-out infinite;
+            transform-origin: 50% 20%;
+        }
+        @keyframes noaBell {
+            0%, 100% { transform: rotate(0deg); }
+            25%      { transform: rotate(16deg); }
+            75%      { transform: rotate(-14deg); }
+        }
+        .noa-card .noa-title {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #F5D878;
+        }
+        .noa-card .noa-detail {
+            margin-top: 3px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #FFF7ED;
+            line-height: 1.45;
+        }
+        .noa-card .noa-detail .noa-price { color: #6EE7B7; font-weight: 900; }
+        .noa-card .noa-detail .noa-oid {
+            font-family: ui-monospace, monospace;
+            font-size: 10.5px;
+            color: #B9B2AD;
+        }
+        .noa-card .noa-more {
+            font-size: 10px;
+            font-weight: 700;
+            color: #FCD34D;
+            letter-spacing: 0.4px;
+        }
+        .noa-card .noa-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .noa-card .noa-view {
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #D6B574, #B91C1C);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #1A0A10;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .noa-card .noa-view:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
+        .noa-card .noa-view:active { transform: scale(0.95); }
+        .noa-card .noa-dismiss {
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFF7ED;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .noa-card .noa-dismiss:active { transform: scale(0.95); }
+
+        /* MODE VARIANTS — the owner distinguishes COD vs Online Paid at a glance:
+           COD = amber/steel "cash pending on delivery" styling;
+           UPI = emerald/gold "money already received" styling.
+           The UPI card sits lower (top: 268px) so both can show together. */
+        .noa-card.noa-cod {
+            background: linear-gradient(135deg, #78350F 0%, #B45309 55%, #1E2A4A 100%);
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 158, 11, 0.18);
+        }
+        .noa-card.noa-cod .noa-title { color: #FCD34D; }
+        .noa-card.noa-upi {
+            background: linear-gradient(135deg, #064E3B 0%, #059669 55%, #1E2A4A 100%);
+            border-color: rgba(52, 211, 153, 0.55);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(16, 185, 129, 0.25);
+        }
+        .noa-card.noa-upi .noa-title { color: #6EE7B7; }
+        /* The UPI stack sits on the LEFT — the two modes can never mix. */
+
+        /* Mode counter chips (in-card + dashboard strip pills) */
+        .noa-count,
+        .mode-count-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+        .noa-count { margin-top: 8px; }
+        .noa-count.noa-count-cod,
+        .mode-count-pill.pill-cod {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #FCD34D;
+        }
+        .noa-count.noa-count-upi,
+        .mode-count-pill.pill-upi {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #6EE7B7;
+        }
+
+        /* Row highlight flash — the "View Order" quick action scrolls the
+           fresh order into view and blinks its row gold 3 times. */
+        #ordersTableBody tr.new-order-flash { animation: orderFlash 1.6s ease 3; }
+        @keyframes orderFlash {
+            0%, 100% { background: transparent; }
+            40%      { background: rgba(212, 175, 55, 0.30); }
+        }
     </style>
 </head>
 <body class="bg-obsidian text-ivory min-h-screen flex flex-col justify-between selection:bg-gold selection:text-obsidian">
+
+    <!-- OWNER-ONLY LIVE UNREAD ORDERS BANNER: session-gated (JS decides),
+         populated from the backend's real-time unread count. Tap = admin dashboard. -->
+    <div id="ownerBanner" class="hidden" onclick="openAdminDashboard()" role="button"
+         aria-label="Pending orders — open admin dashboard">
+        <span class="ob-pulse" aria-hidden="true"></span>
+        <span>🛒 <span class="ob-count" id="ownerBannerCount">0</span>
+            <span id="ownerBannerLabel">pending order</span></span>
+        <span class="ob-action">VIEW ORDERS →</span>
+    </div>
+
+    <!-- OWNER-ONLY FLOATING ADMIN BELL (FAB): session-gated (JS decides),
+         bottom-right luxury bubble with the live pending-orders count pill.
+         Tap = admin dashboard. Guests and normal users never see it. -->
+    <button id="ownerBellFab" class="hidden" onclick="openAdminDashboard()" role="button"
+        aria-label="Pending orders — open admin dashboard" title="Pending orders">
+        <i class="fa-solid fa-bell" aria-hidden="true"></i>
+        <span id="ownerFabBadge" class="obf-count hidden">0</span>
+    </button>
+
+    <!-- NEW-ORDER PERSISTENT ALERT STACKS — COD (right) vs ONLINE PAID (left).
+         Every genuinely new order adds its OWN card to its mode's stack
+         (newest on TOP). Cards are PERSISTENT: no auto-dismiss — each stays
+         until the owner taps ✕ on THAT card. Populated by announceNewOrders()
+         from syncOrdersFromBackend()'s real-time diff (session-scoped —
+         reloads never re-alert). Unaddressed orders queue up neatly and stay
+         clearly visible; the two stacks sit on opposite screen sides so a
+         pending cash delivery can never be confused with a paid order. -->
+    <div id="newOrderStackCod" class="noa-stack hidden" role="alert" aria-live="assertive"></div>
+
+    <div id="newOrderStackUpi" class="noa-stack hidden" role="alert" aria-live="assertive"></div>
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-luxuryBorder">
@@ -320,6 +741,16 @@
                 <button onclick="openAdminAuthModal()" aria-label="Admin Portal" title="Admin Portal"
                     class="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-full bg-burgundy/40 border border-gold/40 text-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold tracking-widest uppercase transition">
                     <i class="fa-solid fa-lock text-[10px]"></i><span class="hidden xl:inline">Admin Portal</span>
+                </button>
+
+                <!-- OWNER-ONLY UNREAD ORDERS ICON: JS-gated (display:none by
+                     default) — appears only for a live owner session with the
+                     live pending-orders count as its badge pill. Guests and
+                     normal users never see it. Tap = admin dashboard. -->
+                <button id="ownerOrdersBtn" onclick="openAdminDashboard()" role="button"
+                    aria-label="Pending orders — open admin dashboard" title="Pending orders">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="ownerNavBadge" class="onb-count hidden">0</span>
                 </button>
 
                 <button onclick="openCartModal()" aria-label="Open shopping cart" class="relative shrink-0 p-2.5 bg-charcoal border border-luxuryBorder rounded-full hover:border-gold transition text-gold">
@@ -467,6 +898,54 @@
                     <button onclick="sendWhatsAppOrder()" class="gold-btn w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center">
                         <i class="fa-brands fa-whatsapp text-lg mr-2"></i> Confirm & Send WhatsApp Order
                     </button>
+
+                    <!-- ZERO-FEE UPI CHECKOUT: "Pay Now" fires a direct upi://pay
+                         intent to the owner's own UPI ID (pa = OWNER_UPI_ID).
+                         Money moves bank-to-bank directly — no gateway, no
+                         commission, no fee, no QR image needed. The customer's
+                         UPI app (GPay / PhonePe / Paytm) opens with the payee
+                         and EXACT amount pre-filled; afterwards they paste the
+                         UTR / transaction reference to confirm. -->
+                    <button id="upiPayBtn" onclick="openUpiCheckout()"
+                        class="w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center mt-3"
+                        style="background: linear-gradient(135deg, #D4AF37, #B8860B); color: #1A0A10; border: 1px solid rgba(255,255,255,0.3);">
+                        <i class="fa-solid fa-qrcode text-lg mr-2"></i> Pay via UPI — Zero Fee
+                    </button>
+
+                    <div id="upiPayPanel" class="hidden mt-3 rounded-lg border border-luxuryBorder bg-obsidian p-3 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-black uppercase tracking-widest text-gold">UPI Payment</span>
+                            <button onclick="closeUpiCheckout()" aria-label="Back to checkout"
+                                class="text-mutedText hover:text-gold text-lg leading-none"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-[10px] text-mutedText uppercase tracking-wider">Amount to Pay</div>
+                            <div id="upiAmountDisplay" class="font-serif text-2xl font-black text-gold">₹0</div>
+                        </div>
+                        <button id="upiPayNowBtn" onclick="launchUpiIntent()"
+                            class="w-full py-3.5 rounded-lg font-black text-sm uppercase tracking-wider flex items-center justify-center"
+                            style="background: linear-gradient(135deg, #10B981, #059669); color: #ECFDF5; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 8px 20px rgba(16,185,129,0.35);">
+                            <i class="fa-solid fa-bolt text-lg mr-2"></i> Pay Now (<span id="upiPayNowAmount">₹0</span>)
+                        </button>
+                        <p class="text-[10.5px] text-mutedText text-center leading-relaxed">
+                            Tap Pay Now — your UPI app (<span class="text-gold font-bold">GPay / PhonePe / Paytm / any UPI app</span>)
+                            opens with the payee &amp; exact amount pre-filled automatically. After paying, enter the UTR below.
+                        </p>
+                        <div class="text-center text-[10px] text-mutedText">
+                            Paying to <span id="upiPayeeDisplay" class="text-gold font-semibold"></span>
+                        </div>
+                        <div>
+                            <label for="upiUtrInput" class="block text-[11px] text-mutedText mb-1">UTR / Transaction Reference No. <span class="text-gold">*</span></label>
+                            <input type="text" id="upiUtrInput" placeholder="e.g. 402312345678" autocomplete="off"
+                                class="w-full bg-charcoal border border-luxuryBorder rounded text-xs p-2.5 text-ivory focus:border-gold focus:outline-none">
+                            <p class="text-[10px] text-mutedText mt-1">Copy it from your payment app's success screen — we verify before dispatch.</p>
+                        </div>
+                        <button onclick="confirmUpiOrder()"
+                            class="w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center"
+                            style="background: linear-gradient(135deg, #065F46, #10B981); color: #ECFDF5; border: 1px solid rgba(255,255,255,0.25);">
+                            <i class="fa-solid fa-circle-check text-lg mr-2"></i> Confirm Order — Paid via UPI
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -512,6 +991,70 @@
 
     <!-- Application Script -->
     <script>
+        // ================================================================
+        // FIRST-PAINT OWNER RESTORE — SYNCHRONOUS IIFE
+        // Runs the INSTANT this inline script parses: before any product
+        // module, network fetch, deferred boot timer or second-block auth
+        // helper exists. It reads the persisted session DIRECTLY from
+        // storage (sessionStorage → localStorage mirror) and, when a valid
+        // owner session is found:
+        //   1. adds "bf-owner-live" to <html> → the !important CSS override
+        //      force-reveals #ownerBellFab (floating bubble) and
+        //      #ownerOrdersBtn (header bell) on the VERY FIRST PAINT;
+        //   2. pre-fills every unread pill from the cached count
+        //      (bfOwnerUnreadCount written by refreshOwnerUnread()).
+        // So even with slow helper scripts or no network yet, the owner's
+        // floating bubble + header bell NEVER wait for an Admin Dashboard
+        // visit. The real render path removes the boot class once it has
+        // taken over (restoreOwnerStateImmediate).
+        // NOTE: applied to the app's REAL element ids (#ownerBellFab /
+        // #ownerOrdersBtn) — there is no #owner-bell element in this codebase.
+        // ================================================================
+        (function () {
+            try {
+                var raw = null;
+                try { raw = window.sessionStorage.getItem('bfAdminSession'); } catch (e0) { /* storage unavailable */ }
+                if (!raw) {
+                    try { raw = window.localStorage.getItem('bfAdminSession'); } catch (e1) { /* not mirrored */ }
+                }
+                var valid = false;
+                if (raw) {
+                    try {
+                        var s = JSON.parse(raw);
+                        valid = !!(s && s.exp && s.exp > Date.now());
+                    } catch (e2) { valid = false; }
+                }
+                if (!valid) return;   // guest / expired → default CSS keeps everything hidden
+
+                // 1) High-priority reveal override (boot window)
+                try { document.documentElement.classList.add('bf-owner-live'); } catch (e3) { /* html element unavailable */ }
+                // Belt & braces: drop the FAB's markup-level hidden class too
+                try {
+                    var fabEl = document.getElementById('ownerBellFab');
+                    if (fabEl) fabEl.classList.remove('hidden');
+                    var headBtn = document.getElementById('ownerOrdersBtn');
+                    if (headBtn) headBtn.style.display = 'inline-flex';
+                } catch (e3b) { /* DOM fragment timing — override CSS still covers it */ }
+
+                // 2) Cached unread count → pills pre-filled on the first paint
+                try {
+                    var cached = parseInt(window.localStorage.getItem('bfOwnerUnreadCount'), 10) || 0;
+                    if (cached >= 1) {
+                        var nb = document.getElementById('ownerNavBadge');
+                        if (nb) { nb.textContent = String(cached); nb.classList.remove('hidden'); }
+                        var fb = document.getElementById('ownerFabBadge');
+                        if (fb) { fb.textContent = String(cached); fb.classList.remove('hidden'); }
+                        var oc = document.getElementById('ownerBannerCount');
+                        if (oc) oc.textContent = String(cached);
+                        var ol = document.getElementById('ownerBannerLabel');
+                        if (ol) ol.textContent = cached === 1 ? 'pending order' : 'pending orders';
+                        var ob = document.getElementById('ownerBanner');
+                        if (ob) ob.classList.remove('hidden');
+                    }
+                } catch (e4) { /* cache read best-effort */ }
+            } catch (err) { /* NEVER break the storefront boot */ }
+        })();
+
         // Database of Footwear Products
         const PRODUCTS = [
             {
@@ -789,7 +1332,7 @@
         // is set the app transparently falls back to localStorage-only mode —
         // every feature keeps working, dynamic products just stay on this
         // device. Once set, products sync across ALL devices.
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztP81fkIcf7a8MN0WveuNmXUGCiNzRtJVqlJqnMAtcYqmN76s9mbQIHAy4lJJzZml7/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwg-Jc2NNS9_nndxCxaknWta7uHcGNc99pyp1WqpWEcphbawa6YdMpXVTwyxWp8uatS/exec';
 
         function backendEnabled() {
             return typeof APPS_SCRIPT_URL === 'string' && APPS_SCRIPT_URL.indexOf('https://') === 0;
@@ -916,6 +1459,7 @@
                 price: order.price,
                 address: order.address,
                 status: order.status,
+                paymentMode: order.paymentMode || (String(order.id || '').startsWith('UPI-') ? 'UPI' : 'COD'),
                 source: order.source
             });
             const send = () => backendFetch('', {
@@ -925,7 +1469,14 @@
             })
                 .then(r => r.text().then(t => { return { ok: r.ok, body: t }; }))
                 .then(res => {
-                    if (res.ok) { console.log('Order ' + order.id + ' synced to backend — admin push broadcast fired.'); return true; }
+                    if (res.ok) {
+                        console.log('Order ' + order.id + ' synced to backend — admin push broadcast fired.');
+                        // INSTANT LOCAL BRIDGE: the checkout that just posted IS
+                        // this device — if the admin dashboard is open right
+                        // here, catch the new order immediately (no 5s poll wait).
+                        syncOrdersIfDashboardOpen();
+                        return true;
+                    }
                     console.warn('Order ' + order.id + ' rejected by backend:', res.body.slice(0, 120));
                     return false;
                 })
@@ -949,6 +1500,240 @@
             const local = findProductAnywhere(id);
             if (local) return Promise.resolve(local);
             return fetchProductById(id).then(p => p ? mergeBackendProduct(p) : null);
+        }
+
+        // ===== APP ICON BADGE (@capawesome/capacitor-badge) =====
+        // Launcher icon counter for the admin device: +1 for every incoming
+        // order push (app open), cleared when the admin opens the orders
+        // dashboard. Android-only — the plugin is simply absent on web, so
+        // every call no-ops silently there.
+        function badgeReady() {
+            return !!(window.Capacitor && Capacitor.isPluginAvailable('Badge'));
+        }
+        function badgeIncrease() {
+            if (!badgeReady()) return;
+            try { Capacitor.Plugins.Badge.increase(); } catch (err) { /* badge must never break the app */ }
+        }
+        function badgeClear() {
+            if (!badgeReady()) return;
+            try { Capacitor.Plugins.Badge.clear(); } catch (err) { /* silent */ }
+        }
+        function badgeSet(count) {
+            if (!badgeReady()) return;
+            try { Capacitor.Plugins.Badge.set({ count: Math.max(0, parseInt(count) || 0) }); } catch (err) { /* silent */ }
+        }
+
+        // ===== OWNER-ONLY LIVE UNREAD DISPLAY (banner + header icon) =====
+        // Rendered ONLY while a valid admin session exists — customers and
+        // guests never see either. Count = backend's real-time "New Order"
+        // rows (?action=unreadcount).
+        function updateOwnerBanner(count) {
+            const n = Math.max(0, parseInt(count) || 0);
+            window.__ownerUnreadCount = n;   // last known count — closeAdminDashboard() re-renders from it
+            // session re-checked EVERY update — an expired owner session
+            // instantly hides everything, and a successful login brings it
+            // straight back (refreshOwnerUnread() runs after sign-in).
+            // FALLBACK: during a synchronous boot call the second script
+            // block (auth helpers) may not be parsed yet — adminHasValidSession
+            // undefined must NOT flip the owner's bell off. The inline
+            // storage read (same shape the helpers use) covers that window
+            // so the bell survives every render path.
+            const isOwner = typeof adminHasValidSession === 'function'
+                ? adminHasValidSession()
+                : ownerSessionLikelyValid();
+
+            // 1) Floating banner: only when there is something pending
+            const el = document.getElementById('ownerBanner');
+            if (el) {
+                if (isOwner && n >= 1) {
+                    const cEl = document.getElementById('ownerBannerCount');
+                    const lEl = document.getElementById('ownerBannerLabel');
+                    if (cEl) cEl.textContent = String(n);
+                    if (lEl) lEl.textContent = n === 1 ? 'pending order' : 'pending orders';
+                    if (el.classList.contains('hidden')) {
+                        el.classList.remove('hidden');   // re-triggers the slide-in animation
+                    }
+                } else {
+                    el.classList.add('hidden');
+                }
+            }
+
+            // 2) Header bell icon: visible for the owner at ANY count (its
+            //    badge pill appears only when there are unread orders)
+            const btn = document.getElementById('ownerOrdersBtn');
+            if (btn) {
+                if (isOwner) {
+                    btn.style.display = 'inline-flex';
+                    const pill = document.getElementById('ownerNavBadge');
+                    if (pill) {
+                        if (n >= 1) {
+                            pill.textContent = String(n);
+                            pill.classList.remove('hidden');
+                        } else {
+                            pill.classList.add('hidden');
+                        }
+                    }
+                } else {
+                    btn.style.display = 'none';
+                    const pill = document.getElementById('ownerNavBadge');
+                    if (pill) pill.classList.add('hidden');
+                }
+            }
+
+            // 3) Floating admin bell FAB (bottom-right): mirrors the header
+            //    bell exactly — owner sees it at ANY count, the red pill only
+            //    when there is something pending. One render path for every
+            //    surface, so header bell, banner and FAB can never disagree.
+            const fab = document.getElementById('ownerBellFab');
+            if (fab) {
+                if (isOwner) {
+                    fab.classList.remove('hidden');   // CSS rules flip display to flex
+                    const fpill = document.getElementById('ownerFabBadge');
+                    if (fpill) {
+                        if (n >= 1) {
+                            fpill.textContent = String(n);
+                            fpill.classList.remove('hidden');
+                        } else {
+                            fpill.classList.add('hidden');
+                        }
+                    }
+                } else {
+                    fab.classList.add('hidden');
+                    const fpill = document.getElementById('ownerFabBadge');
+                    if (fpill) fpill.classList.add('hidden');
+                }
+            }
+        }
+
+        // INLINE OWNER-SESSION READ (block-local, no cross-block dependency):
+        // reads the persisted session DIRECTLY from sessionStorage → the
+        // localStorage mirror and checks only the expiry. Used when the
+        // second script block's auth helpers are not parsed yet (synchronous
+        // boot moment) — the bell must never flicker off in that window.
+        function ownerSessionLikelyValid() {
+            try {
+                let raw = null;
+                try { raw = sessionStorage.getItem('bfAdminSession'); } catch (err) { /* storage unavailable */ }
+                if (!raw) {
+                    try { raw = localStorage.getItem('bfAdminSession'); } catch (err2) { /* not mirrored */ }
+                }
+                if (!raw) return false;
+                const s = JSON.parse(raw);
+                return !!(s && s.exp && s.exp > Date.now());
+            } catch (err) {
+                return false;
+            }
+        }
+
+        // OWNER-ONLY LIVE UNREAD REFRESH — one backend call updates BOTH the
+        // floating banner (session-gated) and the launcher badge. Pushes that
+        // arrive while the app is closed can't run JS, so this also runs on
+        // boot / resume — no reliance on (often broken) launcher badges.
+        function refreshOwnerUnread() {
+            if (!backendEnabled()) return Promise.resolve(false);
+            return backendFetch('?action=unreadcount')
+                .then(r => r.json())
+                .then(j => {
+                    if (!j || j.count == null) return false;
+                    const n = Math.max(0, parseInt(j.count, 10) || 0);
+                    // Persist the LAST REAL count — the boot IIFE reads this so
+                    // the next launch paints the pill before any network runs.
+                    try { localStorage.setItem('bfOwnerUnreadCount', String(n)); } catch (err) { /* best-effort */ }
+                    updateOwnerBanner(n);   // floating banner + FAB (owner-only)
+                    badgeSet(n);            // launcher badge (silent no-op on web)
+                    return true;
+                })
+                .catch(() => false);   // offline → keep the last values as-is
+        }
+        // Kept for the existing push/resume hooks — same pipeline, new name.
+        function syncBadgeFromBackend() { return refreshOwnerUnread(); }
+
+        // INSTANT ORDERS CATCH-UP — fires ONLY when the admin dashboard is
+        // actually on screen. Used by every "something just happened" hook:
+        // app resume (foreground), visibilitychange, a successful checkout
+        // post, and an incoming FCM new-order push. The dashboard then sees
+        // the fresh order within ~1 second instead of waiting for a poll.
+        // Guarded typeof: syncOrdersFromBackend lives in the second script
+        // block, which may not be parsed during early boot calls.
+        function syncOrdersIfDashboardOpen() {
+            try {
+                const dash = document.getElementById('adminDashboard');
+                if (dash && !dash.classList.contains('hidden') && typeof syncOrdersFromBackend === 'function') {
+                    syncOrdersFromBackend();
+                    return true;
+                }
+            } catch (err) { /* best-effort catch-up */ }
+            return false;
+        }
+
+        // Boot/live wiring for the owner unread display (floating banner +
+        // header bell icon + launcher badge). Runs on EVERY platform — the
+        // header icon must also work on the web storefront, not only in the
+        // APK, so this is deliberately OUTSIDE initPushNotifications().
+        function initOwnerUnread() {
+            // First pull immediately. If the network wasn't ready yet (APK
+            // cold start, radio wake-up) the boot fetch can fail silently —
+            // ONE delayed retry rescues it so the pill/count still lands
+            // right on the home page without a dashboard round trip.
+            refreshOwnerUnread().then(ok => {
+                if (!ok) setTimeout(refreshOwnerUnread, 2500);
+            });
+            if (!window.__ownerUnreadTimer) {
+                window.__ownerUnreadTimer = setInterval(refreshOwnerUnread, 60000);
+            }
+            try {
+                if (window.Capacitor && Capacitor.isPluginAvailable('App')) {
+                    Capacitor.Plugins.App.addListener('appStateChange', s => {
+                        if (s && s.isActive) {
+                            refreshOwnerUnread();
+                            syncOrdersIfDashboardOpen();   // instant order catch-up on app resume
+                        }
+                    });
+                } else {
+                    document.addEventListener('visibilitychange', () => {
+                        if (!document.hidden) {
+                            refreshOwnerUnread();
+                            syncOrdersIfDashboardOpen();   // tab/web foreground catch-up
+                        }
+                    });
+                }
+            } catch (err) { /* best-effort — pushes still update the display */ }
+        }
+
+        // INSTANT OWNER STATE RESTORE AT BOOT — runs SYNCHRONOUSLY as the
+        // very first statement of bootStorefront(), before any navigation or
+        // other boot step. Everything here lives in THIS script block (no
+        // dependency on the second block's auth helpers), so an owner with a
+        // valid persisted session sees the header bell the moment the first
+        // paint settles — no Admin Dashboard round trip, no timer wait, and
+        // no earlier boot step can throw past it. The unread count fetch also
+        // fires right away so the pill lands on the home page; the deferred
+        // autoCheckOwnerSession() backup then re-verifies with the real
+        // helpers once block #2 parses.
+        function restoreOwnerStateImmediate() {
+            const valid = ownerSessionLikelyValid();
+            try {
+                const btn = document.getElementById('ownerOrdersBtn');
+                if (btn) btn.style.display = valid ? 'inline-flex' : 'none';
+                const fab = document.getElementById('ownerBellFab');
+                if (fab) {
+                    if (valid) fab.classList.remove('hidden');   // floating bell with the first paint
+                    else fab.classList.add('hidden');
+                }
+                // Real render path has taken over → retire the IIFE's
+                // !important boot override (dashboard-open hiding etc.
+                // must keep working normally from here on).
+                try { document.documentElement.classList.remove('bf-owner-live'); } catch (err) { /* stub env */ }
+                if (!valid) {
+                    const pill = document.getElementById('ownerNavBadge');
+                    if (pill) pill.classList.add('hidden');
+                    const fpill = document.getElementById('ownerFabBadge');
+                    if (fpill) fpill.classList.add('hidden');
+                    const banner = document.getElementById('ownerBanner');
+                    if (banner) banner.classList.add('hidden');
+                }
+            } catch (err) { /* DOM fragment not ready — deferred backup covers it */ }
+            if (valid) refreshOwnerUnread();   // pill + banner + FAB + launcher badge, home page-இலேயே
         }
 
         // ===== PUSH NOTIFICATIONS (FCM via @capacitor/push-notifications) =====
@@ -1006,14 +1791,32 @@
                     console.warn('FCM registration failed:', err);
                 });
 
-                // App is OPEN when the push arrives → in-app toast
+                // App is OPEN when the push arrives → in-app toast + badge.
+                // The backend sends the exact unread-order count in data.badge
+                // (data.badge + android.notification.notificationCount) —
+                // badgeSet with the true total beats blind +1 increments
+                // (missed pushes can no longer drift the counter).
                 PushPlugin.addListener('pushNotificationReceived', notification => {
+                    const b = notification && notification.data ? parseInt(notification.data.badge, 10) : NaN;
+                    if (!isNaN(b) && b >= 0) {
+                        badgeSet(b);              // launcher badge = backend's exact total
+                        updateOwnerBanner(b);     // floating banner = same true count
+                    } else {
+                        badgeIncrease();          // fallback for pushes without a badge field
+                        refreshOwnerUnread();     // pull the authoritative count for the banner
+                    }
+                    // FCM PUSH BRIDGE: this IS a new-order broadcast from the
+                    // backend — if the dashboard is open, pull the fresh order
+                    // list right now (seconds, not one poll cycle).
+                    syncOrdersIfDashboardOpen();
                     if (notification) {
                         showToast(((notification.title || 'New update') + (notification.body ? ' — ' + notification.body : '')).slice(0, 90));
                     }
                 });
 
-                // User TAPPED the notification (app cold or warm start)
+                // User TAPPED the notification (app cold or warm start).
+                // data.product opens the exact product; data.order jumps to the
+                // admin orders view (which then clears the badge).
                 PushPlugin.addListener('pushNotificationActionPerformed', action => {
                     const data = action && action.notification && action.notification.data;
                     const pid = data && (data.product || data.productId);
@@ -1025,8 +1828,15 @@
                                 setTimeout(() => openProductModal(pid), 350);
                             }
                         });
+                    } else if (data && data.order && adminHasValidSession && adminHasValidSession()) {
+                        setTimeout(() => openAdminDashboard(), 350);   // orders screen → badge cleared there
                     }
                 });
+
+                // Refresh points now live in initOwnerUnread() (boot + resume
+                // + 60s poll) — called from bootStorefront on every platform,
+                // so the header icon works on web too. Push arrival updates
+                // the display directly through the listener above.
             } catch (err) { /* plugin bridge not ready — push stays off */ }
         }
 
@@ -2767,6 +3577,9 @@
 
         function closeCartModal() {
             document.getElementById('cartModal').classList.add('hidden');
+            // Reset any half-open UPI payment panel (stale QR/UTR must never
+            // leak into the next checkout session).
+            try { closeUpiCheckout(); } catch (err) { /* not defined yet — early boot */ }
         }
 
         // ===== Footer Customer-Service helpers =====
@@ -2857,6 +3670,7 @@
                 price: `₹${totalCost.toLocaleString('en-IN')}`,
                 address: address,
                 status: 'New Order',
+                paymentMode: 'COD',
                 notes: `Auto-registered from website cart on ${new Date().toLocaleDateString('en-IN')} — order sent via WhatsApp checkout.`,
                 source: 'store'
             };
@@ -2911,6 +3725,187 @@
             window.open(`https://wa.me/919384798122?text=${encodedText}`, '_blank');
         }
 
+        // ============================================================
+        //  ZERO-FEE DYNAMIC UPI INTENT QR CHECKOUT
+        //  Draws a live UPI QR from the cart grand total + the owner's
+        //  own UPI ID (pa=OWNER_UPI_ID) so money moves bank-to-bank
+        //  directly — no gateway, no commission, ZERO fee. The customer
+        //  scans (amount auto-pre-filled by the intent params), pays,
+        //  enters the UTR / transaction reference and confirms; the
+        //  order + payment reference land in the Google Sheets backend
+        //  and fire the instant admin notification chain.
+        // ============================================================
+
+        // OWNER UPI ID — payments go DIRECTLY to this account (zero commission).
+        // Runtime override still available: localStorage.setItem('bfUpiId', '...')
+        const OWNER_UPI_ID = 'mohamedsafeen590@okaxis';
+        const OWNER_UPI_NAME = 'BASIC FOOTGEAR';
+
+        function getOwnerUpiId() {
+            try { const o = localStorage.getItem('bfUpiId'); if (o && o.trim()) return o.trim(); } catch (err) { /* default below */ }
+            return OWNER_UPI_ID;
+        }
+
+        // Cart grand total — the exact amount encoded into the QR/intent
+        // (mirrors sendWhatsAppOrder's totalCost computation).
+        function cartGrandTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        // UPI intent URI — GPay/PhonePe/Paytm pre-fill the payee name,
+        // amount and note from these standard params. am/toFixed(2) avoids
+        // floating-point artifacts (e.g. 499.99999999).
+        function buildUpiIntentUri(orderId, amount) {
+            const pa = getOwnerUpiId();
+            const tn = 'BASIC FOOTGEAR order ' + orderId;
+            return 'upi://pay?pa=' + encodeURIComponent(pa) +
+                '&pn=' + encodeURIComponent(OWNER_UPI_NAME) +
+                '&am=' + amount.toFixed(2) +
+                '&cu=INR' +
+                '&tn=' + encodeURIComponent(tn);
+        }
+
+        // DIRECT UPI INTENT LAUNCH — fires upi://pay?... via window.location
+        // so the customer's phone opens their UPI app (GPay / PhonePe / Paytm)
+        // with the payee and EXACT amount pre-filled. No QR image needed —
+        // same-device checkout is the dominant mobile path anyway.
+        // Wrapped in try/catch: a blocked scheme must never break checkout —
+        // the toast tells the customer to retry, and the order can still be
+        // confirmed from the panel.
+        function launchUpiIntent() {
+            const pending = window.__upiPending;
+            if (!pending || !pending.orderId) {
+                showToast('Payment session expired — tap "Pay via UPI" again.');
+                return;
+            }
+            try {
+                const uri = buildUpiIntentUri(pending.orderId, pending.total);
+                window.location.href = uri;
+                showToast('Opening your UPI app — ₹' + pending.total.toLocaleString('en-IN') + ' pre-filled. Copy the UTR after paying.');
+            } catch (err) {
+                showToast('Could not open the UPI app — please try the Pay Now button once more.');
+            }
+        }
+
+        // Shared validation gate — same 3 required fields as the COD flow,
+        // same red-border feedback pattern.
+        function validateCheckoutFields() {
+            const nameInput = document.getElementById('cartCustomerName');
+            const phoneInput = document.getElementById('cartCustomerPhone');
+            const addressInput = document.getElementById('deliveryAddress');
+            const custName = nameInput.value.trim();
+            const custPhone = phoneInput.value.trim();
+            const address = addressInput.value.trim();
+            [nameInput, phoneInput, addressInput].forEach(el => el.classList.remove('border-red-500'));
+            if (!custName || !custPhone || !address) {
+                [nameInput, phoneInput, addressInput].forEach(el => { if (!el.value.trim()) el.classList.add('border-red-500'); });
+                showToast('Please fill in your Name, WhatsApp Number and Delivery Address to continue.');
+                return null;
+            }
+            return { custName, custPhone, address };
+        }
+
+        // OPEN: validate → reserve the order id → render QR + amount + intent link
+        function openUpiCheckout() {
+            if (cart.length === 0) { showToast('Your cart is empty — add footwear first.'); return; }
+            const fields = validateCheckoutFields();
+            if (!fields) return;
+
+            const total = cartGrandTotal();
+            if (!(total > 0)) { showToast('Cart total is zero — add items before paying.'); return; }
+
+            // Reserve a unique UPI-XXXX order id BEFORE payment so the QR note
+            // and the final order share the same reference.
+            let orderId = `UPI-${Math.floor(1000 + Math.random() * 9000)}`;
+            while (ordersData.some(o => o.id === orderId)) {
+                orderId = `UPI-${Math.floor(1000 + Math.random() * 9000)}`;
+            }
+            window.__upiPending = { orderId, total };
+
+            // Render the panel
+            document.getElementById('upiAmountDisplay').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('upiPayNowAmount').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('upiPayeeDisplay').textContent =
+                OWNER_UPI_NAME + ' (' + getOwnerUpiId() + ')';
+            // Reset any stale UTR from a previous attempt
+            const utrInput = document.getElementById('upiUtrInput');
+            utrInput.value = '';
+            utrInput.classList.remove('border-red-500');
+            document.getElementById('upiPayPanel').classList.remove('hidden');
+            document.getElementById('upiPayBtn').classList.add('hidden');
+            document.getElementById('upiPayPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast('Order ' + orderId + ' reserved — tap Pay Now to pay ₹' + total.toLocaleString('en-IN') + '.');
+        }
+
+        // BACK/CLOSE: hide the panel, restore the pay button, drop the reservation
+        function closeUpiCheckout() {
+            try {
+                document.getElementById('upiPayPanel').classList.add('hidden');
+                document.getElementById('upiPayBtn').classList.remove('hidden');
+                document.getElementById('upiUtrInput').classList.remove('border-red-500');
+                window.__upiPending = null;
+            } catch (err) { /* panel stubs absent in some contexts — best effort */ }
+        }
+
+        // CONFIRM: validate UTR → register the order (paymentMode UPI + reference)
+        // → backend post (push + Telegram + badge) → clear cart → close everything.
+        function confirmUpiOrder() {
+            const pending = window.__upiPending;
+            if (!pending || !pending.orderId) { showToast('Payment session expired — tap "Pay via UPI QR" again.'); return; }
+            const utrInput = document.getElementById('upiUtrInput');
+            const utr = utrInput.value.trim();
+            utrInput.classList.remove('border-red-500');
+            if (!/^[A-Za-z0-9]{6,22}$/.test(utr)) {
+                utrInput.classList.add('border-red-500');
+                showToast('Please enter the UTR / reference number from your UPI app (6–22 letters/digits).');
+                return;
+            }
+
+            const nameInput = document.getElementById('cartCustomerName');
+            const phoneInput = document.getElementById('cartCustomerPhone');
+            const addressInput = document.getElementById('deliveryAddress');
+            const custName = nameInput.value.trim();
+            let digits = phoneInput.value.trim().replace(/\D/g, '');
+            if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
+            if (digits.length > 10 && digits.startsWith('0')) digits = digits.slice(1);
+            const address = addressInput.value.trim();
+
+            const itemsText = cart.map(item => `${item.name} (${item.id}) x ${item.qty}`).join(', ');
+            const sizesText = [...new Set(cart.map(i => i.pickedSize ? `UK ${i.pickedSize}` : null).filter(Boolean))].join(', ') || '—';
+            const colorsText = [...new Set(cart.map(i => i.pickedColor).filter(Boolean))].join(', ') || '—';
+
+            const newOrder = {
+                id: pending.orderId,
+                name: custName,
+                mobile: digits,
+                items: itemsText,
+                size: sizesText,
+                color: colorsText,
+                price: `₹${pending.total.toLocaleString('en-IN')}`,
+                address: address,
+                status: 'New Order',
+                paymentMode: 'UPI',
+                utr: utr,
+                notes: `UPI pre-paid order — amount ₹${pending.total.toLocaleString('en-IN')} paid to ${getOwnerUpiId()} — UTR: ${utr} — verify in your bank statement before dispatch.`,
+                source: 'store'
+            };
+            ordersData.unshift(newOrder);
+            saveOrdersData();
+            renderOrdersTable(ordersData);
+            updateKPIs();
+            postOrderToBackend(newOrder);   // → FCM push + Telegram + badge + live dashboard bridge
+
+            // Paid order confirmed → cart is consumed (COD/WhatsApp flow keeps
+            // its cart by design; only the pre-paid UPI flow clears it).
+            cart.length = 0;
+            saveCart();
+            updateCartUI();
+
+            closeUpiCheckout();
+            closeCartModal();
+            showToast(`✅ Order ${pending.orderId} confirmed! We'll verify UTR ${utr} and dispatch shortly.`);
+        }
+
         // Search Trigger
         function handleSearch(e) {
             const query = e.target.value.toLowerCase().trim();
@@ -2943,6 +3938,12 @@
         // gives us the same guaranteed-complete DOM (all sections parsed) without
         // waiting on any network resources.
         function bootStorefront() {
+            // OWNER FIRST — before ANY other boot step. A valid persisted
+            // session flips the header bell SYNCHRONOUSLY right here (block-
+            // local storage read, no helper dependency), so it renders with
+            // the first home-page paint. No later step can throw past it.
+            restoreOwnerStateImmediate();
+
             loadCart();
             updateCartUI();
             navigateTo('home');
@@ -2992,6 +3993,35 @@
             // PUSH NOTIFICATIONS (Android app only): permission → FCM register
             // → token synced to the backend → push tap opens the exact product.
             initPushNotifications();
+
+            // OWNER UNREAD DISPLAY (web AND Android): header bell icon +
+            // floating banner + launcher badge, fed by ?action=unreadcount.
+            // restoreOwnerStateImmediate() ALREADY flipped the bell and
+            // started the unread fetch above (synchronous, block-local).
+            // This deferred autoCheckOwnerSession() is the safety net: once
+            // the second script block parses, the REAL auth helpers re-
+            // verify the session (expired sessions hide instantly) and
+            // refresh the exact unread count.
+            // DEFERRED one tick (arrow — identifier too!): the session/auth
+            // helpers live in the second script block, which finishes parsing
+            // only after this boot call — a tick later they are all global
+            // and safe to call. typeof guard: even if block #2 somehow never
+            // parses, the deferred tick must not throw.
+            setTimeout(() => { if (typeof autoCheckOwnerSession === 'function') autoCheckOwnerSession(); }, 0);
+            initOwnerUnread();
+
+            // SMART ROLE-BASED LAUNCH ROUTING (web AND Android): after the
+            // storefront home page has painted behind it, a valid owner
+            // session slides the Admin Dashboard (orders view) straight in —
+            // live incoming orders visible instantly on the owner's phone.
+            // Guests/customers: no session → no-op, plain storefront launch.
+            // Deep-link launches SKIP routing (a tapped product link must
+            // always show that product, even on the owner's phone).
+            // DEFERRED + guarded like the call above: routeOwnerLaunch lives
+            // in the second script block and re-verifies the session itself.
+            if (!deepId) {
+                setTimeout(() => { if (typeof routeOwnerLaunch === 'function') routeOwnerLaunch(); }, 0);
+            }
         }
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', bootStorefront);
@@ -3023,6 +4053,14 @@
                         || u.searchParams.get('id');
                 }
                 if (!pid) return;
+                // OWNER ROUTING HANDOVER: if the role-based launch routing
+                // already slid the dashboard in (owner's phone, cold-start
+                // product link), close it first — the tapped link must show
+                // THAT product on the storefront, not fight with the overlay.
+                try {
+                    const dash = document.getElementById('adminDashboard');
+                    if (dash && !dash.classList.contains('hidden')) closeAdminDashboard();
+                } catch (err) { /* dashboard not in DOM yet — nothing to hand over */ }
                 resolveProductWithBackend(pid).then(p => {
                     if (!p) {
                         // Unknown EVERYWHERE — local storage AND the backend
@@ -3123,6 +4161,16 @@
                         class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-burgundy/60 hover:bg-gold border border-gold/40 text-gold hover:text-obsidian text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md">
                         <i class="fa-solid fa-arrow-left"></i> Close
                     </button>
+
+                    <!-- VIEW STOREFRONT TOGGLE: seamless switch to the customer
+                         shopping view without ending the owner session — the
+                         floating bell FAB + header bell stay live while
+                         browsing as a customer, so not a single order is
+                         missed. Session stays untouched. -->
+                    <button onclick="closeAdminDashboard()" title="View Storefront (session stays active)"
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500 border border-emerald-400/40 text-emerald-300 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md">
+                        <i class="fa-solid fa-store"></i> View Storefront
+                    </button>
                 </div>
             </div>
         </header>
@@ -3131,6 +4179,20 @@
         <!-- pb-28 (mobile) keeps scrollable dashboard content clear of the fixed
              "Close Dashboard · Return to Store" pill that floats bottom-right -->
         <main class="max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 pb-28 lg:pb-6 flex-grow space-y-6">
+
+            <!-- LIVE MODE COUNTERS: COD vs Online Paid, tallied in real-time
+                 from ordersData (status "New Order" grouped by payment mode).
+                 Updated by updateModeCounters() on every sync / render. -->
+            <section class="flex flex-wrap items-center gap-3">
+                <span class="mode-count-pill pill-cod">
+                    <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+                    COD Orders Pending: <span id="codPendingCount">0</span>
+                </span>
+                <span class="mode-count-pill pill-upi">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    Paid Online Orders: <span id="upiPendingCount">0</span>
+                </span>
+            </section>
 
             <!-- ANALYTICS KPI OVERVIEW CARDS (COD Specific) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
@@ -3636,10 +4698,317 @@
             { id: "INQ-203", name: "Siddiq Buhari", mobile: "9655123456", email: "buhari@gmail.com", msg: "Can I collect Cash on Delivery directly at your Kayalpattinam store?", time: "3 hours ago" }
         ];
 
+        // BACKEND → DASHBOARD ORDER SYNC — THE FIX for "orders not showing":
+        // the Google Sheet is the source of truth for orders placed from ANY
+        // device (customer phone, WhatsApp checkout, another admin device).
+        // The local 'orders' key only mirrors THIS device, so it must never be
+        // the only source. Merges the backend list into ordersData (upsert by
+        // id; backend wins for shared fields — its status can have changed
+        // remotely), keeps local-only rows (offline checkouts whose retry
+        // POST has not landed yet), then re-renders instantly.
+        function syncOrdersFromBackend() {
+            if (!backendEnabled()) return Promise.resolve(false);
+            return backendFetch('?action=orders')
+                .then(r => r.json())
+                .then(list => {
+                    if (!Array.isArray(list)) return false;
+                    let changed = false;
+                    const fresh = [];   // genuinely NEW arrivals this pass (alert-worthy)
+                    // BASELINE FLAG captured BEFORE the loop: the very first
+                    // sync of a session (Set empty) must stay silent even for
+                    // its own ids — otherwise the 2nd id of the first pass
+                    // would be misread as "fresh" (size already grew by 1).
+                    const isBaseline = !window.__seenBackendIds || window.__seenBackendIds.size === 0;
+                    list.forEach(b => {
+                        if (!b || !b.id) return;
+                        const norm = {
+                            id: String(b.id), name: String(b.name || ''), mobile: String(b.mobile || ''),
+                            items: String(b.items || ''), size: String(b.size || ''), color: String(b.color || ''),
+                            price: b.price != null ? b.price : '', address: String(b.address || ''),
+                            status: String(b.status || 'New Order'), source: String(b.source || 'store'),
+                            paymentMode: String(b.paymentMode || '')
+                        };
+                        const i = ordersData.findIndex(o => String(o.id) === norm.id);
+                        if (i === -1) { ordersData.unshift(norm); changed = true; }
+                        else {
+                            const local = ordersData[i];
+                            ['name', 'mobile', 'items', 'size', 'color', 'price', 'address', 'status', 'source', 'paymentMode'].forEach(k => {
+                                if (String(local[k]) !== String(norm[k])) { local[k] = norm[k]; changed = true; }
+                            });
+                        }
+                        // LIVE DIFF: session-scoped Set of every order id this
+                        // backend pass has ever returned. First sync (or first
+                        // sync after a page reload) only BASELINES silently —
+                        // existing orders never re-alert. After that, any id
+                        // the Set has not seen = a brand-new order that arrived
+                        // from another device WHILE this session is live.
+                        if (!window.__seenBackendIds) window.__seenBackendIds = new Set();
+                        if (!window.__seenBackendIds.has(norm.id)) {
+                            if (!isBaseline) fresh.push(norm);
+                            window.__seenBackendIds.add(norm.id);
+                        }
+                    });
+                    if (changed) {
+                        saveOrdersData();
+                        renderOrdersTable(ordersData);
+                        updateKPIs();
+                    }
+                    if (fresh.length) announceNewOrders(fresh);
+                    return true;
+                })
+                .catch(() => false);   // offline → local copy keeps working
+        }
+
+        // ===== NEW-ORDER LIVE ALERTS (COD vs ONLINE PAID — dual popup + chime) =====
+        // Fired ONLY from syncOrdersFromBackend()'s session diff, and ONLY
+        // while the admin dashboard is actually on screen. Incoming fresh
+        // orders are grouped by PAYMENT MODE: COD orders slide in on the
+        // amber "cash pending" card, UPI-paid orders on the emerald "money
+        // already received" card — each with its own live pending counter
+        // and its own chime, so the owner tells them apart AT A GLANCE and
+        // BY EAR. In-memory state only → a page reload re-baselines
+        // silently, so there are NEVER duplicate alerts.
+
+        // PAYMENT-MODE RESOLVER: the explicit paymentMode field wins;
+        // the UPI- order-id prefix is the fallback for rows saved before
+        // the mode column existed. Everything else is classic COD.
+        function orderModeOf(o) {
+            if (o && o.paymentMode === 'UPI') return 'UPI';
+            if (o && String(o.id || '').startsWith('UPI-')) return 'UPI';
+            return 'COD';
+        }
+
+        // PERSISTENT ALERT QUEUE — each incoming order gets its OWN card in
+        // its mode's stack (COD top-right, Online Paid top-LEFT; never mixed).
+        // Cards NEVER auto-dismiss: a card stays until the owner taps ✕ on
+        // THAT card. Unaddressed orders stack up newest-on-top and stay
+        // clearly visible across dashboard open/close cycles.
+        window.__alertQueue = { cod: [], upi: [] };   // order ids per mode, newest first
+        window.__alertOrders = {};                    // id → order snapshot (for rendering)
+
+        function announceNewOrders(fresh) {
+            try {
+                if (!fresh || !fresh.length) return;
+                const dash = document.getElementById('adminDashboard');
+                const dashOpen = dash && !dash.classList.contains('hidden');
+                // Split the arrivals into the two distinct stacks. Queueing
+                // happens EVEN when the dashboard is closed — the cards
+                // patiently wait and show the moment it's opened again.
+                const codFresh = fresh.filter(o => orderModeOf(o) === 'COD');
+                const upiFresh = fresh.filter(o => orderModeOf(o) === 'UPI');
+                // fresh is newest-first; iterate REVERSED so each unshift
+                // leaves the newest order at the TOP of the stack.
+                codFresh.slice().reverse().forEach(o => queueAlertCard('cod', o));
+                upiFresh.slice().reverse().forEach(o => queueAlertCard('upi', o));
+                if (dashOpen) {
+                    if (codFresh.length) playOrderChime();     // cash-on-delivery tone
+                    if (upiFresh.length) playUpiChime();       // distinct "payment received" tone
+                }
+                updateModeCounters();
+            } catch (err) { /* the alert must never break the sync */ }
+        }
+
+        // QUEUE one order's persistent card (deduped by order id).
+        function queueAlertCard(mode, order) {
+            const key = mode === 'cod' ? 'cod' : 'upi';
+            const oid = String(order.id || '');
+            if (!oid) return;
+            if (!window.__alertQueue[key]) window.__alertQueue[key] = [];
+            if (window.__alertQueue[key].indexOf(oid) === -1) window.__alertQueue[key].unshift(oid);
+            window.__alertOrders[oid] = order;
+            renderAlertStacks();
+        }
+
+        // RENDER both stacks from the queue — newest on TOP, each card with
+        // its own live counter chip + per-card Dismiss (✕) button. Stacks are
+        // hidden while the dashboard is closed (cards persist in the queue).
+        function renderAlertStacks() {
+            try {
+                const dash = document.getElementById('adminDashboard');
+                const dashOpen = dash && !dash.classList.contains('hidden');
+                ['cod', 'upi'].forEach(mode => {
+                    const stack = document.getElementById(mode === 'cod' ? 'newOrderStackCod' : 'newOrderStackUpi');
+                    if (!stack) return;
+                    const isCod = mode === 'cod';
+                    const ids = window.__alertQueue[mode] || [];
+                    stack.innerHTML = ids.map(oid => {
+                        const o = window.__alertOrders[oid] || {};
+                        return '<div class="noa-card noa-' + mode + '" id="noa-card-' + bfEsc(oid) + '">' +
+                            '<span class="noa-icon" aria-hidden="true">' + (isCod ? '💵' : '💰') + '</span>' +
+                            '<div class="min-w-0">' +
+                                '<div class="noa-title">' + (isCod ? 'COD Order Received!' : 'Paid Online Order Received!') + '</div>' +
+                                '<div class="noa-detail">' +
+                                    '<span>' + bfEsc(o.name || 'Customer') + '</span>' +
+                                    ' · ' + (isCod ? 'Total' : 'Paid') + ': <span class="noa-price">' + bfEsc(o.price || '') + '</span>' +
+                                    '<div class="noa-oid">Order #' + bfEsc(oid) + ' · ' + bfEsc(o.items || '') + (isCod ? '' : ' · UTR on order') + '</div>' +
+                                '</div>' +
+                                '<span class="noa-count noa-count-' + mode + '">' + (isCod ? 'COD Orders Pending: ' : 'Paid Online Orders: ') + modePendingCount(mode) + '</span>' +
+                                '<div class="noa-actions">' +
+                                    '<button class="noa-view" onclick="focusNewOrder(\'' + mode + '\',\'' + bfEsc(oid) + '\')">👁 View Order</button>' +
+                                    '<button class="noa-dismiss" onclick="dismissOrderAlertCard(\'' + mode + '\',\'' + bfEsc(oid) + '\')">✕ Dismiss</button>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                    }).join('');
+                    if (ids.length === 0 || !dashOpen) stack.classList.add('hidden');
+                    else stack.classList.remove('hidden');
+                });
+            } catch (err) { /* stack render is best-effort */ }
+        }
+
+        // MANUAL DISMISS (per card): removes ONLY the tapped order's card
+        // from its mode's stack — the rest of the queue stays untouched.
+        function dismissOrderAlertCard(mode, orderId) {
+            try {
+                const key = mode === 'cod' ? 'cod' : 'upi';
+                const oid = String(orderId || '');
+                if (window.__alertQueue[key]) {
+                    window.__alertQueue[key] = window.__alertQueue[key].filter(id => id !== oid);
+                }
+                renderAlertStacks();
+                updateModeCounters();
+            } catch (err) { /* silent */ }
+        }
+
+        // LIVE PENDING COUNT per payment mode — "New Order" status rows only,
+        // straight from the live ordersData array.
+        function modePendingCount(mode) {
+            try {
+                return ordersData.filter(o =>
+                    String(o.status || '') === 'New Order' && orderModeOf(o) === (mode === 'cod' ? 'COD' : 'UPI')
+                ).length;
+            } catch (err) { return 0; }
+        }
+
+        // LIVE COUNTERS — dashboard strip pills + every card chip in both
+        // stacks (re-rendered live). Called after every sync / KPI pass so
+        // the tallies are always current ("COD Orders Pending: X" /
+        // "Paid Online Orders: Y").
+        function updateModeCounters() {
+            try {
+                const cod = modePendingCount('cod');
+                const upi = modePendingCount('upi');
+                const codStrip = document.getElementById('codPendingCount');
+                const upiStrip = document.getElementById('upiPendingCount');
+                if (codStrip) codStrip.textContent = String(cod);
+                if (upiStrip) upiStrip.textContent = String(upi);
+                renderAlertStacks();   // refresh the counter chip inside every queued card
+            } catch (err) { /* counters are best-effort */ }
+        }
+
+        // QUICK ACTION: view a SPECIFIC queued order — dismiss that card
+        // (it's now addressed), clear any search filter, scroll the order's
+        // row into view and blink it gold so the owner spots it instantly.
+        function focusNewOrder(mode, orderId) {
+            try {
+                const key = mode === 'upi' ? 'upi' : 'cod';
+                const id = String(orderId || (window.__alertQueue[key] || [])[0] || '');
+                if (!id) return;
+                dismissOrderAlertCard(key, id);   // viewing = addressing that order
+                // A stale search filter would hide the row — reset it first.
+                const searchInput = document.getElementById('globalSearchInput');
+                if (searchInput && searchInput.value) {
+                    searchInput.value = '';
+                    renderOrdersTable(ordersData);
+                }
+                const esc = (window.CSS && CSS.escape) ? CSS.escape(id) : id.replace(/["\\]/g, '\\$&');
+                const row = document.querySelector('#ordersTableBody tr[data-order-id="' + esc + '"]');
+                if (row) {
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    row.classList.remove('new-order-flash');
+                    void row.offsetWidth;   // force reflow → restart the blink animation
+                    row.classList.add('new-order-flash');
+                }
+            } catch (err) { /* focus is best-effort */ }
+        }
+
+        // AUDIO CUE — COD: crisp two-note chime (E6 → G6) via the Web Audio
+        // API. UPI orders get a DISTINCT three-note ascending tone (E6 → G6 →
+        // C7) so "money already received" sounds different from "cash to
+        // collect". Zero extra assets, works in the Android WebView and on
+        // the web. Strictly try/catch-wrapped: audio must NEVER break the app.
+        let __orderChimeCtx = null;
+        function playOrderChime() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!__orderChimeCtx) __orderChimeCtx = new AC();
+                const ctx = __orderChimeCtx;
+                if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
+                const now = ctx.currentTime;
+                [[1318.5, 0], [1568.0, 0.18]].forEach(pair => {   // E6 then G6 — bright, subtle
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = pair[0];
+                    const at = now + pair[1];
+                    gain.gain.setValueAtTime(0.0001, at);
+                    gain.gain.exponentialRampToValueAtTime(0.22, at + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.5);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(at);
+                    osc.stop(at + 0.55);
+                });
+            } catch (err) { /* no audio available — visual alert still fires */ }
+        }
+
+        // AUDIO CUE — UPI PAID: distinct three-note ascending "payment
+        // received" chime (E6 → G6 → C7). Same Web Audio pipeline, different
+        // tone ladder — the owner HEARS the difference instantly.
+        function playUpiChime() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!__orderChimeCtx) __orderChimeCtx = new AC();
+                const ctx = __orderChimeCtx;
+                if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
+                const now = ctx.currentTime;
+                [[1318.5, 0], [1568.0, 0.14], [2093.0, 0.28]].forEach(pair => {   // E6 → G6 → C7
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = pair[0];
+                    const at = now + pair[1];
+                    gain.gain.setValueAtTime(0.0001, at);
+                    gain.gain.exponentialRampToValueAtTime(0.24, at + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(at);
+                    osc.stop(at + 0.5);
+                });
+            } catch (err) { /* no audio available — visual alert still fires */ }
+        }
+
+        // ===== FAST ORDERS POLL (5s, dashboard-open only) =====
+        // While the owner is actively watching the Admin Dashboard, the
+        // orders list re-syncs every 5 seconds so orders placed on ANY other
+        // device pop up (with the New Order alert card + chime) almost
+        // instantly. The loop self-stops the moment the dashboard closes —
+        // guests and the plain storefront NEVER pay this polling cost.
+        function startFastOrderSync() {
+            if (window.__fastOrderSyncTimer) return;
+            window.__fastOrderSyncTimer = setInterval(() => {
+                try {
+                    const dash = document.getElementById('adminDashboard');
+                    if (!dash || dash.classList.contains('hidden')) { stopFastOrderSync(); return; }
+                    syncOrdersFromBackend();   // diff engine alerts only on genuinely new ids
+                } catch (err) { /* loop must never die */ }
+            }, 5000);
+        }
+        function stopFastOrderSync() {
+            if (window.__fastOrderSyncTimer) {
+                clearInterval(window.__fastOrderSyncTimer);
+                window.__fastOrderSyncTimer = null;
+            }
+        }
+
         // INITIALIZE DASHBOARD (lazy — first open)
         function initAdminDashboard() {
             startLiveClock();
             renderOrdersTable(ordersData);
+            syncOrdersFromBackend();   // instant local paint + live backend merge
             renderProductsGrid();
             renderInquiries();
             updateKPIs();
@@ -3671,10 +5040,18 @@
             document.getElementById('adminDashboard').classList.remove('hidden');
             document.body.style.overflow = 'hidden'; // lock storefront scroll while open
             document.getElementById('adminDashboard').scrollTop = 0;
+            badgeClear(); // admin is viewing orders now — reset the app icon badge counter
+            // Floating bell FAB tucked away while the dashboard covers the
+            // screen (belt & braces — the z-70+ overlay hides it anyway).
+            const fab = document.getElementById('ownerBellFab');
+            if (fab) fab.classList.add('hidden');
             if (!window.__adminDashboardReady) {
                 initAdminDashboard();
                 window.__adminDashboardReady = true;
             }
+            syncOrdersFromBackend();   // EVERY open → freshest order list from the sheet
+            startFastOrderSync();      // 5s live poll while the dashboard stays open
+            renderAlertStacks();       // show any orders queued WHILE the dashboard was closed
         }
 
         // TOGGLE: close the dashboard and seamlessly return to the store view
@@ -3684,6 +5061,17 @@
             // tidy up any open admin sub-modals behind the overlay
             closeModal('orderModal');
             closeModal('addProductModal');
+            // Re-render the owner surfaces from the last known count — brings
+            // the floating bell FAB (and banner/pill) straight back with the
+            // correct session gating and unread number.
+            updateOwnerBanner(typeof window.__ownerUnreadCount === 'number' ? window.__ownerUnreadCount : 0);
+            stopFastOrderSync();   // dashboard closed → no background polling cost
+            // Hide both alert stacks (cards stay QUEUED in memory — they come
+            // straight back when the dashboard is opened again).
+            ['newOrderStackCod', 'newOrderStackUpi'].forEach(id => {
+                const s = document.getElementById(id);
+                if (s) s.classList.add('hidden');
+            });
         }
 
         // ============================================================
@@ -3727,10 +5115,79 @@
         }
 
         function adminHasValidSession() {
+            // OWNER SESSION PERSISTENCE: sessionStorage dies with the app
+            // process, so on every Android relaunch the session was gone and
+            // the owner had to re-login before the bell icon appeared. The
+            // token is now MIRRORED to localStorage (survives relaunches,
+            // same expiry enforced by exp) — sessionStorage is checked first
+            // (fast path), localStorage second (persistence path).
+            let raw = null;
+            try { raw = sessionStorage.getItem('bfAdminSession'); } catch (err) { /* unavailable */ }
+            if (!raw) {
+                try { raw = localStorage.getItem('bfAdminSession'); } catch (err) { /* unavailable */ }
+            }
             try {
-                const s = JSON.parse(sessionStorage.getItem('bfAdminSession') || '');
+                const s = JSON.parse(raw || '');
                 return !!(s && typeof s.exp === 'number' && s.exp > Date.now());
             } catch (err) { return false; }
+        }
+
+        // SMART ROLE-BASED LAUNCH ROUTING — called deferred from
+        // bootStorefront() right after the owner display is restored. If THIS
+        // device holds a valid owner session, the launch bypasses the
+        // storefront home page and lands DIRECTLY in the Admin Dashboard
+        // (orders view) so live incoming orders are visible instantly. On a
+        // customer's/guest's phone there is no session → nothing happens and
+        // the normal storefront home page stays exactly as before.
+        // SELF-HEALING: same retry pattern as autoCheckOwnerSession — on a
+        // slow Android cold start the auth helpers may not be parsed yet when
+        // the deferred boot tick fires; retry every 100ms (max ~2s).
+        // SECURITY: openAdminDashboard() re-verifies the session itself, so
+        // this routing can never expose orders without a live session.
+        function routeOwnerLaunch(attempt) {
+            attempt = attempt || 0;
+            try {
+                if (typeof adminHasValidSession !== 'function') {
+                    throw new Error('auth helpers not parsed yet');
+                }
+                if (adminHasValidSession()) {
+                    openAdminDashboard();   // owner's phone → orders view instantly
+                    return true;
+                }
+                return false;               // customer/guest → storefront home (no-op)
+            } catch (err) {
+                if (attempt < 20) setTimeout(() => routeOwnerLaunch(attempt + 1), 100);
+                return false;
+            }
+        }
+
+        // AUTO-RESTORE OWNER STATE AT BOOT — runs during app initialization,
+        // before the owner touches anything. If a valid persisted session
+        // exists in storage, the owner state goes ACTIVE immediately:
+        // updateOwnerBanner() forces the header bell to display:inline-flex
+        // right now (pill fills in the moment the count lands) and the
+        // backend ?action=unreadcount fetch fires automatically — no round
+        // trip to the Admin Dashboard needed. Guests get nothing.
+        // SELF-HEALING: on a slow Android cold start the second script block
+        // (auth helpers) may not be parsed yet when the deferred boot tick
+        // fires — retry every 100ms (max ~2s) instead of crashing silently.
+        function autoCheckOwnerSession(attempt) {
+            attempt = attempt || 0;
+            try {
+                if (typeof adminHasValidSession !== 'function') {
+                    throw new Error('auth helpers not parsed yet');
+                }
+                if (adminHasValidSession()) {
+                    updateOwnerBanner(0);      // force the bell NOW — pill arrives with the fetch
+                    refreshOwnerUnread();      // exact unread count → pill + banner + launcher badge
+                    return true;
+                }
+                updateOwnerBanner(0);          // guest/unknown device — force everything hidden
+                return false;
+            } catch (err) {
+                if (attempt < 20) setTimeout(() => autoCheckOwnerSession(attempt + 1), 100);
+                return false;
+            }
         }
 
         // LOGOUT: wipe every piece of authentication state so the next
@@ -3739,7 +5196,11 @@
         function adminLogout() {
             try { sessionStorage.removeItem('bfAdminSession'); } catch (err) { /* storage unavailable */ }
             try { localStorage.removeItem('bfAdminSession'); } catch (err) { /* not mirrored — ignore */ }
+            // Cached unread count must not leak into the next launch's
+            // first paint — a logged-out device starts 100% clean.
+            try { localStorage.removeItem('bfOwnerUnreadCount'); } catch (err) { /* best-effort */ }
             authLockSave({ n: 0, until: 0 });
+            updateOwnerBanner(0);   // owner session ended → banner disappears at once
             closeAdminDashboard();
             showToast('Logged out securely. Sign in again to access the dashboard.');
         }
@@ -3804,10 +5265,13 @@
             // STRICT CHECK: exact email AND matching password hash
             if (email === ADMIN_EMAIL && hash === ADMIN_PASSWORD_HASH) {
                 authLockSave({ n: 0, until: 0 });
-                sessionStorage.setItem('bfAdminSession', JSON.stringify({ t: Date.now(), exp: Date.now() + AUTH_SESSION_MS }));
+                const session = JSON.stringify({ t: Date.now(), exp: Date.now() + AUTH_SESSION_MS });
+                try { sessionStorage.setItem('bfAdminSession', session); } catch (err) { /* unavailable */ }
+                try { localStorage.setItem('bfAdminSession', session); } catch (err) { /* unavailable — sessionStorage still covers this app run */ }
                 closeAdminAuthModal();
                 openAdminDashboard();
                 showToast('Welcome back, Executive Admin!');
+                refreshOwnerUnread();   // live unread banner appears for the owner immediately
             } else {
                 const n = (lock.n || 0) + 1;
                 const until = n >= AUTH_LOCK_MAX ? Date.now() + AUTH_LOCK_MS : 0;
@@ -3868,6 +5332,7 @@
             document.getElementById('kpiPendingDeliveries').innerText = ordersData.filter(o => o.status === 'Out for Delivery' || o.status === 'New Order').length + " Orders";
             document.getElementById('kpiInquiriesCount').innerText = inquiriesData.length + " Pending";
             document.getElementById('badgeInquiryCount').innerText = inquiriesData.length;
+            updateModeCounters();   // live COD vs Online Paid tallies (strip pills + alert cards)
         }
 
         // RENDER ORDERS TABLE
@@ -3876,7 +5341,7 @@
             tbody.innerHTML = '';
 
             if(data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-500">No COD orders matching query.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-500">No orders matching query.</td></tr>`;
                 return;
             }
 
@@ -3886,6 +5351,13 @@
                 if(order.status === 'Cash Collected') badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
                 if(order.status === 'Cancelled') badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
+                // PAYMENT-MODE CHIP: COD vs UPI PAID — visible at a glance in
+                // the order id cell and in the price sub-label.
+                const isUpi = orderModeOf(order) === 'UPI';
+                const modeChip = isUpi
+                    ? `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.45);color:#6EE7B7;">UPI Paid</span>`
+                    : `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.45);color:#FCD34D;">COD</span>`;
+
                 // Pre-filled WhatsApp response message
                 // encodeURIComponent makes the message XSS-safe; digits guard guards the wa.me href
                 const msg = encodeURIComponent(`Hello ${order.name}, this is BASIC FOOTGEAR Kayalpattinam regarding your COD Order #${order.id}.\nItems: ${order.items}\nTotal COD Amount: ${order.price}\nDelivery Address: ${order.address}.\nPlease confirm your availability for cash payment on delivery. Thank you!`);
@@ -3893,8 +5365,8 @@
                 const waUrl = `https://wa.me/91${waMob}?text=${msg}`;
 
                 tbody.innerHTML += `
-                    <tr class="hover:bg-burgundy/30 transition-colors">
-                        <td class="p-3.5 font-mono text-gold font-bold">${bfEsc(order.id)}</td>
+                    <tr class="hover:bg-burgundy/30 transition-colors" data-order-id="${bfEsc(order.id)}">
+                        <td class="p-3.5 font-mono text-gold font-bold">${bfEsc(order.id)}${modeChip}</td>
                         <td class="p-3.5">
                             <div class="font-semibold text-gray-200">${bfEsc(order.name)}</div>
                             <div class="text-[10px] text-gray-400"><i class="fa-solid fa-phone text-gold/70 mr-1"></i>${bfEsc(order.mobile)}</div>
@@ -3903,7 +5375,7 @@
                             <div class="font-medium text-gray-200 max-w-xs truncate">${bfEsc(order.items)}</div>
                             <span class="text-[10px] text-gold bg-gold/10 px-1.5 py-0.5 rounded border border-gold/20">Size: ${bfEsc(order.size)}</span>
                         </td>
-                        <td class="p-3.5 font-bold text-emerald-400">${bfEsc(order.price)} <br><span class="text-[9px] text-gray-400 uppercase font-normal">(COD Cash)</span></td>
+                        <td class="p-3.5 font-bold text-emerald-400">${bfEsc(order.price)} <br><span class="text-[9px] text-gray-400 uppercase font-normal">${isUpi ? '(UPI Paid Online)' : '(COD Cash)'}</span></td>
                         <td class="p-3.5 max-w-xs truncate text-gray-300">${bfEsc(order.address)}</td>
                         <td class="p-3.5">
                             <select onchange="updateOrderStatus('${bfEsc(order.id)}', this.value)" aria-label="Update COD delivery status for order ${bfEsc(order.id)}" class="text-[10px] font-semibold rounded-lg px-2 py-1 border ${badgeClass} bg-obsidian/80 focus:outline-none">
@@ -4037,6 +5509,16 @@
             renderOrdersTable(ordersData);
             updateKPIs();
             showToast(`Order ${orderId} removed from the dashboard.`);
+            // BACKEND SYNC (silent): the sheet row is removed too, so the next
+            // backend merge cannot resurrect the deleted order anywhere.
+            if (backendEnabled()) {
+                backendFetch('', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ type: 'delete', id: orderId })
+                }).catch(() => { /* offline → stays deleted locally */ });
+            }
+            refreshOwnerUnread();   // unread count drops with the delete
         }
 
         function viewOrderDetails(orderId) {
@@ -4285,6 +5767,17 @@
                 saveOrdersData();   // status changes survive refresh too
                 updateKPIs();
                 showToast(`COD ${id} status updated: ${newStatus}`);
+                // BACKEND SYNC (silent): the sheet row moves to the new status
+                // so the merged list can never revert it, and the unread
+                // badge count stays truthful (no push/Telegram noise).
+                if (backendEnabled()) {
+                    backendFetch('', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ type: 'status', id: id, status: newStatus })
+                    }).catch(() => { /* offline → local status stands, next edit re-syncs */ });
+                }
+                refreshOwnerUnread();   // unread count changes with the status
             }
         }
 
@@ -4317,9 +5810,12 @@
         function refreshDashboardData() {
             const icon = document.getElementById('refreshIcon');
             icon.classList.add('fa-spin');
-            setTimeout(() => {
-                icon.classList.remove('fa-spin');
-            }, 600);
+            // REAL REFRESH (not just the spinner): re-pull orders from the
+            // backend sheet + refresh the unread badge/banner counts.
+            Promise.all([syncOrdersFromBackend(), refreshOwnerUnread()]).finally(() => {
+                setTimeout(() => { icon.classList.remove('fa-spin'); }, 400);
+                showToast('Dashboard refreshed from Google Sheets.');
+            });
         }
 
         /* ============================================================
