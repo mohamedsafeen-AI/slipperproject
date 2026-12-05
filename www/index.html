@@ -4354,6 +4354,9 @@
                                 <option value="Cash Collected">Cash Collected & Completed</option>
                                 <option value="Cancelled">Returned / Cancelled</option>
                             </select>
+                            <button onclick="deleteAllOrders()" title="Delete all orders from dashboard and Google Sheet" aria-label="Delete all orders" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-red-900/40 hover:bg-red-800/70 border border-red-500/40 text-red-200 text-xs font-semibold transition shrink-0">
+                                <i class="fa-solid fa-trash-can"></i> Delete All
+                            </button>
                         </div>
                     </div>
 
@@ -5611,6 +5614,36 @@
                 });
         }
 
+
+        function deleteAllOrders() {
+            const count = Array.isArray(ordersData) ? ordersData.length : 0;
+            if (count === 0) { showToast('No orders to delete.'); return; }
+            const ok = confirm('Delete ALL ' + count + ' order(s) permanently from Dashboard and Google Sheet?\n\nThis cannot be undone.');
+            if (!ok) return;
+            if (!backendEnabled()) { showToast('Cannot delete: backend is not configured. Connect the Apps Script URL first.'); return; }
+            const prev = ordersData.slice();
+            ordersData = [];
+            saveOrdersData();
+            renderOrdersTable(ordersData);
+            updateKPIs();
+            showToast('Deleting all orders from Google Sheet...');
+            backendFetch('', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'delete_all_orders' }) })
+                .then(r => r.text().then(t => ({ ok: r.ok, text: t })))
+                .then(res => {
+                    let body = {}; try { body = JSON.parse(res.text); } catch (e) { body = {}; }
+                    if (!res.ok || body.status === 'error') throw new Error((body && (body.message || body.status)) || ('HTTP ' + res.status));
+                    return syncOrdersFromBackend().then(() => {
+                        ordersData = Array.isArray(ordersData) ? ordersData : [];
+                        saveOrdersData(); renderOrdersTable(ordersData); updateKPIs(); refreshOwnerUnread();
+                        showToast('All orders deleted from dashboard and Google Sheet.');
+                    });
+                })
+                .catch(err => {
+                    console.warn('Delete-all failed:', err);
+                    ordersData = prev; saveOrdersData(); renderOrdersTable(ordersData); updateKPIs(); syncOrdersFromBackend();
+                    showToast('Delete All failed - sheet not updated. Please try again.');
+                });
+        }
 function viewOrderDetails(orderId) {
             const order = ordersData.find(o => o.id === orderId);
             if(!order) return;

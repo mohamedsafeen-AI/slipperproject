@@ -739,6 +739,16 @@ function doPost(e) {
       return jsonOut_({ status: 'deleted', badge: countUnreadOrders_() });
     }
 
+    if (type === 'delete_all_orders' || type === 'deleteall') {
+      // Bulk delete: remove ALL data rows from Orders tab, keep header row intact.
+      var daSheet = getSheet_('Orders', ORDERS_HEADER);
+      var last = daSheet.getLastRow();
+      if (last > 1) {
+        daSheet.deleteRows(2, last - 1);
+      }
+      return jsonOut_({ ok: true, deletedAll: true, status: 'deleted_all', badge: 0 });
+    }
+
     if (type === 'deleteproduct' || type === 'product_delete') {
       var dpSheet = getSheet_('Products', PRODUCTS_HEADER);
       var dpRows = readRows_(dpSheet, PRODUCTS_HEADER.length);
