@@ -4596,7 +4596,7 @@
             <form id="adminAuthForm" onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4 text-sm" novalidate>
                 <div>
                     <label for="adminAuthEmail" class="block text-[11px] font-semibold uppercase tracking-widest text-[#D4AF37] mb-2">Admin Email</label>
-                    <input id="adminAuthEmail" type="email" autocomplete="username" placeholder="admin@basicfootgear.com"
+                    <input id="adminAuthEmail" type="email" autocomplete="username" placeholder="footgearbasic@gmail.com"
                            class="w-full bg-black/60 text-gray-200 placeholder-gray-600 rounded-xl px-4 py-3 text-sm border border-[#D4AF37]/30 focus:border-[#D4AF37] focus:outline-none focus:ring-1 focus:ring-[#D4AF37]/40 transition">
                 </div>
                 <div>
@@ -5155,10 +5155,10 @@
         // secret and stops casual tampering; for real multi-admin auth move
         // the gate to a backend (e.g. Supabase/Firebase).
         // ============================================================
-        const ADMIN_EMAIL = 'mohamedsafeen590@gmail.com';
+        const ADMIN_EMAIL = 'footgearbasic@gmail.com';
         const AUTH_SALT = 'bfkg-admin-v1:';
         // sha256(AUTH_SALT + ADMIN_PASSWORD) â€” regenerate after any password change
-        const ADMIN_PASSWORD_HASH = '546542634d761070335c70b64b77a27fcd2293fc78c091e8ead5d98a19f17668';
+        const ADMIN_PASSWORD_HASH = '80f5a0ae37b4c9bb98677dc1d811d10e197db0e1e0ea0669e2546f4f7f357987';
         const AUTH_LOCK_MAX = 5;                 // failed attempts before lockout
         const AUTH_LOCK_MS = 5 * 60 * 1000;      // lockout duration
         const AUTH_SESSION_MS = 60 * 60 * 1000;  // dashboard session lifetime
