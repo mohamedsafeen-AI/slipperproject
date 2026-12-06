@@ -877,7 +877,7 @@ function testTelegram() {
     out = sendTelegramAlert_({
       id: 'TEST-' + Math.floor(Math.random() * 9000 + 1000),
       name: 'Telegram Test Customer',
-      mobile: '9384798122',
+      mobile: '9361929425',
       items: 'Test slipper ×1',
       size: '8',
       color: 'Black',
