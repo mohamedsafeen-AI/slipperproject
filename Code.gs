@@ -533,22 +533,20 @@ function sendTelegramAlert_(order) {
   var token = props.getProperty('TELEGRAM_BOT_TOKEN');
   var chatId = props.getProperty('TELEGRAM_CHAT_ID');
   if (!token || !chatId) {
-    return { skipped: true, reason: 'telegram not configured — run initTelegramBot() once' };
+    return { skipped: true, reason: 'telegram not configured - run initTelegramBot() once' };
   }
   var e = escapeTelegram_;
-  var mode = String(order && order.paymentMode || '').toUpperCase() === 'UPI' ? 'UPI' : 'COD';
   var lines = [
-    (mode === 'UPI' ? '💰 <b>PAID ONLINE UPI ORDER — BASIC FOOTGEAR</b>' : '🛒 <b>NEW COD ORDER — BASIC FOOTGEAR</b>'),
-    '',
-    '💳 Payment: <b>' + (mode === 'UPI' ? 'PAID via UPI (money already received)' : 'Cash on Delivery (collect at door)') + '</b>',
-    '🆔 Order: <b>' + e(order.id) + '</b>',
-    '👤 Customer: ' + e(order.name),
-    '📱 Mobile: ' + e(order.mobile),
-    '👟 Items: ' + e(order.items),
-    '📐 Size: ' + e(order.size || '—') + ' · 🎨 Color: ' + e(order.color || '—'),
-    '💰 Price: ₹' + e(order.price != null ? order.price : '—'),
-    '🏠 Address: ' + e(order.address),
-    '📋 Status: ' + e(order.status || 'New Order') + ' · Source: ' + e(order.source || 'store')
+    '<b>NEW COD ORDER - BASIC FOOTGEAR</b>',
+    'Order: <b>' + e(order.id) + '</b>',
+    'Customer: ' + e(order.name),
+    'Mobile: ' + e(order.mobile),
+    'Items: ' + e(order.items),
+    'Size: ' + e(order.size || '-') + ' | Color: ' + e(order.color || '-'),
+    'Price: Rs. ' + e(order.price != null ? order.price : '-'),
+    'Payment: <b>Cash on Delivery (collect at door)</b>',
+    'Address: ' + e(order.address),
+    'Status: ' + e(order.status || 'New Order') + ' | Source: ' + e(order.source || 'store')
   ];
   var payload = JSON.stringify({
     chat_id: chatId,
@@ -664,9 +662,9 @@ function doPost(e) {
 
     if (type === 'order') {
       var ordersSheet = getSheet_('Orders', ORDERS_HEADER);
-      // PAYMENT-MODE TAG: every row is explicitly COD or UPI so the admin
+      // PAYMENT-MODE TAG: COD only.
       // dashboard's live counters tally both categories in real-time.
-      var orderMode = String(d.paymentMode || ((String(d.id || '').indexOf('UPI-') === 0) ? 'UPI' : 'COD')).toUpperCase() === 'UPI' ? 'UPI' : 'COD';
+      var orderMode = 'COD';
       upsertRow_(ordersSheet, ORDERS_HEADER, [
         d.id || '', d.name || '', d.mobile || '', d.items || '', d.size || '',
         d.color || '', d.price != null ? d.price : '', d.address || '',
@@ -682,8 +680,8 @@ function doPost(e) {
       var pushResults = null;
       try {
         pushResults = notifyAllTokens_(
-          (orderMode === 'UPI' ? 'Paid Online UPI Order' : 'New COD Order') + ' — BASIC FOOTGEAR',
-          (d.id || 'New order') + ' · ' + (d.name || 'Customer') + ' · ' + (d.price != null ? d.price : '') + (orderMode === 'UPI' ? ' · PAID via UPI' : ' · Cash on Delivery'),
+      'New COD Order — BASIC FOOTGEAR',
+      (d.id || 'New order') + ' · ' + (d.name || 'Customer') + ' · ' + (d.price != null ? d.price : '') + ' · Cash on Delivery',
           { order: String(d.id || ''), product: String(d.product || '') },
           badgeCount
         );

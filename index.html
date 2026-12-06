@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://ui-avatars.com">
-    <!-- Tailwind styles are PRE-COMPILED (tailwind.min.css) â€” no runtime compiler.
+    <!-- Tailwind styles are PRE-COMPILED (tailwind.min.css) - no runtime compiler.
          If new utility classes are added in markup, regenerate the stylesheet
          or write plain CSS instead. Config colors are baked into the file. -->
     <link href="./tailwind.min.css" rel="stylesheet">
@@ -23,7 +23,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             /* Critical shell layout (duplicates the Tailwind body classes below):
                applied from the very first paint so the footer never jumps while
-               the Tailwind runtime compiles styles â€” keeps CLS at ~0. */
+               the Tailwind runtime compiles styles - keeps CLS at ~0. */
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -32,7 +32,7 @@
         /* Reserve a full viewport of height for the app shell from the very first
            paint: the JS-rendered page mounts at the end of <body>, and without
            this the footer is briefly pinned inside the viewport (empty main +
-           justify-between) then jumps when content mounts â€” a 0.9 CLS hit.
+           justify-between) then jumps when content mounts - a 0.9 CLS hit.
            With the reservation the footer always starts below the fold, so its
            later movement is never scored. */
         #mainContent { flex-grow: 1; min-height: 100vh; }
@@ -90,10 +90,10 @@
         .about-hero-text { text-shadow: 0 1px 3px rgba(5, 9, 10, 0.9), 0 2px 16px rgba(5, 9, 10, 0.75); }
         /* Journey: two-column layout. Left cell shows ONLY the photo region of the source asset
            (x 2.5%-49.3%, y 17.2%-82.4% => 784x613, aspect 1.279) via a proportional crop;
-           headline/paragraph/stats are real DOM text in the right column â€” sharp at any width. */
+           headline/paragraph/stats are real DOM text in the right column - sharp at any width. */
         .journey-photo-crop { aspect-ratio: 784 / 613; }
         .journey-photo-img { width: 213.3%; max-width: none; left: -5.36%; top: -26.43%; }
-        /* Contact subject dropdown removed â€” native-select theming no longer needed */
+        /* Contact subject dropdown removed - native-select theming no longer needed */
         @media (max-width: 640px) {
             .about-hero-mask::after {
                 content: '';
@@ -120,7 +120,7 @@
         }
         /* Responsive frame tuned to the posters' native 2060x761 aspect (2.707:1):
            the height always tracks the container width, so the FULL banner photo is
-           visible at every screen size â€” no half-crop on phones, no burgundy
+           visible at every screen size - no half-crop on phones, no burgundy
            letterboxing. The 480px cap equals the 1300px max-width container. */
         #heroCarousel {
             height: min(480px, 37vw);
@@ -130,10 +130,10 @@
             backdrop-filter: blur(12px);
         }
         /* ---------- Card product photos: seamless blend into the white tile ---------- */
-        /* Some studio photos carry off-white/grey backdrops (backside2/3, menslipper2 â€¦)
+        /* Some studio photos carry off-white/grey backdrops (backside2/3, menslipper2 ...)
            that read as harsh boxes on the pure-white product tile. Multiply marries the
            photo background to the tile, and the brightness/contrast nudge lifts the
-           near-white remnants to pure white â€” no visible rectangle around the shoe. */
+           near-white remnants to pure white - no visible rectangle around the shoe. */
         .photo-blend {
             mix-blend-mode: multiply;
             filter: brightness(1.1) contrast(1.1) saturate(1.02);
@@ -141,7 +141,7 @@
 
         /* ============================================================
            EXECUTIVE ADMIN DASHBOARD (merged from
-           basic_footgear_executive_admin_dashboard.html) â€” all custom
+           basic_footgear_executive_admin_dashboard.html) - all custom
            styling scoped under #adminDashboard so the storefront is untouched
            ============================================================ */
         #adminDashboard {
@@ -188,11 +188,11 @@
         /* Below lg (1024px) the module tab "slider" is disabled: the tab bar
            disappears and all three management modules (COD Dispatch, Catalog
            Quick Manager, WhatsApp Inbox) render as separate, distinct,
-           full-width stacked cards â€” everything visible at a glance without
-           horizontal swiping. Desktop/tabletâ‰¥lg keeps the tabbed layout. */
+           full-width stacked cards - everything visible at a glance without
+           horizontal swiping. Desktop/tablet>=lg keeps the tabbed layout. */
         @media (max-width: 1023px) {
             #moduleTabBar { display: none !important; }
-            /* flatten the shared tab-card chrome â€” each module gets its own */
+            /* flatten the shared tab-card chrome - each module gets its own */
             #modulesContainer {
                 background: transparent !important;
                 border: none !important;
@@ -231,7 +231,7 @@
         #adminDashboard .angle-chip:hover { border-color: #D4AF37; color: #D4AF37; }
         #adminDashboard .angle-chip-active { background: #D4AF37; color: #0A0A0A; border-color: #D4AF37; }
 
-        /* Luxury royal action buttons (orders table: view / WhatsApp / delete) â€”
+        /* Luxury royal action buttons (orders table: view / WhatsApp / delete) -
            glassmorphism base, subtle warm-gold frame, elegant glowing hover */
         #adminDashboard .lux-act-btn {
             width: 2.1rem;
@@ -279,7 +279,7 @@
          *  OWNER-ONLY LIVE UNREAD ORDERS BANNER
          *  Floating top banner shown ONLY while a valid admin session
          *  exists. Live count comes from the backend (?action=unreadcount,
-         *  = Orders rows still in status "New Order"). Tap â†’ opens the
+         *  = Orders rows still in status "New Order"). Tap -> opens the
          *  admin dashboard. Never rendered for customers/guests.
          * ============================================================ */
         #ownerBanner {
@@ -351,7 +351,7 @@
 
         /* ============================================================
          *  OWNER-ONLY UNREAD ORDERS HEADER ICON
-         *  Bell button in the top header â€” rendered ONLY while a valid
+         *  Bell button in the top header - rendered ONLY while a valid
          *  admin session exists (JS-gated, display:none otherwise). The
          *  count pill over it = live pending "New Order" rows from the
          *  backend (?action=unreadcount). Hidden for guests/customers.
@@ -407,11 +407,11 @@
          *  OWNER-ONLY FLOATING ADMIN BELL (FAB)
          *  WhatsApp-style floating bubble pinned to the bottom-right of
          *  the storefront. Rendered ONLY while a valid owner session is
-         *  active (JS-gated) â€” guests never see it. Luxury theme:
-         *  deep burgundy â†’ navy gradient body, gold ring + breathing
+         *  active (JS-gated) - guests never see it. Luxury theme:
+         *  deep burgundy -> navy gradient body, gold ring + breathing
          *  pulse, live red unread count pill. Tap = admin dashboard.
          *  z-index 55: above header (z-40), below the admin overlay
-         *  (z-70+) â€” the dashboard always covers it while open.
+         *  (z-70+) - the dashboard always covers it while open.
          * ============================================================ */
         #ownerBellFab {
             position: fixed;
@@ -486,11 +486,11 @@
         /* ============================================================
          *  FIRST-PAINT OWNER OVERRIDE (IIFE-driven, boot window only)
          *  The synchronous boot IIFE adds "bf-owner-live" to <html> the
-         *  moment a persisted owner session is verified in storage â€”
+         *  moment a persisted owner session is verified in storage -
          *  BEFORE any module, network call or deferred timer. These
          *  !important rules force-reveal the floating FAB and the header
          *  bell on the very first paint. The real render path
-         *  (restoreOwnerStateImmediate â†’ updateOwnerBanner) removes the
+         *  (restoreOwnerStateImmediate -> updateOwnerBanner) removes the
          *  class once it has taken over, so dashboard-open hiding etc.
          *  keeps working normally afterwards.
          * ============================================================ */
@@ -504,12 +504,12 @@
          *  order arrives from another device WHILE the admin dashboard
          *  is open. Sits above the dashboard overlay (z-85 > z-70).
          *  Carries customer name + COD total + quick actions
-         *  (View Order â†’ scroll & highlight the row in the orders list).
+         *  (View Order -> scroll & highlight the row in the orders list).
          * ============================================================ */
-        /* PERSISTENT ALERT STACKS â€” one fixed STACK per payment mode (COD
-         * top-RIGHT, Online Paid top-LEFT â€” never mixed up). Cards live
+        /* PERSISTENT ALERT STACKS - one fixed STACK per payment mode (COD
+         * top-RIGHT, Online Paid top-LEFT - never mixed up). Cards live
          * INSIDE the stack and NEVER auto-dismiss: each stays until the
-         * owner taps âœ• on that specific card. Newest order sits on TOP. */
+         * owner taps x on that specific card. Newest order sits on TOP. */
         .noa-stack {
             position: fixed;
             top: 84px;
@@ -526,7 +526,6 @@
         .noa-stack.hidden { display: none; }
         .noa-stack > * { pointer-events: auto; }
         #newOrderStackCod { right: 16px; }
-        #newOrderStackUpi { left: 16px; }
         .noa-card {
             display: flex;
             align-items: flex-start;
@@ -612,23 +611,14 @@
         }
         .noa-card .noa-dismiss:active { transform: scale(0.95); }
 
-        /* MODE VARIANTS â€” the owner distinguishes COD vs Online Paid at a glance:
+        /* MODE VARIANTS - the owner distinguishes COD vs Online Paid at a glance:
            COD = amber/steel "cash pending on delivery" styling;
-           UPI = emerald/gold "money already received" styling.
-           The UPI card sits lower (top: 268px) so both can show together. */
         .noa-card.noa-cod {
             background: linear-gradient(135deg, #78350F 0%, #B45309 55%, #1E2A4A 100%);
             border-color: rgba(245, 158, 11, 0.55);
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 158, 11, 0.18);
         }
         .noa-card.noa-cod .noa-title { color: #FCD34D; }
-        .noa-card.noa-upi {
-            background: linear-gradient(135deg, #064E3B 0%, #059669 55%, #1E2A4A 100%);
-            border-color: rgba(52, 211, 153, 0.55);
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(16, 185, 129, 0.25);
-        }
-        .noa-card.noa-upi .noa-title { color: #6EE7B7; }
-        /* The UPI stack sits on the LEFT â€” the two modes can never mix. */
 
         /* Mode counter chips (in-card + dashboard strip pills) */
         .noa-count,
@@ -650,14 +640,8 @@
             border: 1px solid rgba(245, 158, 11, 0.45);
             color: #FCD34D;
         }
-        .noa-count.noa-count-upi,
-        .mode-count-pill.pill-upi {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            color: #6EE7B7;
-        }
 
-        /* Row highlight flash â€” the "View Order" quick action scrolls the
+        /* Row highlight flash - the "View Order" quick action scrolls the
            fresh order into view and blinks its row gold 3 times. */
         #ordersTableBody tr.new-order-flash { animation: orderFlash 1.6s ease 3; }
         @keyframes orderFlash {
@@ -671,44 +655,44 @@
     <!-- OWNER-ONLY LIVE UNREAD ORDERS BANNER: session-gated (JS decides),
          populated from the backend's real-time unread count. Tap = admin dashboard. -->
     <div id="ownerBanner" class="hidden" onclick="openAdminDashboard()" role="button"
-         aria-label="Pending orders â€” open admin dashboard">
+         aria-label="Pending orders - open admin dashboard">
         <span class="ob-pulse" aria-hidden="true"></span>
-        <span>ðŸ›’ <span class="ob-count" id="ownerBannerCount">0</span>
+        <span> <span class="ob-count" id="ownerBannerCount">0</span>
             <span id="ownerBannerLabel">pending order</span></span>
-        <span class="ob-action">VIEW ORDERS â†’</span>
+        <span class="ob-action">VIEW ORDERS -></span>
     </div>
 
     <!-- OWNER-ONLY FLOATING ADMIN BELL (FAB): session-gated (JS decides),
          bottom-right luxury bubble with the live pending-orders count pill.
          Tap = admin dashboard. Guests and normal users never see it. -->
     <button id="ownerBellFab" class="hidden" onclick="openAdminDashboard()" role="button"
-        aria-label="Pending orders â€” open admin dashboard" title="Pending orders">
+        aria-label="Pending orders - open admin dashboard" title="Pending orders">
         <i class="fa-solid fa-bell" aria-hidden="true"></i>
         <span id="ownerFabBadge" class="obf-count hidden">0</span>
     </button>
 
-    <!-- NEW-ORDER PERSISTENT ALERT STACKS â€” COD (right) vs ONLINE PAID (left).
+    <!-- NEW-ORDER PERSISTENT ALERT STACKS - COD (right) vs ONLINE PAID (left).
          Every genuinely new order adds its OWN card to its mode's stack
-         (newest on TOP). Cards are PERSISTENT: no auto-dismiss â€” each stays
-         until the owner taps âœ• on THAT card. Populated by announceNewOrders()
-         from syncOrdersFromBackend()'s real-time diff (session-scoped â€”
+         (newest on TOP). Cards are PERSISTENT: no auto-dismiss - each stays
+         until the owner taps x on THAT card. Populated by announceNewOrders()
+         from syncOrdersFromBackend()'s real-time diff (session-scoped -
          reloads never re-alert). Unaddressed orders queue up neatly and stay
          clearly visible; the two stacks sit on opposite screen sides so a
          pending cash delivery can never be confused with a paid order. -->
     <div id="newOrderStackCod" class="noa-stack hidden" role="alert" aria-live="assertive"></div>
 
-    <div id="newOrderStackUpi" class="noa-stack hidden" role="alert" aria-live="assertive"></div>
+    
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-luxuryBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-            <!-- Brand Logo: local JPG shown exactly as saved (white badge, black shield + 'BASIC FOOTGEAR' text) â€” no CSS color filters, framed as a luxury retail badge -->
-            <!-- Brand Logo: local JPG shown exactly as saved (white badge, black shield + 'BASIC FOOTGEAR' text) â€” no CSS color filters, framed as a luxury retail badge -->
-            <button onclick="navigateTo('home')" class="text-left group focus:outline-none flex items-center" aria-label="Basic Footgear â€” go to homepage">
+            <!-- Brand Logo: local JPG shown exactly as saved (white badge, black shield + 'BASIC FOOTGEAR' text) - no CSS color filters, framed as a luxury retail badge -->
+            <!-- Brand Logo: local JPG shown exactly as saved (white badge, black shield + 'BASIC FOOTGEAR' text) - no CSS color filters, framed as a luxury retail badge -->
+            <button onclick="navigateTo('home')" class="text-left group focus:outline-none flex items-center" aria-label="Basic Footgear - go to homepage">
                 <span class="block flex items-center justify-center overflow-hidden rounded-lg shrink-0 transition duration-300"
                       style="border: 1px solid rgba(214, 181, 116, 0.3);
                              box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);">
-                    <img src="./assestes/slipperprojectlogo.jpg" decoding="async" alt="Basic Footgear â€” Gear Up. Stand Bold."
+                    <img src="./assestes/slipperprojectlogo.jpg" decoding="async" alt="Basic Footgear - Gear Up. Stand Bold."
                          class="block group-hover:brightness-105 transition duration-300"
                          style="height: 44px; width: auto; max-width: 160px; object-fit: contain;
                                 border-radius: 8px;
@@ -744,11 +728,11 @@
                 </button>
 
                 <!-- OWNER-ONLY UNREAD ORDERS ICON: JS-gated (display:none by
-                     default) â€” appears only for a live owner session with the
+                     default) - appears only for a live owner session with the
                      live pending-orders count as its badge pill. Guests and
                      normal users never see it. Tap = admin dashboard. -->
                 <button id="ownerOrdersBtn" onclick="openAdminDashboard()" role="button"
-                    aria-label="Pending orders â€” open admin dashboard" title="Pending orders">
+                    aria-label="Pending orders - open admin dashboard" title="Pending orders">
                     <i class="fa-solid fa-bell"></i>
                     <span id="ownerNavBadge" class="onb-count hidden">0</span>
                 </button>
@@ -789,7 +773,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-luxuryBorder/60">
             <div>
                 <span class="block w-fit mb-4 overflow-hidden rounded-lg" style="border:1px solid rgba(214,181,116,0.3); box-shadow:0 4px 14px rgba(0,0,0,0.45);">
-                    <img src="./assestes/slipperprojectlogo.jpg" decoding="async" alt="Basic Footgear â€” Gear Up. Stand Bold." class="block" style="height:52px; width:auto; max-width:180px; object-fit:contain; border-radius:8px;">
+                    <img src="./assestes/slipperprojectlogo.jpg" decoding="async" alt="Basic Footgear - Gear Up. Stand Bold." class="block" style="height:52px; width:auto; max-width:180px; object-fit:contain; border-radius:8px;">
                 </span>
                 <p class="text-xs" style="color:#B9B2AD">Luxury in Every Step.</p>
             </div>
@@ -845,7 +829,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-mutedText">
-            <p>Â© 2026 BASIC FOOTGEAR. All rights reserved.</p>
+            <p>(c) 2026 BASIC FOOTGEAR. All rights reserved.</p>
             <p class="mt-2 sm:mt-0" style="color:#D5B09A">Crafted for the Modern Man</p>
         </div>
     </footer>
@@ -898,60 +882,7 @@
                     <button onclick="sendWhatsAppOrder()" class="gold-btn w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center">
                         <i class="fa-brands fa-whatsapp text-lg mr-2"></i> Confirm & Send WhatsApp Order
                     </button>
-
-                    <!-- ZERO-FEE UPI CHECKOUT: "Pay Now" fires a direct upi://pay
-                         intent to the owner's own UPI ID (pa = OWNER_UPI_ID).
-                         Money moves bank-to-bank directly â€” no gateway, no
-                         commission, no fee, no QR image needed. The customer's
-                         UPI app (GPay / PhonePe / Paytm) opens with the payee
-                         and EXACT amount pre-filled; afterwards they paste the
-                         UTR / transaction reference to confirm. -->
-                    <button id="upiPayBtn" onclick="openUpiCheckout()"
-                        class="w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center mt-3"
-                        style="background: linear-gradient(135deg, #D4AF37, #B8860B); color: #1A0A10; border: 1px solid rgba(255,255,255,0.3);">
-                        <i class="fa-solid fa-qrcode text-lg mr-2"></i> Pay via UPI â€” Zero Fee
-                    </button>
-
-                    <div id="upiPayPanel" class="hidden mt-3 rounded-lg border border-luxuryBorder bg-obsidian p-3 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-black uppercase tracking-widest text-gold">UPI Payment</span>
-                            <button onclick="closeUpiCheckout()" aria-label="Back to checkout"
-                                class="text-mutedText hover:text-gold text-lg leading-none"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] text-mutedText uppercase tracking-wider">Amount to Pay</div>
-                            <div id="upiAmountDisplay" class="font-serif text-2xl font-black text-gold">₹0</div>
-                        </div>
-                        <button id="upiPayNowBtn" onclick="launchUpiIntent()"
-                            class="w-full py-3.5 rounded-lg font-black text-sm uppercase tracking-wider flex items-center justify-center"
-                            style="background: linear-gradient(135deg, #10B981, #059669); color: #ECFDF5; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 8px 20px rgba(16,185,129,0.35);">
-                            <i class="fa-solid fa-bolt text-lg mr-2"></i> Pay Now (<span id="upiPayNowAmount">₹0</span>)
-                        </button>
-                        <p class="text-[10.5px] text-mutedText text-center leading-relaxed">
-                            Tap Pay Now â€” your UPI app (<span class="text-gold font-bold">GPay / PhonePe / Paytm / any UPI app</span>)
-                            opens with the payee &amp; exact amount pre-filled automatically. After paying, enter the UTR below.
-                        </p>
-                        <div class="text-center text-[10px] text-mutedText">
-                            Paying to <span id="upiPayeeDisplay" class="text-gold font-semibold"></span>
-                        </div>
-                        <div>
-                            <label for="upiUtrInput" class="block text-[11px] text-mutedText mb-1">UTR / Transaction Reference No. <span class="text-gold">*</span></label>
-                            <input type="text" id="upiUtrInput" placeholder="e.g. 402312345678" autocomplete="off"
-                                class="w-full bg-charcoal border border-luxuryBorder rounded text-xs p-2.5 text-ivory focus:border-gold focus:outline-none">
-                            <p class="text-[10px] text-mutedText mt-1">Copy it from your payment app's success screen â€” we verify before dispatch.</p>
-                        </div>
-                        <button onclick="confirmUpiOrder()"
-                            class="w-full py-3 rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center"
-                            style="background: linear-gradient(135deg, #065F46, #10B981); color: #ECFDF5; border: 1px solid rgba(255,255,255,0.25);">
-                            <i class="fa-solid fa-circle-check text-lg mr-2"></i> Confirm Order â€” Paid via UPI
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Slipper & Shoe Size Guide Modal -->
+<!-- Slipper & Shoe Size Guide Modal -->
     <div id="sizeGuideModal" class="fixed inset-0 bg-obsidian/90 backdrop-blur-md hidden z-[70] flex items-center justify-center p-4"
          onclick="if(event.target===this) closeSizeGuideModal()">
         <div class="bg-charcoal border border-luxuryBorder rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
@@ -961,7 +892,7 @@
                 <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">Fit &amp; Sizing</p>
             </div>
             <h3 class="font-serif font-bold text-2xl text-ivory mb-3">Slipper &amp; Shoe Size Guide</h3>
-            <p class="text-xs text-mutedText mb-5 leading-relaxed">Measure your foot from heel to the tip of your longest toe (in cm) and match it below. Between sizes or wide feet? We recommend going one size up â€” our team will double-check the fit with you on WhatsApp before dispatch.</p>
+            <p class="text-xs text-mutedText mb-5 leading-relaxed">Measure your foot from heel to the tip of your longest toe (in cm) and match it below. Between sizes or wide feet? We recommend going one size up - our team will double-check the fit with you on WhatsApp before dispatch.</p>
             <div class="rounded-lg border border-luxuryBorder overflow-hidden">
                 <table class="w-full text-xs">
                     <thead>
@@ -972,12 +903,12 @@
                         </tr>
                     </thead>
                     <tbody class="text-ivory divide-y divide-luxuryBorder/40">
-                        <tr><td class="p-3 font-bold text-gold">UK 6</td><td class="p-3">24.5 â€“ 25.4</td><td class="p-3 text-mutedText">Snug fit â€” size up for thick socks</td></tr>
-                        <tr><td class="p-3 font-bold text-gold">UK 7</td><td class="p-3">25.4 â€“ 26.2</td><td class="p-3 text-mutedText">Most ordered slipper size</td></tr>
-                        <tr><td class="p-3 font-bold text-gold">UK 8</td><td class="p-3">26.2 â€“ 27.0</td><td class="p-3 text-mutedText">True to size</td></tr>
-                        <tr><td class="p-3 font-bold text-gold">UK 9</td><td class="p-3">27.0 â€“ 27.8</td><td class="p-3 text-mutedText">True to size</td></tr>
-                        <tr><td class="p-3 font-bold text-gold">UK 10</td><td class="p-3">27.8 â€“ 28.6</td><td class="p-3 text-mutedText">Wide feet â€” try UK 11 slides</td></tr>
-                        <tr><td class="p-3 font-bold text-gold">UK 11</td><td class="p-3">28.6 â€“ 29.4</td><td class="p-3 text-mutedText">Roomiest daily-wear fit</td></tr>
+                        <tr><td class="p-3 font-bold text-gold">UK 6</td><td class="p-3">24.5 - 25.4</td><td class="p-3 text-mutedText">Snug fit - size up for thick socks</td></tr>
+                        <tr><td class="p-3 font-bold text-gold">UK 7</td><td class="p-3">25.4 - 26.2</td><td class="p-3 text-mutedText">Most ordered slipper size</td></tr>
+                        <tr><td class="p-3 font-bold text-gold">UK 8</td><td class="p-3">26.2 - 27.0</td><td class="p-3 text-mutedText">True to size</td></tr>
+                        <tr><td class="p-3 font-bold text-gold">UK 9</td><td class="p-3">27.0 - 27.8</td><td class="p-3 text-mutedText">True to size</td></tr>
+                        <tr><td class="p-3 font-bold text-gold">UK 10</td><td class="p-3">27.8 - 28.6</td><td class="p-3 text-mutedText">Wide feet - try UK 11 slides</td></tr>
+                        <tr><td class="p-3 font-bold text-gold">UK 11</td><td class="p-3">28.6 - 29.4</td><td class="p-3 text-mutedText">Roomiest daily-wear fit</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -992,13 +923,13 @@
     <!-- Application Script -->
     <script>
         // ================================================================
-        // FIRST-PAINT OWNER RESTORE â€” SYNCHRONOUS IIFE
+        // FIRST-PAINT OWNER RESTORE - SYNCHRONOUS IIFE
         // Runs the INSTANT this inline script parses: before any product
         // module, network fetch, deferred boot timer or second-block auth
         // helper exists. It reads the persisted session DIRECTLY from
-        // storage (sessionStorage â†’ localStorage mirror) and, when a valid
+        // storage (sessionStorage -> localStorage mirror) and, when a valid
         // owner session is found:
-        //   1. adds "bf-owner-live" to <html> â†’ the !important CSS override
+        //   1. adds "bf-owner-live" to <html> -> the !important CSS override
         //      force-reveals #ownerBellFab (floating bubble) and
         //      #ownerOrdersBtn (header bell) on the VERY FIRST PAINT;
         //   2. pre-fills every unread pill from the cached count
@@ -1008,7 +939,7 @@
         // visit. The real render path removes the boot class once it has
         // taken over (restoreOwnerStateImmediate).
         // NOTE: applied to the app's REAL element ids (#ownerBellFab /
-        // #ownerOrdersBtn) â€” there is no #owner-bell element in this codebase.
+        // #ownerOrdersBtn) - there is no #owner-bell element in this codebase.
         // ================================================================
         (function () {
             try {
@@ -1024,7 +955,7 @@
                         valid = !!(s && s.exp && s.exp > Date.now());
                     } catch (e2) { valid = false; }
                 }
-                if (!valid) return;   // guest / expired â†’ default CSS keeps everything hidden
+                if (!valid) return;   // guest / expired -> default CSS keeps everything hidden
 
                 // 1) High-priority reveal override (boot window)
                 try { document.documentElement.classList.add('bf-owner-live'); } catch (e3) { /* html element unavailable */ }
@@ -1034,9 +965,9 @@
                     if (fabEl) fabEl.classList.remove('hidden');
                     var headBtn = document.getElementById('ownerOrdersBtn');
                     if (headBtn) headBtn.style.display = 'inline-flex';
-                } catch (e3b) { /* DOM fragment timing â€” override CSS still covers it */ }
+                } catch (e3b) { /* DOM fragment timing - override CSS still covers it */ }
 
-                // 2) Cached unread count â†’ pills pre-filled on the first paint
+                // 2) Cached unread count -> pills pre-filled on the first paint
                 try {
                     var cached = parseInt(window.localStorage.getItem('bfOwnerUnreadCount'), 10) || 0;
                     if (cached >= 1) {
@@ -1068,7 +999,7 @@
                 image: './assestes/menslipper1.webp',
                 // Full 3-angle coverage: Front / Side Profile / Top-Sole
                 imgFront: './assestes/menslipper1.webp',
-                imgSide: './assestes/menslipper1_side.webp',   // mirrored studio shot â€” real file on disk
+                imgSide: './assestes/menslipper1_side.webp',   // mirrored studio shot - real file on disk
                 imgTop: './assestes/backside1.webp',
                 description: 'Premium F1 motorsport edition slides with cushioned comfort.',
                 sizes: [6, 7, 8, 9, 10, 11],
@@ -1090,7 +1021,7 @@
                 image: './assestes/menslipper2.webp',
                 // Full 3-angle coverage: Front / Side Profile / Top-Sole
                 imgFront: './assestes/menslipper2.webp',
-                imgSide: './assestes/menslipper2_side.webp',   // mirrored studio shot â€” real file on disk
+                imgSide: './assestes/menslipper2_side.webp',   // mirrored studio shot - real file on disk
                 imgTop: './assestes/backside2.webp',
                 description: 'Authentic cork footbed sandals with adjustable navy suede strap.',
                 sizes: [7, 8, 9, 10],
@@ -1149,7 +1080,7 @@
                 images: {
                     top: './assestes/menslipper3.webp',
                     back: './assestes/backside3.webp',
-                    left: { standin: 'mirror' }   // no file on disk â€” mirrored primary
+                    left: { standin: 'mirror' }   // no file on disk - mirrored primary
                 }
             },
             {
@@ -1164,7 +1095,7 @@
                 description: 'Double monk straps with brass buckles and Goodyear welt build.',
                 sizes: [8, 9, 10, 11],
                 // Card-level color variants (swatches switch the photo file itself).
-                // zoom: per-variant scale override â€” source photos carry different white
+                // zoom: per-variant scale override - source photos carry different white
                 // margins, so each is scaled so the SHOE fills the tile like items 1-2 do.
                 cardVariants: [
                     {
@@ -1246,7 +1177,7 @@
                 // Photos normalized on disk to the same fill style as the other shoe
                 // models (trimmed transparent/white margins, scale-matched to items 1/2),
                 // so the card fills its tile exactly like the shoes beside it.
-                // (Previously a portrait canvas that needed zoom: 2.2 â€” dead config on
+                // (Previously a portrait canvas that needed zoom: 2.2 - dead config on
                 // angle-dot cards; removed in favor of normalized source files.)
                 images: {
                     top: './assestes/menshoe6.webp',
@@ -1281,7 +1212,7 @@
         // identify it in one tap. The link is the LIVE VERCEL ROOT page with a
         // product query parameter:
         //   https://slipperproject.vercel.app/?product=<id>
-        // (Root + query, NOT a /product path â€” the site is a single-page app,
+        // (Root + query, NOT a /product path - the site is a single-page app,
         // so path-style links would 404 on static hosting. The SPA's boot
         // handler reads ?product= / ?openProduct= / #<id> and opens the
         // product modal automatically.) Because it is a plain https URL,
@@ -1294,11 +1225,11 @@
 
         // ===== CENTRAL DYNAMIC-PRODUCT RESOLVER =====
         // Deep links, the WhatsApp message builder and the product modal ALL
-        // go through this. Lookup order: live PRODUCTS array â†’ in-memory
-        // DYNAMIC_PRODUCTS â†’ a FRESH localStorage read of 'bfDynamicProducts'.
+        // go through this. Lookup order: live PRODUCTS array -> in-memory
+        // DYNAMIC_PRODUCTS -> a FRESH localStorage read of 'bfDynamicProducts'.
         // A product found only in storage is rehydrated back into PRODUCTS
         // (and DYNAMIC_PRODUCTS) so the modal, cart, angle slider and grid all
-        // see the exact same object â€” the deep-link tap can never "miss" a
+        // see the exact same object - the deep-link tap can never "miss" a
         // product the owner actually saved on this device.
         function findProductAnywhere(id) {
             if (!id) return null;
@@ -1318,7 +1249,7 @@
         }
 
         function getProductImageLink(id) {
-            // Strict shareable format â€” NEVER path-style, so it can never 404.
+            // Strict shareable format - NEVER path-style, so it can never 404.
             // The resolver (not just PRODUCTS) decides if the id is known, so
             // every owner-added dynamic product ALWAYS gets its link injected
             // into the WhatsApp order message.
@@ -1329,7 +1260,7 @@
 
         // ===== GOOGLE APPS SCRIPT BACKEND LAYER =====
         // Paste your deployed Apps Script Web App /exec URL here. Until a URL
-        // is set the app transparently falls back to localStorage-only mode â€”
+        // is set the app transparently falls back to localStorage-only mode -
         // every feature keeps working, dynamic products just stay on this
         // device. Once set, products sync across ALL devices.
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwg-Jc2NNS9_nndxCxaknWta7uHcGNc99pyp1WqpWEcphbawa6YdMpXVTwyxWp8uatS/exec';
@@ -1348,7 +1279,7 @@
 
         // Normalize a backend record {id,title,category,price,image,description,stock}
         // into the FULL storefront shape the grid/modal/cart expect (3-angle
-        // images with stand-ins, sizes, tag â€” identical to handleAddProduct's
+        // images with stand-ins, sizes, tag - identical to handleAddProduct's
         // storefrontProduct), so backend products render exactly like
         // owner-added ones.
         function backendToStorefront(p) {
@@ -1366,7 +1297,7 @@
                 images: cat === 'shoes'
                     ? { top: img || { standin: 'mirror' }, left: img || { standin: 'detail' }, back: img || { standin: 'closeup' } }
                     : { top: img || { standin: 'closeup' }, left: { standin: 'mirror' }, back: { standin: 'detail' } },
-                description: p.description || 'Handpicked by the boutique owner â€” fresh addition to the collection.',
+                description: p.description || 'Handpicked by the boutique owner - fresh addition to the collection.',
                 sizes: [6, 7, 8, 9, 10, 11],
                 stock: p.stock
             };
@@ -1455,7 +1386,7 @@
 
         // POST a new product. A text/plain body avoids the CORS preflight
         // which Apps Script web apps never answer. Fire-and-forget: the
-        // product is ALREADY live in the storefront â€” the POST syncs it to
+        // product is ALREADY live in the storefront - the POST syncs it to
         // every other device.
         function postProductToBackend(sp) {
             if (!backendEnabled()) return Promise.resolve(false);
@@ -1475,17 +1406,17 @@
                 body: JSON.stringify(payload)
             })
                 .then(r => {
-                    if (r.ok) showToast('Product synced to cloud â€” its link opens on every device now!');
+                    if (r.ok) showToast('Product synced to cloud - its link opens on every device now!');
                     return r.ok;
                 })
                 .catch(() => {
-                    showToast('Cloud sync failed â€” product stays live on this device.');
+                    showToast('Cloud sync failed - product stays live on this device.');
                     return false;
                 });
         }
 
         // Order cloud sync: every COD checkout is POSTed to the backend
-        // 'Orders' sheet (type:'order' routes it there). Silent on success â€”
+        // 'Orders' sheet (type:'order' routes it there). Silent on success -
         // the checkout already shows its own toast; failures are console-logged
         // and the order remains safely saved in local dashboard storage.
         function postOrderToBackend(order) {
@@ -1501,7 +1432,7 @@
                 price: order.price,
                 address: order.address,
                 status: order.status,
-                paymentMode: order.paymentMode || (String(order.id || '').startsWith('UPI-') ? 'UPI' : 'COD'),
+                paymentMode: 'COD',
                 source: order.source
             });
             const send = () => backendFetch('', {
@@ -1547,7 +1478,7 @@
         }
 
         // ASYNC deep-link resolution: instant local lookups first, then the
-        // backend. This is what makes a WhatsApp link resolve on ANY device â€”
+        // backend. This is what makes a WhatsApp link resolve on ANY device -
         // no more 'not on this device' when the backend knows the product.
         function resolveProductWithBackend(id) {
             const local = findProductAnywhere(id);
@@ -1558,7 +1489,7 @@
         // ===== APP ICON BADGE (@capawesome/capacitor-badge) =====
         // Launcher icon counter for the admin device: +1 for every incoming
         // order push (app open), cleared when the admin opens the orders
-        // dashboard. Android-only â€” the plugin is simply absent on web, so
+        // dashboard. Android-only - the plugin is simply absent on web, so
         // every call no-ops silently there.
         function badgeReady() {
             return !!(window.Capacitor && Capacitor.isPluginAvailable('Badge'));
@@ -1577,17 +1508,17 @@
         }
 
         // ===== OWNER-ONLY LIVE UNREAD DISPLAY (banner + header icon) =====
-        // Rendered ONLY while a valid admin session exists â€” customers and
+        // Rendered ONLY while a valid admin session exists - customers and
         // guests never see either. Count = backend's real-time "New Order"
         // rows (?action=unreadcount).
         function updateOwnerBanner(count) {
             const n = Math.max(0, parseInt(count) || 0);
-            window.__ownerUnreadCount = n;   // last known count â€” closeAdminDashboard() re-renders from it
-            // session re-checked EVERY update â€” an expired owner session
+            window.__ownerUnreadCount = n;   // last known count - closeAdminDashboard() re-renders from it
+            // session re-checked EVERY update - an expired owner session
             // instantly hides everything, and a successful login brings it
             // straight back (refreshOwnerUnread() runs after sign-in).
             // FALLBACK: during a synchronous boot call the second script
-            // block (auth helpers) may not be parsed yet â€” adminHasValidSession
+            // block (auth helpers) may not be parsed yet - adminHasValidSession
             // undefined must NOT flip the owner's bell off. The inline
             // storage read (same shape the helpers use) covers that window
             // so the bell survives every render path.
@@ -1634,7 +1565,7 @@
             }
 
             // 3) Floating admin bell FAB (bottom-right): mirrors the header
-            //    bell exactly â€” owner sees it at ANY count, the red pill only
+            //    bell exactly - owner sees it at ANY count, the red pill only
             //    when there is something pending. One render path for every
             //    surface, so header bell, banner and FAB can never disagree.
             const fab = document.getElementById('ownerBellFab');
@@ -1659,10 +1590,10 @@
         }
 
         // INLINE OWNER-SESSION READ (block-local, no cross-block dependency):
-        // reads the persisted session DIRECTLY from sessionStorage â†’ the
+        // reads the persisted session DIRECTLY from sessionStorage -> the
         // localStorage mirror and checks only the expiry. Used when the
         // second script block's auth helpers are not parsed yet (synchronous
-        // boot moment) â€” the bell must never flicker off in that window.
+        // boot moment) - the bell must never flicker off in that window.
         function ownerSessionLikelyValid() {
             try {
                 let raw = null;
@@ -1678,10 +1609,10 @@
             }
         }
 
-        // OWNER-ONLY LIVE UNREAD REFRESH â€” one backend call updates BOTH the
+        // OWNER-ONLY LIVE UNREAD REFRESH - one backend call updates BOTH the
         // floating banner (session-gated) and the launcher badge. Pushes that
         // arrive while the app is closed can't run JS, so this also runs on
-        // boot / resume â€” no reliance on (often broken) launcher badges.
+        // boot / resume - no reliance on (often broken) launcher badges.
         function refreshOwnerUnread() {
             if (!backendEnabled()) return Promise.resolve(false);
             return backendFetch('?action=unreadcount')
@@ -1689,19 +1620,19 @@
                 .then(j => {
                     if (!j || j.count == null) return false;
                     const n = Math.max(0, parseInt(j.count, 10) || 0);
-                    // Persist the LAST REAL count â€” the boot IIFE reads this so
+                    // Persist the LAST REAL count - the boot IIFE reads this so
                     // the next launch paints the pill before any network runs.
                     try { localStorage.setItem('bfOwnerUnreadCount', String(n)); } catch (err) { /* best-effort */ }
                     updateOwnerBanner(n);   // floating banner + FAB (owner-only)
                     badgeSet(n);            // launcher badge (silent no-op on web)
                     return true;
                 })
-                .catch(() => false);   // offline â†’ keep the last values as-is
+                .catch(() => false);   // offline -> keep the last values as-is
         }
-        // Kept for the existing push/resume hooks â€” same pipeline, new name.
+        // Kept for the existing push/resume hooks - same pipeline, new name.
         function syncBadgeFromBackend() { return refreshOwnerUnread(); }
 
-        // INSTANT ORDERS CATCH-UP â€” fires ONLY when the admin dashboard is
+        // INSTANT ORDERS CATCH-UP - fires ONLY when the admin dashboard is
         // actually on screen. Used by every "something just happened" hook:
         // app resume (foreground), visibilitychange, a successful checkout
         // post, and an incoming FCM new-order push. The dashboard then sees
@@ -1720,12 +1651,12 @@
         }
 
         // Boot/live wiring for the owner unread display (floating banner +
-        // header bell icon + launcher badge). Runs on EVERY platform â€” the
+        // header bell icon + launcher badge). Runs on EVERY platform - the
         // header icon must also work on the web storefront, not only in the
         // APK, so this is deliberately OUTSIDE initPushNotifications().
         function initOwnerUnread() {
             // First pull immediately. If the network wasn't ready yet (APK
-            // cold start, radio wake-up) the boot fetch can fail silently â€”
+            // cold start, radio wake-up) the boot fetch can fail silently -
             // ONE delayed retry rescues it so the pill/count still lands
             // right on the home page without a dashboard round trip.
             refreshOwnerUnread().then(ok => {
@@ -1750,15 +1681,15 @@
                         }
                     });
                 }
-            } catch (err) { /* best-effort â€” pushes still update the display */ }
+            } catch (err) { /* best-effort - pushes still update the display */ }
         }
 
-        // INSTANT OWNER STATE RESTORE AT BOOT â€” runs SYNCHRONOUSLY as the
+        // INSTANT OWNER STATE RESTORE AT BOOT - runs SYNCHRONOUSLY as the
         // very first statement of bootStorefront(), before any navigation or
         // other boot step. Everything here lives in THIS script block (no
         // dependency on the second block's auth helpers), so an owner with a
         // valid persisted session sees the header bell the moment the first
-        // paint settles â€” no Admin Dashboard round trip, no timer wait, and
+        // paint settles - no Admin Dashboard round trip, no timer wait, and
         // no earlier boot step can throw past it. The unread count fetch also
         // fires right away so the pill lands on the home page; the deferred
         // autoCheckOwnerSession() backup then re-verifies with the real
@@ -1773,7 +1704,7 @@
                     if (valid) fab.classList.remove('hidden');   // floating bell with the first paint
                     else fab.classList.add('hidden');
                 }
-                // Real render path has taken over â†’ retire the IIFE's
+                // Real render path has taken over -> retire the IIFE's
                 // !important boot override (dashboard-open hiding etc.
                 // must keep working normally from here on).
                 try { document.documentElement.classList.remove('bf-owner-live'); } catch (err) { /* stub env */ }
@@ -1785,14 +1716,14 @@
                     const banner = document.getElementById('ownerBanner');
                     if (banner) banner.classList.add('hidden');
                 }
-            } catch (err) { /* DOM fragment not ready â€” deferred backup covers it */ }
+            } catch (err) { /* DOM fragment not ready - deferred backup covers it */ }
             if (valid) refreshOwnerUnread();   // pill + banner + FAB + launcher badge, home page-à®‡à®²à¯‡à®¯à¯‡
         }
 
         // ===== PUSH NOTIFICATIONS (FCM via @capacitor/push-notifications) =====
-        // Android app only. Flow: Android 13 permission â†’ FCM register â†’
-        // token uploaded to the backend 'Tokens' sheet â†’ incoming pushes show
-        // a toast â†’ TAPPING a push that carries data.product opens that exact
+        // Android app only. Flow: Android 13 permission -> FCM register ->
+        // token uploaded to the backend 'Tokens' sheet -> incoming pushes show
+        // a toast -> TAPPING a push that carries data.product opens that exact
         // product (same deep-link pipeline as WhatsApp links).
         function postTokenToBackend(token, platform) {
             if (!backendEnabled() || !token) return Promise.resolve(false);
@@ -1819,7 +1750,7 @@
                 });
             return send().then(ok => {
                 if (ok) return ok;
-                // ONE delayed retry (5s) â€” covers a dropped connection at
+                // ONE delayed retry (5s) - covers a dropped connection at
                 // app startup (registration fired before the network was up).
                 return new Promise(resolve => setTimeout(() => { send().then(resolve); }, 5000));
             });
@@ -1834,9 +1765,9 @@
                         || result.notifications === 'granted'
                         || result.granted === true);
                     if (granted) PushPlugin.register();
-                }).catch(() => { /* permission denied â€” push stays off, app unaffected */ });
+                }).catch(() => { /* permission denied - push stays off, app unaffected */ });
 
-                // FCM token (refreshes occasionally â€” re-uploaded on every boot)
+                // FCM token (refreshes occasionally - re-uploaded on every boot)
                 PushPlugin.addListener('registration', value => {
                     if (value && value.value) postTokenToBackend(value.value, 'android');
                 });
@@ -1844,9 +1775,9 @@
                     console.warn('FCM registration failed:', err);
                 });
 
-                // App is OPEN when the push arrives â†’ in-app toast + badge.
+                // App is OPEN when the push arrives -> in-app toast + badge.
                 // The backend sends the exact unread-order count in data.badge
-                // (data.badge + android.notification.notificationCount) â€”
+                // (data.badge + android.notification.notificationCount) -
                 // badgeSet with the true total beats blind +1 increments
                 // (missed pushes can no longer drift the counter).
                 PushPlugin.addListener('pushNotificationReceived', notification => {
@@ -1859,11 +1790,11 @@
                         refreshOwnerUnread();     // pull the authoritative count for the banner
                     }
                     // FCM PUSH BRIDGE: this IS a new-order broadcast from the
-                    // backend â€” if the dashboard is open, pull the fresh order
+                    // backend - if the dashboard is open, pull the fresh order
                     // list right now (seconds, not one poll cycle).
                     syncOrdersIfDashboardOpen();
                     if (notification) {
-                        showToast(((notification.title || 'New update') + (notification.body ? ' â€” ' + notification.body : '')).slice(0, 90));
+                        showToast(((notification.title || 'New update') + (notification.body ? ' - ' + notification.body : '')).slice(0, 90));
                     }
                 });
 
@@ -1874,7 +1805,7 @@
                     const data = action && action.notification && action.notification.data;
                     const pid = data && (data.product || data.productId);
                     if (pid) {
-                        // same resolver pipeline as WhatsApp links (local â†’ backend)
+                        // same resolver pipeline as WhatsApp links (local -> backend)
                         resolveProductWithBackend(pid).then(p => {
                             if (p) {
                                 navigateTo(p.category === 'shoes' ? 'shoes' : 'slippers');
@@ -1882,15 +1813,15 @@
                             }
                         });
                     } else if (data && data.order && adminHasValidSession && adminHasValidSession()) {
-                        setTimeout(() => openAdminDashboard(), 350);   // orders screen â†’ badge cleared there
+                        setTimeout(() => openAdminDashboard(), 350);   // orders screen -> badge cleared there
                     }
                 });
 
                 // Refresh points now live in initOwnerUnread() (boot + resume
-                // + 60s poll) â€” called from bootStorefront on every platform,
+                // + 60s poll) - called from bootStorefront on every platform,
                 // so the header icon works on web too. Push arrival updates
                 // the display directly through the listener above.
-            } catch (err) { /* plugin bridge not ready â€” push stays off */ }
+            } catch (err) { /* plugin bridge not ready - push stays off */ }
         }
 
         // Copy a product's shareable deep link to the clipboard (Admin Portal
@@ -1902,7 +1833,7 @@
             if (!link) { showToast('Could not build a link for this product.'); return; }
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(link).then(
-                    () => showToast('Product link copied â€” paste it in WhatsApp, status or ads!'),
+                    () => showToast('Product link copied - paste it in WhatsApp, status or ads!'),
                     () => copyProductLinkFallback(link, true)
                 );
             } else {
@@ -1928,7 +1859,7 @@
                 document.body.removeChild(ta);
             } catch (err) { ok = false; }
             if (ok) {
-                showToast('Product link copied â€” paste it in WhatsApp, status or ads!');
+                showToast('Product link copied - paste it in WhatsApp, status or ads!');
             } else {
                 showToast(wasApiFailure
                     ? 'Copy failed. Link: ' + text
@@ -1944,9 +1875,9 @@
             const p = findProductAnywhere(id);
             const link = getProductImageLink(id);
             if (!p || !link) { showToast('Could not build a share link for this product.'); return; }
-            const msg = p.name + ' â€” ₹' + (p.price || 0).toLocaleString('en-IN') + ' at BASIC FOOTGEAR\nView: ' + link;
+            const msg = p.name + ' - ₹' + (p.price || 0).toLocaleString('en-IN') + ' at BASIC FOOTGEAR\nView: ' + link;
             if (navigator.share) {
-                navigator.share({ title: p.name + ' â€” BASIC FOOTGEAR', text: msg, url: link })
+                navigator.share({ title: p.name + ' - BASIC FOOTGEAR', text: msg, url: link })
                     .then(() => showToast('Shared! Your friend can open the product directly.'))
                     .catch(() => { /* user cancelled the share sheet */ });
             } else {
@@ -1958,7 +1889,7 @@
 
         // ---------- Everyday Style Generator: curated 10-piece MEN'S FOOTWEAR lineup ----------
         // Adds 7 additional slipper/sandal entries (with the 3 originals = 10 total) using
-        // varied names, realistic ₹ prices, sizes 6â€“11, colors and reliable placeholder images.
+        // varied names, realistic ₹ prices, sizes 6-11, colors and reliable placeholder images.
         const SLIPPER_BASE_NAMES = [
             'Kolhapuri Chappal', 'Leather Slide Slipper', 'V-Strap Daily Chappal', 'Memory Foam Ortho Slipper',
             'Toe-Ring Ethnic Chappal', 'Rubber Flip-Flops', 'Peshawari Slipper', 'PU Leather Slider',
@@ -1996,7 +1927,7 @@
             const v = String(value == null ? '' : value).trim();
             return /^#[0-9A-Fa-f]{3,8}$/.test(v) ? v : 'transparent';
         }
-        // 47-image shared pool (all HTTP 200, no shoes/sneakers/heels) â€” the first 7 are used
+        // 47-image shared pool (all HTTP 200, no shoes/sneakers/heels) - the first 7 are used
         // for the generated items; the rest serve as color-variant imagery via the modulo maps below
         const SLIPPER_IMAGES = [
             'https://images.pexels.com/photos/11664691/pexels-photo-11664691.jpeg?auto=compress&cs=tinysrgb&w=800',
@@ -2048,7 +1979,7 @@
             'https://images.pexels.com/photos/31129829/pexels-photo-31129829.jpeg?auto=compress&cs=tinysrgb&w=800'
         ];
 
-        // 10 local product photos shipped in the project root (menslipper1.jpg â€¦ menslipper10.png);
+        // 10 local product photos shipped in the project root (menslipper1.jpg ... menslipper10.png);
         // entries 1-3 above already use the first three files, so the generator maps indices 4-10 here.
         const LOCAL_SLIPPER_IMAGES = [
             './assestes/menslipper4.webp',
@@ -2094,21 +2025,21 @@
                 id: 'sl-g' + i,
                 name: SLIPPER_NAME_OVERRIDES[i] || `${qualifier} ${baseName}`,
                 category: 'slippers',
-                price: 349 + ((i % 20) * 80),                                   // ₹349 â€“ ₹1,869
-                rating: Math.round((4.0 + ((i * 7) % 10) / 10) * 10) / 10,       // 4.0 â€“ 4.9
+                price: 349 + ((i % 20) * 80),                                   // ₹349 - ₹1,869
+                rating: Math.round((4.0 + ((i * 7) % 10) / 10) * 10) / 10,       // 4.0 - 4.9
                 reviews: 5 + ((i * 11) % 56),
                 tag: ['Everyday', 'Comfort', 'Value Buy', 'New', 'Bestseller', 'Festive'][(i - 1) % 6],
                 image: mainImg,                                                    // local hi-res product photo
                 images: {
                     top: mainImg,
-                    // backside1â€“10.png exist on disk â€” only wire a sole view when the
+                    // backside1-10.png exist on disk - only wire a sole view when the
                     // file is real (never fabricate paths that 404 on every render)
                     ...(i <= 7 ? { back: './assestes/backside' + (i + 3) + '.webp' } : {}),
-                    // Side profile: no dedicated file â€” mirrored primary stand-in
+                    // Side profile: no dedicated file - mirrored primary stand-in
                     // (rendered with the same scaleX(-1) flip the interactive slider uses)
                     left: { standin: 'mirror' }
                 },
-                description: SLIPPER_DESCRIPTION_OVERRIDES[i] || `Sturdy ${baseName.toLowerCase()} in a smart ${color.toLowerCase()} finish with a soft cushioned sole â€” easy, comfortable wear for home, work, and street use.`,
+                description: SLIPPER_DESCRIPTION_OVERRIDES[i] || `Sturdy ${baseName.toLowerCase()} in a smart ${color.toLowerCase()} finish with a soft cushioned sole - easy, comfortable wear for home, work, and street use.`,
                 sizes: SLIPPER_SIZE_SETS[(i - 1) % SLIPPER_SIZE_SETS.length],
                 color: color,
                 // Color-to-image mapping: every color variant shows the same local hi-res photo;
@@ -2135,18 +2066,18 @@
         // Owner-added products (Admin Dashboard -> "Add New Footwear Model"):
         // persisted in localStorage, hydrated into the live PRODUCTS catalog
         // at the very front so they lead New Arrivals, their category page,
-        // home featured grid, search, cart and the product modal â€” no reloads.
+        // home featured grid, search, cart and the product modal - no reloads.
         // ============================================================
         let DYNAMIC_PRODUCTS = [];
         try { DYNAMIC_PRODUCTS = JSON.parse(localStorage.getItem('bfDynamicProducts') || '[]'); } catch (err) { DYNAMIC_PRODUCTS = []; }
         // Legacy-session migration: dynamic products saved by older admin sessions
         // carry partial slot mappings (some with only 2 chips showing). Rebuild
         // every owner product into the CURRENT always-3-chip mapping at hydration:
-        //   SHOES   â†’ Side Profile leads (real side upload, else mirrored stand-in),
+        //   SHOES   -> Side Profile leads (real side upload, else mirrored stand-in),
         //             Top View (real top upload, else detail stand-in),
-        //             Front Angle (real front upload, else close-up stand-in) â€”
+        //             Front Angle (real front upload, else close-up stand-in) -
         //             all three canonical chips always present.
-        //   SLIPPERSâ†’ Side Profile / Alternate Side / Sole / Bottom â€” canonical
+        //   SLIPPERS-> Side Profile / Alternate Side / Sole / Bottom - canonical
         //             labels inherited, every slot covered by real photo or stand-in.
         function remapLegacyOwnerProductAngles(p) {
             if (!p || !p.id || p.cardVariants) return;
@@ -2155,10 +2086,10 @@
             const top = p.imgTop || null;
             if (!front && !side && !top && !p.img) return;   // not an owner upload record
             // Robustness guards: legacy/partial records may be missing the images{}
-            // map, the primary image, or the size run â€” every owner record leaves
+            // map, the primary image, or the size run - every owner record leaves
             // here complete regardless of what was persisted.
             if (!Array.isArray(p.sizes) || !p.sizes.length) p.sizes = [6, 7, 8, 9, 10, 11];
-            if (!p.description) p.description = 'Handpicked by the boutique owner â€” fresh addition to the collection.';
+            if (!p.description) p.description = 'Handpicked by the boutique owner - fresh addition to the collection.';
             if (!p.img) p.img = front || side || top;
             if (p.category === 'shoes' || p.category === 'Shoes') {
                 const frontSrc = front || p.img;
@@ -2204,7 +2135,7 @@
 
         // Color & Size selection state for the product modal.
         // Color selection lives ONLY on the designated shoe (sh-3, Sultan Double
-        // Monk Straps) via its cardVariants â€” every other model displays its true
+        // Monk Straps) via its cardVariants - every other model displays its true
         // photo with NO color chooser and NO simulated tinting.
         let selectedColor = '';                    // only meaningful for card-variant models (sh-3)
         let selectedSize = null;                   // user must pick (validated on Add)
@@ -2220,7 +2151,7 @@
             return (product.cardVariants.find(v => v.name === name) || product.cardVariants[0]).image;
         }
 
-        // Per-variant / per-product zoom â€” source photos carry different white margins,
+        // Per-variant / per-product zoom - source photos carry different white margins,
         // so each is scaled so the shoe subject fills the tile like the large shoe photos
         function variantZoom(product, name) {
             if (!product) return 1;
@@ -2287,7 +2218,7 @@
             const main = document.getElementById('mainContent');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            // Update active header styling (underline bar is always present â€” only its
+            // Update active header styling (underline bar is always present - only its
             // color changes, so neighbours never reflow when the active link changes)
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if(btn.dataset.page === page) {
@@ -2345,7 +2276,7 @@
             if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
             heroTimer = setInterval(() => {
                 const carousel = document.getElementById('heroCarousel');
-                if (!carousel) { clearInterval(heroTimer); heroTimer = null; return; } // home page left â€” stop cleanly
+                if (!carousel) { clearInterval(heroTimer); heroTimer = null; return; } // home page left - stop cleanly
                 heroPaint(carousel, heroIndex + 1);
             }, 3000);
         }
@@ -2364,31 +2295,31 @@
                             <img src="./assestes/slide1.webp" fetchpriority="high" width="2060" height="763"
                                  srcset="./assestes/slide1_480.webp 480w, ./assestes/slide1_800.webp 800w, ./assestes/slide1.webp 2060w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
-                                 alt="Street Wear â€” We Don't Follow Trends, We Set the Standards. Lifestyle, Comfort, Culture."
+                                 alt="Street Wear - We Don't Follow Trends, We Set the Standards. Lifestyle, Comfort, Culture."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
                                  style="opacity: 1; object-position: center;">
                             <img src="./assestes/slide2.webp" fetchpriority="low" decoding="async" width="2065" height="761"
                                  srcset="./assestes/slide2_480.webp 480w, ./assestes/slide2_800.webp 800w, ./assestes/slide2.webp 2065w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
-                                 alt="Classic Comfort. Modern Confidence. â€” Unstoppable Time to Style."
+                                 alt="Classic Comfort. Modern Confidence. - Unstoppable Time to Style."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
                                  style="opacity: 0; object-position: center;">
                             <img src="./assestes/slide3.webp" fetchpriority="low" decoding="async" width="2066" height="761"
                                  srcset="./assestes/slide3_480.webp 480w, ./assestes/slide3_800.webp 800w, ./assestes/slide3.webp 2066w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
-                                 alt="Relaxed Fit, Refined Look â€” handcrafted leather slide sandals."
+                                 alt="Relaxed Fit, Refined Look - handcrafted leather slide sandals."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
                                  style="opacity: 0; object-position: center;">
                             <img src="./assestes/slide4.webp" fetchpriority="low" decoding="async" width="2070" height="760"
                                  srcset="./assestes/slide4_480.webp 480w, ./assestes/slide4_800.webp 800w, ./assestes/slide4.webp 2070w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
-                                 alt="Walk Your Journey â€” light and strong BASIC FOOTGEAR lifestyle footwear."
+                                 alt="Walk Your Journey - light and strong BASIC FOOTGEAR lifestyle footwear."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
                                  style="opacity: 0; object-position: center;">
                             <img src="./assestes/slide5.webp" fetchpriority="low" decoding="async" width="2067" height="761"
                                  srcset="./assestes/slide5_480.webp 480w, ./assestes/slide5_800.webp 800w, ./assestes/slide5.webp 2067w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
-                                 alt="The Sandals You'll Reach for All Summer â€” Easy Style for Everyday Plans."
+                                 alt="The Sandals You'll Reach for All Summer - Easy Style for Everyday Plans."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
                                  style="opacity: 0; object-position: center;">
                         </div>
@@ -2531,7 +2462,7 @@
                     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 h-full flex flex-col justify-center about-hero-text">
                         <nav class="text-xs text-[#B9B2AD] mb-8 lg:mb-10" aria-label="Breadcrumb">
                             <button onclick="navigateTo('home')" class="hover:text-gold transition">Home</button>
-                            <span class="mx-2 text-[#D5B09A]">â€º</span>
+                            <span class="mx-2 text-[#D5B09A]">></span>
                             <span class="text-[#F5F1ED]">About Us</span>
                         </nav>
                         <p class="about-label mb-3">Our Story</p>
@@ -2541,18 +2472,18 @@
                         </h1>
                         <div class="flex items-center gap-3 mt-7">
                             <span class="w-10 h-px flex-shrink-0" style="background:rgba(213,176,154,0.7)"></span>
-                            <p class="text-sm" style="color:#D5B09A">More than just footwear â€” we're a lifestyle.</p>
+                            <p class="text-sm" style="color:#D5B09A">More than just footwear - we're a lifestyle.</p>
                         </div>
                         <p class="mt-6 text-sm leading-relaxed text-[#B9B2AD] max-w-md">
-                            At BASIC FOOTGEAR, we believe that great footwear does more than just complete your outfit â€” it moves with you, supports your journey, and tells your story.
+                            At BASIC FOOTGEAR, we believe that great footwear does more than just complete your outfit - it moves with you, supports your journey, and tells your story.
                         </p>
                     </div>
                     <div class="hidden md:flex items-end gap-3 absolute bottom-8 right-6 lg:right-8" aria-hidden="true">
                         <div class="about-polaroid" style="transform:rotate(-4deg)">
-                            <img src="./assestes/menshoe3.webp" loading="lazy" decoding="async" alt="BASIC FOOTGEAR red sneaker â€” side view" class="w-24 lg:w-28 aspect-square object-cover">
+                            <img src="./assestes/menshoe3.webp" loading="lazy" decoding="async" alt="BASIC FOOTGEAR red sneaker - side view" class="w-24 lg:w-28 aspect-square object-cover">
                         </div>
                         <div class="about-polaroid" style="transform:rotate(3deg)">
-                            <img src="./assestes/shoetopview3.webp" loading="lazy" decoding="async" alt="BASIC FOOTGEAR red sneaker â€” top view" class="w-24 lg:w-28 aspect-square object-cover">
+                            <img src="./assestes/shoetopview3.webp" loading="lazy" decoding="async" alt="BASIC FOOTGEAR red sneaker - top view" class="w-24 lg:w-28 aspect-square object-cover">
                         </div>
                     </div>
                 </section>
@@ -2590,7 +2521,7 @@
                                     </h2>
                                     <div class="w-12 h-px mt-6 mb-6 mx-auto lg:mx-0" style="background:rgba(214,181,116,0.7)"></div>
                                     <p class="text-sm sm:text-base leading-relaxed text-[#CFC8C2] max-w-xl mx-auto lg:mx-0">
-                                        BASIC FOOTGEAR started with a simple vision â€” to create high-quality, stylish and comfortable footwear for every man. What began as a small passion project has now grown into a brand trusted by thousands of customers who value comfort, craftsmanship and timeless style.
+                                        BASIC FOOTGEAR started with a simple vision - to create high-quality, stylish and comfortable footwear for every man. What began as a small passion project has now grown into a brand trusted by thousands of customers who value comfort, craftsmanship and timeless style.
                                     </p>
                                     <div class="flex items-stretch justify-center lg:justify-start gap-10 sm:gap-14 mt-9">
                                         <div>
@@ -2618,7 +2549,7 @@
                             <h2 class="font-serif font-bold text-[#F5F1ED] leading-tight text-3xl sm:text-4xl lg:text-[2.75rem]">Built on Quality,<br>Driven by You</h2>
                             <div class="w-12 h-px my-7" style="background:rgba(213,176,154,0.5)"></div>
                             <p class="text-sm leading-relaxed text-[#B9B2AD] max-w-sm">
-                                We focus on what truly matters â€” premium materials, thoughtful design and long-lasting comfort. Our every pair is crafted to support your everyday adventures, from the office to the weekend getaway.
+                                We focus on what truly matters - premium materials, thoughtful design and long-lasting comfort. Our every pair is crafted to support your everyday adventures, from the office to the weekend getaway.
                             </p>
                             <button onclick="navigateTo('slippers')" class="about-outline-btn mt-9 inline-flex items-center gap-3 px-7 py-3.5 text-[11px] font-semibold uppercase" style="letter-spacing:0.25em">
                                 Explore Our Collection <i class="fa-solid fa-arrow-right text-xs" style="color:#D5B09A"></i>
@@ -2648,7 +2579,7 @@
                         <h2 class="font-serif font-bold text-[#F5F1ED] leading-tight text-3xl sm:text-4xl lg:text-[2.75rem]">Step into a<br>Better Tomorrow</h2>
                         <div class="w-12 h-px my-7" style="background:rgba(213,176,154,0.5)"></div>
                         <p class="text-sm leading-relaxed text-[#B9B2AD] max-w-md">
-                            We're not just building a footwear brand â€” we're building a community of men who value quality, style and purpose. With every step, we strive to make a positive impact on your life and on the world around us.
+                            We're not just building a footwear brand - we're building a community of men who value quality, style and purpose. With every step, we strive to make a positive impact on your life and on the world around us.
                         </p>
                     </div>
                     <div class="hidden sm:block absolute top-1/2 -translate-y-1/2 right-8 lg:right-24 text-center about-script text-3xl lg:text-4xl leading-[1.4] select-none" aria-hidden="true">
@@ -2701,7 +2632,7 @@
                                         <div>
                                             <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mb-1">Phone</p>
                                             <a href="tel:+919361929425" class="text-sm text-ivory hover:text-gold transition">+91 93619 29425</a>
-                                            <p class="text-xs text-mutedText mt-0.5">Mon â€” Sun, 10:00 AM â€“ 9:30 PM</p>
+                                            <p class="text-xs text-mutedText mt-0.5">Mon - Sun, 10:00 AM - 9:30 PM</p>
                                         </div>
                                     </div>
                                     <div class="flex items-start gap-4">
@@ -2716,7 +2647,7 @@
                                         <span class="flex-shrink-0 w-11 h-11 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center text-gold"><i class="fa-solid fa-location-dot text-sm"></i></span>
                                         <div>
                                             <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold mb-1">Store Address</p>
-                                            <p class="text-sm text-ivory leading-relaxed">Custom Street / Main Bazaar Junction,<br>Kayalpattinam â€“ 628204,<br>Thoothukudi District, Tamil Nadu.</p>
+                                            <p class="text-sm text-ivory leading-relaxed">Custom Street / Main Bazaar Junction,<br>Kayalpattinam - 628204,<br>Thoothukudi District, Tamil Nadu.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -2790,7 +2721,7 @@
                     </div>
                 </section>
 
-                <!-- ===== COD Workflow â€” how WhatsApp ordering works ===== -->
+                <!-- ===== COD Workflow - how WhatsApp ordering works ===== -->
                 <section id="codWorkflow" class="bg-obsidian py-16 border-y border-luxuryBorder scroll-mt-20">
                     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10">
@@ -2811,7 +2742,7 @@
                             <div class="rounded-xl border border-luxuryBorder bg-charcoal p-6 text-center hover:border-gold transition-all duration-300">
                                 <span class="font-serif text-3xl font-bold text-gold/40">2</span>
                                 <h3 class="font-serif font-bold text-ivory text-sm mt-2 mb-2">Confirm on WhatsApp</h3>
-                                <p class="text-xs text-mutedText leading-relaxed">Enter your name, WhatsApp number and address â€” the order reaches us instantly on WhatsApp.</p>
+                                <p class="text-xs text-mutedText leading-relaxed">Enter your name, WhatsApp number and address - the order reaches us instantly on WhatsApp.</p>
                             </div>
                             <div class="rounded-xl border border-luxuryBorder bg-charcoal p-6 text-center hover:border-gold transition-all duration-300">
                                 <span class="font-serif text-3xl font-bold text-gold/40">3</span>
@@ -2851,7 +2782,7 @@
                 `Message: ${message}`
             ];
             window.open('https://wa.me/919361929425?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-            showToast('Inquiry ready in WhatsApp â€” just press send!');
+            showToast('Inquiry ready in WhatsApp - just press send!');
             form.reset();
         }
 
@@ -2859,7 +2790,7 @@
         // ===== Live stock (single source of truth: 'bfStockLevels' in localStorage) =====
         // The Executive Admin Dashboard writes stock through to this key on every
         // "Update Stock" edit and then fires a 'bfStockChanged' event, which refreshes
-        // every storefront badge in place â€” no reload, no card re-render.
+        // every storefront badge in place - no reload, no card re-render.
         function storefrontStock(productId) {
             try {
                 const map = JSON.parse(localStorage.getItem('bfStockLevels') || '{}');
@@ -2961,11 +2892,11 @@
 
         // ===== Card-level multi-angle slider (slippers + shoes) =====
         // Hovering a footwear card auto-slides its available views on a steady 2s
-        // interval with a clean 0.3s opacity fade â€” no zooms, no transform morphs,
+        // interval with a clean 0.3s opacity fade - no zooms, no transform morphs,
         // no loops that feel frantic. Leaving the card stops and resets.
         // The dots remain as an optional manual switcher.
         const CARD_ANGLE_ORDER = ['top', 'left', 'back'];
-        // Canonical angle names â€” audited against the real photo files so every
+        // Canonical angle names - audited against the real photo files so every
         // label describes EXACTLY what is displayed:
         //   slippers: top slot = the 3/4 side-profile catalog photo, left slot =
         //   a mirrored/alternate side view, back slot = the sole/bottom tread shot.
@@ -2995,7 +2926,7 @@
 
         // Angle source normalizer: entries are either plain path strings or
         // stand-in markers like { standin: 'mirror' } (render the primary photo
-        // with a CSS flip â€” no network request, no 404s, no broken tiles)
+        // with a CSS flip - no network request, no 404s, no broken tiles)
         function angleSrcFor(product, imgs, key) {
             const v = imgs ? imgs[key] : null;
             if (typeof v === 'string') return v;
@@ -3011,11 +2942,11 @@
         // ===== Stand-in render styles =====
         // Every missing-angle slot of an owner-added product still gets its own
         // chip (canonical names), so the fallback view must stay VISUALLY
-        // distinct from its sibling fallbacks â€” a one-photo upload must never
+        // distinct from its sibling fallbacks - a one-photo upload must never
         // show the identical photo three times across its three dots:
-        //   mirror  â†’ plain flip (the other side look, e.g. Side Profile fallback)
-        //   detail  â†’ flip + gentle zoom (close-up framing, e.g. Top View fallback)
-        //   closeup â†’ no flip, gentle zoom (detail crop, e.g. Front Angle fallback)
+        //   mirror  -> plain flip (the other side look, e.g. Side Profile fallback)
+        //   detail  -> flip + gentle zoom (close-up framing, e.g. Top View fallback)
+        //   closeup -> no flip, gentle zoom (detail crop, e.g. Front Angle fallback)
         const STANDIN_STYLES = {
             mirror:  'scaleX(-1)',
             detail:  'scaleX(-1) scale(1.16)',
@@ -3024,10 +2955,10 @@
 
         // Transform resolver for a card/modal angle view. Stand-in views render
         // the primary photo with the style their slot stands in FOR (they exist
-        // only where no real photo covers the view) â€” including the top slot, so
+        // only where no real photo covers the view) - including the top slot, so
         // a front-only shoe's "Side Profile" stand-in looks like the other side,
         // visually distinct from the unflipped "Front Angle" view. Real files
-        // keep their slot transform (none â€” they are true photos, never re-flipped).
+        // keep their slot transform (none - they are true photos, never re-flipped).
         function angleTransformFor(product, imgs, angle) {
             const v = imgs ? imgs[angle] : null;
             if (v && typeof v === 'object' && v.standin) return STANDIN_STYLES[v.standin] || STANDIN_STYLES.mirror;
@@ -3043,7 +2974,7 @@
             const seen = new Set();
             const out = [];
             CARD_ANGLE_ORDER.forEach(a => {
-                // A slot that does not exist at all contributes NO dot of its own â€”
+                // A slot that does not exist at all contributes NO dot of its own -
                 // its fallback photo (the primary) is already covered by another view
                 // (critical when the primary itself is a mirrored stand-in: without
                 // this guard a phantom "Top View" dot would render the frontal photo)
@@ -3061,7 +2992,7 @@
         }
 
         // Every card ALWAYS starts at its primary angle (index 0 of its available
-        // views â€” the Front view / default item photo). No random or staggered
+        // views - the Front view / default item photo). No random or staggered
         // starting states: secondary angles reveal themselves only through hover
         // auto-slide, dot clicks, or the navigation controls.
         function cardDefaultAngle(product) {
@@ -3071,7 +3002,7 @@
 
         // Initial-render guard for angle cards: a missing angle file (some catalog
         // entries reference photos that don't exist yet) must NOT degrade to the
-        // generic FALLBACK_IMAGE â€” that would plaster the same stock photo across
+        // generic FALLBACK_IMAGE - that would plaster the same stock photo across
         // neighboring cards. Fall back to this product's real primary photo with the
         // same CSS stand-in flip the interactive slider uses (mirrored = side view).
         function handleCardImgError(imgEl, productId, angleKey) {
@@ -3082,7 +3013,7 @@
             imgEl.style.opacity = '1';
             imgEl.src = product.image;
             // mirrored stand-in on ANY slot (incl. the top slot of front-only
-            // shoes) â†’ flip; the legacy slipper missing-file fallback keeps its flip
+            // shoes) -> flip; the legacy slipper missing-file fallback keeps its flip
             const imgs = resolveCardImages(product);
             if (angleIsStandin(product, imgs, angleKey)) {
                 imgEl.style.transform = angleTransformFor(product, imgs, angleKey);
@@ -3134,14 +3065,14 @@
             if (!product || !product.images) return;
             const prev = cardAngle[productId];
             cardAngle[productId] = angle;
-            // live angle-name chip (top-left of the tile) â€” updated on EVERY path
+            // live angle-name chip (top-left of the tile) - updated on EVERY path
             // (clean skip, fade swap, hover slide) so the name always matches the photo
             const chip = document.querySelector(`[data-angle-chip="${productId}"]`);
             if (chip) chip.textContent = angleLabelFor(product, angle);
             const img = document.querySelector(`img[data-card-angle-img="${productId}"]`);
             if (!img) return;
             // keep the accessible alt in sync with the angle being displayed
-            img.alt = `${product.name} â€” ${angleLabelFor(product, angle)}`;
+            img.alt = `${product.name} - ${angleLabelFor(product, angle)}`;
 
             const imgs = resolveCardImages(product);
             const standin = angleIsStandin(product, imgs, angle);
@@ -3152,7 +3083,7 @@
                 img.getAttribute('src') &&
                 img.getAttribute('src').indexOf(wanted) !== -1;
             if (clean) {
-                // still make sure the dots â€” and the stand-in flip â€” reflect reality
+                // still make sure the dots - and the stand-in flip - reflect reality
                 if (standin) {
                     img.style.transform = angleTransformFor(product, imgs, angle);   // any category with a mirrored stand-in
                 }
@@ -3160,7 +3091,7 @@
                 return;
             }
 
-            // one swap token per requested change â€” an interrupting change cancels
+            // one swap token per requested change - an interrupting change cancels
             // the pending fade of the previous one (no flicker on fast switches)
             const seq = (cardSwapSeq[productId] || 0) + 1;
             cardSwapSeq[productId] = seq;
@@ -3170,11 +3101,11 @@
             img.style.transition = 'opacity 0.3s ease-in-out';
             img.style.opacity = '0';
             setTimeout(() => {
-                if (cardSwapSeq[productId] !== seq) return;   // superseded â€” skip
+                if (cardSwapSeq[productId] !== seq) return;   // superseded - skip
                 const target = angleSrcFor(product, resolveCardImages(product), angle);   // variant-aware (sh-3 color swatches)
                 if (standin) {
-                    // stand-in view: no dedicated file â€” flip the primary photo in
-                    // place (any category, ANY slot â€” incl. a front-only shoe's
+                    // stand-in view: no dedicated file - flip the primary photo in
+                    // place (any category, ANY slot - incl. a front-only shoe's
                     // top-slot "Side Profile" stand-in). Checked BEFORE the top
                     // branch so returning to the primary restores its mirror.
                     img.style.transform = angleTransformFor(product, imgs, angle);
@@ -3198,8 +3129,8 @@
                 if (!standin) {
                     img.onload = () => {
                         img.style.opacity = '1';
-                        // the REAL angle file loaded â†’ display it untransformed
-                        // (clears a previous view's stand-in flip, e.g. Left â†’ Sole)
+                        // the REAL angle file loaded -> display it untransformed
+                        // (clears a previous view's stand-in flip, e.g. Left -> Sole)
                         if (img.getAttribute('src') === target) img.style.transform = '';
                     };
                     img.src = target;
@@ -3242,7 +3173,7 @@
             if (!product) return;
 
             // Reset size choice on every open; color keeps its pre-selected default
-            // (ONLY the designated shoe sh-3 carries color variants â€” all other
+            // (ONLY the designated shoe sh-3 carries color variants - all other
             // models have no color selection at all)
             selectedSize = null;
             selectedColor = product.cardVariants
@@ -3322,10 +3253,10 @@
         }
 
         // Color/Size selection inside the modal
-        // (no generic pickColor â€” color switching happens ONLY through
+        // (no generic pickColor - color switching happens ONLY through
         // pickModalVariant for the designated shoe sh-3)
 
-        // Variant image switching inside the modal (card-variant products only â€”
+        // Variant image switching inside the modal (card-variant products only -
         // the actual photo file swaps, and the card selection is kept in sync)
         function pickModalVariant(productId, name) {
             const product = PRODUCTS.find(p => p.id === productId);
@@ -3336,7 +3267,7 @@
             cardColor[productId] = name;
             const modalImg = document.getElementById('modalImage');
             swapImageSmooth(modalImg, variant.image);
-            // color switch swaps the variant's own angle file set â€” the modal now
+            // color switch swaps the variant's own angle file set - the modal now
             // shows the new variant's primary (top) view; keep the caption, the
             // thumbnail active states and the sources perfectly in step
             document.querySelectorAll('#angleWrap .angle-btn').forEach((btn, i) => {
@@ -3389,8 +3320,8 @@
         // ===== Responsive image variants (WebP srcset) =====
         // Every seed photo ships as <stem>.webp (full) plus a downscaled
         // <stem>_800.webp; IMG_W records each file's native full width so the
-        // w-descriptors stay truthful. Owner uploads are data URLs â€” never in
-        // this map â€” so srcsetForSrc returns '' and they just use the src.
+        // w-descriptors stay truthful. Owner uploads are data URLs - never in
+        // this map - so srcsetForSrc returns '' and they just use the src.
         const IMG_W = {
             slide1: 2060, slide2: 2065, slide3: 2066, slide4: 2070, slide5: 2067,
             'about_hero': 1920, 'about_vision': 1920, 'aboutpagesecond': 1672, 'aboutusbackground': 2016,
@@ -3424,7 +3355,7 @@
         }
 
         // ===== Multi-angle photo switching (slippers) =====
-        // Angles with dedicated files on disk (backside1â€“10.png for the sole view)
+        // Angles with dedicated files on disk (backside1-10.png for the sole view)
         // are shown untransformed. Angle files that don't exist yet (left)
         // fall back to the primary photo with a light CSS stand-in.
         const ANGLE_TRANSFORMS = {
@@ -3447,7 +3378,7 @@
             const img = document.getElementById('modalImage');
             if (!img) return;
             // keep the accessible alt in sync with the angle being displayed
-            img.alt = `${product.name} â€” ${angleLabelFor(product, angle)}`;
+            img.alt = `${product.name} - ${angleLabelFor(product, angle)}`;
 
             // variant-aware source (sh-3 thumbnails follow the selected color)
             const imgs = resolveCardImages(product) || product.images;
@@ -3474,16 +3405,16 @@
                 };
                 img.onload = () => {
                     img.style.opacity = '1';
-                    // the REAL angle file loaded â†’ display it untransformed
+                    // the REAL angle file loaded -> display it untransformed
                     setAngleTransform(img, 'none');
                 };
             }
-            // clean single-layer swap: micro-fade â†’ swap â†’ the onload handler restores
+            // clean single-layer swap: micro-fade -> swap -> the onload handler restores
             // opacity. Missing angle files revert to the primary photo with their
             // instantly-applied stand-in transform (no aggressive scaling anywhere).
             img.style.opacity = '0.3';
             setTimeout(() => { img.src = target; syncSrcset(img, target); }, 160);
-            // failsafe: same-src swaps may skip the load event â€” never hang faded
+            // failsafe: same-src swaps may skip the load event - never hang faded
             setTimeout(() => {
                 if (img.style.opacity !== '1' && img.getAttribute('src')) {
                     img.style.opacity = '1';
@@ -3504,7 +3435,7 @@
                     cap.classList.toggle('text-mutedText', !active);
                 }
             });
-            // live "Now Viewing" readout â€” always the exact name of the shown photo
+            // live "Now Viewing" readout - always the exact name of the shown photo
             const nameEl = document.getElementById('modalAngleName');
             if (nameEl) nameEl.textContent = 'Now Viewing: ' + angleLabelFor(product, angle);
         }
@@ -3529,7 +3460,7 @@
                 if (saved) {
                     cart = JSON.parse(saved) || [];
                     // normalize image paths saved before the assestes/ folder move
-                    // (idempotent â€” already-prefixed paths pass through untouched)
+                    // (idempotent - already-prefixed paths pass through untouched)
                     const fixPath = p => typeof p === 'string'
                         ? p.replace(/^\.\/(?:assestes\/)?(?=mens|backside|slide)/, './assestes/')
                         : '';
@@ -3563,7 +3494,7 @@
             saveCart();
             updateCartUI();
             // open the Add-to-Cart popup/drawer immediately (no raw price blot on
-            // the card itself â€” the drawer is the single place to review selection)
+            // the card itself - the drawer is the single place to review selection)
             showToast(`Added to Cart: ${product.name} - Size: ${size}${color ? ', Color: ' + color : ''}`);
             openCartModal();
         }
@@ -3592,7 +3523,7 @@
             }
             saveCart();
             updateCartUI();
-            showToast(`Added to Cart: ${product.name} â€” Size: ${size}, Color: ${color}`);
+            showToast(`Added to Cart: ${product.name} - Size: ${size}, Color: ${color}`);
             closeProductModal();
             openCartModal();
         }
@@ -3601,7 +3532,7 @@
             const list = document.getElementById('cartItemsList');
             const countEl = document.getElementById('cartCount');
 
-            // Quantity-only bookkeeping â€” no price display or subtotal calculation
+            // Quantity-only bookkeeping - no price display or subtotal calculation
             // anywhere in the cart drawer (store runs WhatsApp-quotation pricing)
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
             countEl.textContent = totalQty;
@@ -3618,7 +3549,7 @@
                         <div>
                             <h4 class="text-xs font-bold text-ivory">${bfEsc(item.name)}</h4>
                             <p class="text-xs text-gold">Qty: ${item.qty}</p>
-                            <p class="text-[10px] text-mutedText">Size: ${bfEsc(item.pickedSize || 'â€”')}${item.pickedColor ? ` â€¢ Color: ${bfEsc(item.pickedColor)}` : ''}</p>
+                            <p class="text-[10px] text-mutedText">Size: ${bfEsc(item.pickedSize || '-')}${item.pickedColor ? ` - Color: ${bfEsc(item.pickedColor)}` : ''}</p>
                         </div>
                     </div>
                     <button onclick="removeFromCart('${bfEsc(item.key)}')" aria-label="Remove ${bfEsc(item.name)} from cart" class="text-mutedText hover:text-red-400 text-xs p-1">
@@ -3640,10 +3571,7 @@
 
         function closeCartModal() {
             document.getElementById('cartModal').classList.add('hidden');
-            // Reset any half-open UPI payment panel (stale QR/UTR must never
-            // leak into the next checkout session).
-            try { closeUpiCheckout(); } catch (err) { /* not defined yet â€” early boot */ }
-        }
+                    }
 
         // ===== Footer Customer-Service helpers =====
         // WhatsApp Direct Ordering: open the cart drawer when the customer already
@@ -3651,16 +3579,16 @@
         function openWhatsAppOrdering() {
             if (cart.length > 0) {
                 openCartModal();
-                showToast('Your cart is ready â€” confirm your details to send the WhatsApp order.');
+                showToast('Your cart is ready - confirm your details to send the WhatsApp order.');
             } else {
                 window.open('https://wa.me/919361929425?text=' + encodeURIComponent('Hello BASIC FOOTGEAR! I would like to place a COD footwear order.'), '_blank');
-                showToast('WhatsApp opened â€” tell us what you like and we handle the rest!');
+                showToast('WhatsApp opened - tell us what you like and we handle the rest!');
             }
         }
 
         // Navigate to the Store & Contact page, then glide to a specific section
         // (codWorkflow / boutiqueLocation / contactFormCard). The page also
-        // auto-scrolls to top on navigation, which can swallow the first scroll â€”
+        // auto-scrolls to top on navigation, which can swallow the first scroll -
         // so scroll twice (the second pass wins) and skip when already fully visible.
         function goToContactSection(sectionId) {
             navigateTo('contact');
@@ -3713,8 +3641,8 @@
             }
 
             const itemsText = cart.map(item => `${item.name} (${item.id}) x ${item.qty}`).join(', ');
-            const sizesText = [...new Set(cart.map(i => i.pickedSize ? `UK ${i.pickedSize}` : null).filter(Boolean))].join(', ') || 'â€”';
-            const colorsText = [...new Set(cart.map(i => i.pickedColor).filter(Boolean))].join(', ') || 'â€”';
+            const sizesText = [...new Set(cart.map(i => i.pickedSize ? `UK ${i.pickedSize}` : null).filter(Boolean))].join(', ') || '-';
+            const colorsText = [...new Set(cart.map(i => i.pickedColor).filter(Boolean))].join(', ') || '-';
             const totalCost = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
             // Normalize mobile to the 10-digit local format the dashboard's wa.me/91 links expect
@@ -3734,7 +3662,7 @@
                 address: address,
                 status: 'New Order',
                 paymentMode: 'COD',
-                notes: `Auto-registered from website cart on ${new Date().toLocaleDateString('en-IN')} â€” order sent via WhatsApp checkout.`,
+                notes: `Auto-registered from website cart on ${new Date().toLocaleDateString('en-IN')} - order sent via WhatsApp checkout.`,
                 source: 'store',
                 pendingSync: true
             };
@@ -3745,14 +3673,14 @@
             // Cloud sync: log the order into the backend 'Orders' sheet so the
             // dashboard survives device changes.
             postOrderToBackend(newOrder);
-            showToast(`Order ${orderId} registered in Admin Dashboard â€” opening WhatsAppâ€¦`);
+            showToast(`Order ${orderId} registered in Admin Dashboard - opening WhatsApp...`);
 
             // ===== WhatsApp message with full customer + order details =====
             let text = `*NEW FOOTWEAR ORDER - BASIC FOOTGEAR KAYALPATTINAM*\n\n`;
             text += `*Order ID:* ${orderId}\n*Customer Name:* ${custName}\n*WhatsApp Number:* ${custPhone}\n\n`;
 
             cart.forEach((item, index) => {
-                text += `${index + 1}. *${item.name}* (Size: ${item.pickedSize || 'â€”'}, Color: ${item.pickedColor || 'â€”'})\n   Qty: ${item.qty} | Price: ₹${(item.price * item.qty).toLocaleString()}\n`;
+                text += `${index + 1}. *${item.name}* (Size: ${item.pickedSize || '-'}, Color: ${item.pickedColor || '-'})\n   Qty: ${item.qty} | Price: ₹${(item.price * item.qty).toLocaleString()}\n`;
                 // Clickable deep link on its OWN line: label + newline + URL, so
                 // WhatsApp auto-detects the URL as a clickable blue hyperlink and
                 // opens the page highlighting the exact model (3-angle photos,
@@ -3760,7 +3688,7 @@
                 const link = getProductImageLink(item.id);
                 if (link) text += `Product View: \n${link}\n`;
                 // Image reference: the exact photo the customer ordered (the selected
-                // variant image when applicable). Resolved dynamically â€” works for
+                // variant image when applicable). Resolved dynamically - works for
                 // owner-added models, color variants and catalog items alike,
                 // with NO hardcoded paths. Large uploaded data-URLs are skipped
                 // (the Product View deep link already shows the model).
@@ -3769,7 +3697,7 @@
                     try {
                         // Absolute http(s) image URLs pass through untouched;
                         // RELATIVE asset paths ("assets/menslipper1.webp") are
-                        // resolved against the LIVE Vercel domain â€” never
+                        // resolved against the LIVE Vercel domain - never
                         // against the WebView origin (https://localhost in the
                         // packaged app), which produces dead links for whoever
                         // receives the WhatsApp message.
@@ -3777,7 +3705,7 @@
                             ? imgSrc
                             : LIVE_SITE_BASE + '/' + imgSrc.replace(/^\/+/, '');
                         text += `Image Reference: \n${absImg}\n`;
-                    } catch (err) { /* relative path unresolvable â€” Product View link still identifies the model */ }
+                    } catch (err) { /* relative path unresolvable - Product View link still identifies the model */ }
                 }
             });
 
@@ -3790,188 +3718,7 @@
         }
 
         // ============================================================
-        //  ZERO-FEE DYNAMIC UPI INTENT QR CHECKOUT
-        //  Draws a live UPI QR from the cart grand total + the owner's
-        //  own UPI ID (pa=OWNER_UPI_ID) so money moves bank-to-bank
-        //  directly â€” no gateway, no commission, ZERO fee. The customer
-        //  scans (amount auto-pre-filled by the intent params), pays,
-        //  enters the UTR / transaction reference and confirms; the
-        //  order + payment reference land in the Google Sheets backend
-        //  and fire the instant admin notification chain.
-        // ============================================================
-
-        // OWNER UPI ID â€” payments go DIRECTLY to this account (zero commission).
-        // Runtime override still available: localStorage.setItem('bfUpiId', '...')
-        const OWNER_UPI_ID = 'mohamedsafeen590@okaxis';
-        const OWNER_UPI_NAME = 'BASIC FOOTGEAR';
-
-        function getOwnerUpiId() {
-            try { const o = localStorage.getItem('bfUpiId'); if (o && o.trim()) return o.trim(); } catch (err) { /* default below */ }
-            return OWNER_UPI_ID;
-        }
-
-        // Cart grand total â€” the exact amount encoded into the QR/intent
-        // (mirrors sendWhatsAppOrder's totalCost computation).
-        function cartGrandTotal() {
-            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-        }
-
-        // UPI intent URI â€” GPay/PhonePe/Paytm pre-fill the payee name,
-        // amount and note from these standard params. am/toFixed(2) avoids
-        // floating-point artifacts (e.g. 499.99999999).
-        function buildUpiIntentUri(orderId, amount) {
-            const pa = getOwnerUpiId();
-            const tn = 'BASIC FOOTGEAR order ' + orderId;
-            return 'upi://pay?pa=' + encodeURIComponent(pa) +
-                '&pn=' + encodeURIComponent(OWNER_UPI_NAME) +
-                '&am=' + amount.toFixed(2) +
-                '&cu=INR' +
-                '&tn=' + encodeURIComponent(tn);
-        }
-
-        // DIRECT UPI INTENT LAUNCH â€” fires upi://pay?... via window.location
-        // so the customer's phone opens their UPI app (GPay / PhonePe / Paytm)
-        // with the payee and EXACT amount pre-filled. No QR image needed â€”
-        // same-device checkout is the dominant mobile path anyway.
-        // Wrapped in try/catch: a blocked scheme must never break checkout â€”
-        // the toast tells the customer to retry, and the order can still be
-        // confirmed from the panel.
-        function launchUpiIntent() {
-            const pending = window.__upiPending;
-            if (!pending || !pending.orderId) {
-                showToast('Payment session expired â€” tap "Pay via UPI" again.');
-                return;
-            }
-            try {
-                const uri = buildUpiIntentUri(pending.orderId, pending.total);
-                window.location.href = uri;
-                showToast('Opening your UPI app â€” ₹' + pending.total.toLocaleString('en-IN') + ' pre-filled. Copy the UTR after paying.');
-            } catch (err) {
-                showToast('Could not open the UPI app â€” please try the Pay Now button once more.');
-            }
-        }
-
-        // Shared validation gate â€” same 3 required fields as the COD flow,
-        // same red-border feedback pattern.
-        function validateCheckoutFields() {
-            const nameInput = document.getElementById('cartCustomerName');
-            const phoneInput = document.getElementById('cartCustomerPhone');
-            const addressInput = document.getElementById('deliveryAddress');
-            const custName = nameInput.value.trim();
-            const custPhone = phoneInput.value.trim();
-            const address = addressInput.value.trim();
-            [nameInput, phoneInput, addressInput].forEach(el => el.classList.remove('border-red-500'));
-            if (!custName || !custPhone || !address) {
-                [nameInput, phoneInput, addressInput].forEach(el => { if (!el.value.trim()) el.classList.add('border-red-500'); });
-                showToast('Please fill in your Name, WhatsApp Number and Delivery Address to continue.');
-                return null;
-            }
-            return { custName, custPhone, address };
-        }
-
-        // OPEN: validate â†’ reserve the order id â†’ render QR + amount + intent link
-        function openUpiCheckout() {
-            if (cart.length === 0) { showToast('Your cart is empty â€” add footwear first.'); return; }
-            const fields = validateCheckoutFields();
-            if (!fields) return;
-
-            const total = cartGrandTotal();
-            if (!(total > 0)) { showToast('Cart total is zero â€” add items before paying.'); return; }
-
-            // Reserve a unique UPI-XXXX order id BEFORE payment so the QR note
-            // and the final order share the same reference.
-            let orderId = `UPI-${Math.floor(1000 + Math.random() * 9000)}`;
-            while (ordersData.some(o => o.id === orderId)) {
-                orderId = `UPI-${Math.floor(1000 + Math.random() * 9000)}`;
-            }
-            window.__upiPending = { orderId, total };
-
-            // Render the panel
-            document.getElementById('upiAmountDisplay').textContent = '₹' + total.toLocaleString('en-IN');
-            document.getElementById('upiPayNowAmount').textContent = '₹' + total.toLocaleString('en-IN');
-            document.getElementById('upiPayeeDisplay').textContent =
-                OWNER_UPI_NAME + ' (' + getOwnerUpiId() + ')';
-            // Reset any stale UTR from a previous attempt
-            const utrInput = document.getElementById('upiUtrInput');
-            utrInput.value = '';
-            utrInput.classList.remove('border-red-500');
-            document.getElementById('upiPayPanel').classList.remove('hidden');
-            document.getElementById('upiPayBtn').classList.add('hidden');
-            document.getElementById('upiPayPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            showToast('Order ' + orderId + ' reserved â€” tap Pay Now to pay ₹' + total.toLocaleString('en-IN') + '.');
-        }
-
-        // BACK/CLOSE: hide the panel, restore the pay button, drop the reservation
-        function closeUpiCheckout() {
-            try {
-                document.getElementById('upiPayPanel').classList.add('hidden');
-                document.getElementById('upiPayBtn').classList.remove('hidden');
-                document.getElementById('upiUtrInput').classList.remove('border-red-500');
-                window.__upiPending = null;
-            } catch (err) { /* panel stubs absent in some contexts â€” best effort */ }
-        }
-
-        // CONFIRM: validate UTR â†’ register the order (paymentMode UPI + reference)
-        // â†’ backend post (push + Telegram + badge) â†’ clear cart â†’ close everything.
-        function confirmUpiOrder() {
-            const pending = window.__upiPending;
-            if (!pending || !pending.orderId) { showToast('Payment session expired â€” tap "Pay via UPI QR" again.'); return; }
-            const utrInput = document.getElementById('upiUtrInput');
-            const utr = utrInput.value.trim();
-            utrInput.classList.remove('border-red-500');
-            if (!/^[A-Za-z0-9]{6,22}$/.test(utr)) {
-                utrInput.classList.add('border-red-500');
-                showToast('Please enter the UTR / reference number from your UPI app (6â€“22 letters/digits).');
-                return;
-            }
-
-            const nameInput = document.getElementById('cartCustomerName');
-            const phoneInput = document.getElementById('cartCustomerPhone');
-            const addressInput = document.getElementById('deliveryAddress');
-            const custName = nameInput.value.trim();
-            let digits = phoneInput.value.trim().replace(/\D/g, '');
-            if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
-            if (digits.length > 10 && digits.startsWith('0')) digits = digits.slice(1);
-            const address = addressInput.value.trim();
-
-            const itemsText = cart.map(item => `${item.name} (${item.id}) x ${item.qty}`).join(', ');
-            const sizesText = [...new Set(cart.map(i => i.pickedSize ? `UK ${i.pickedSize}` : null).filter(Boolean))].join(', ') || 'â€”';
-            const colorsText = [...new Set(cart.map(i => i.pickedColor).filter(Boolean))].join(', ') || 'â€”';
-
-            const newOrder = {
-                id: pending.orderId,
-                name: custName,
-                mobile: digits,
-                items: itemsText,
-                size: sizesText,
-                color: colorsText,
-                price: `₹${pending.total.toLocaleString('en-IN')}`,
-                address: address,
-                status: 'New Order',
-                paymentMode: 'UPI',
-                utr: utr,
-                notes: `UPI pre-paid order â€” amount ₹${pending.total.toLocaleString('en-IN')} paid to ${getOwnerUpiId()} â€” UTR: ${utr} â€” verify in your bank statement before dispatch.`,
-                source: 'store',
-                pendingSync: true
-            };
-            ordersData.unshift(newOrder);
-            saveOrdersData();
-            renderOrdersTable(ordersData);
-            updateKPIs();
-            postOrderToBackend(newOrder);   // â†’ FCM push + Telegram + badge + live dashboard bridge
-
-            // Paid order confirmed â†’ cart is consumed (COD/WhatsApp flow keeps
-            // its cart by design; only the pre-paid UPI flow clears it).
-            cart.length = 0;
-            saveCart();
-            updateCartUI();
-
-            closeUpiCheckout();
-            closeCartModal();
-            showToast(`âœ… Order ${pending.orderId} confirmed! We'll verify UTR ${utr} and dispatch shortly.`);
-        }
-
-        // Search Trigger
+                // Search Trigger
         function handleSearch(e) {
             const query = e.target.value.toLowerCase().trim();
             if(!query) return;
@@ -3997,13 +3744,13 @@
         }
 
         // Initial Load
-        // PERF: was window.onload â€” that waits for EVERY subresource (async font
+        // PERF: was window.onload - that waits for EVERY subresource (async font
         // CSS, Google Fonts, Font Awesome, all images) before rendering the home
         // view, serialising the LCP hero behind the font chain. DOMContentLoaded
         // gives us the same guaranteed-complete DOM (all sections parsed) without
         // waiting on any network resources.
         function bootStorefront() {
-            // OWNER FIRST â€” before ANY other boot step. A valid persisted
+            // OWNER FIRST - before ANY other boot step. A valid persisted
             // session flips the header bell SYNCHRONOUSLY right here (block-
             // local storage read, no helper dependency), so it renders with
             // the first home-page paint. No later step can throw past it.
@@ -4013,13 +3760,13 @@
             updateCartUI();
             navigateTo('home');
 
-            // Deep link support â€” opens the page highlighting the EXACT model a
+            // Deep link support - opens the page highlighting the EXACT model a
             // customer ordered (its category view, then the product modal with
             // the 3-angle images, size options and full details). Accepted URL
             // shapes (all resolve to the same handler):
-            //   ?product=<id>      â†’ WhatsApp "Product View" links (generated)
-            //   ?openProduct=<id>  â†’ alias, future-proofing
-            //   #<id>              â†’ hash format
+            //   ?product=<id>      -> WhatsApp "Product View" links (generated)
+            //   ?openProduct=<id>  -> alias, future-proofing
+            //   #<id>              -> hash format
             const deepId = new URLSearchParams(window.location.search).get('product')
                 || new URLSearchParams(window.location.search).get('openProduct')
                 || new URLSearchParams(window.location.search).get('id')
@@ -4030,7 +3777,7 @@
                         navigateTo(p.category === 'shoes' ? 'shoes' : 'slippers');
                         setTimeout(() => openProductModal(deepId), 350);
                     } else {
-                        // Unknown EVERYWHERE â€” local storage AND the backend
+                        // Unknown EVERYWHERE - local storage AND the backend
                         showToast('Product link opened, but this item is not available yet.');
                     }
                 });
@@ -4039,24 +3786,24 @@
 
             // COLD-START APP LINK (Capacitor app): the packaged Android WebView
             // loads its internal origin (https://localhost), so the URL params
-            // above never contain the tapped link â€” the launch URL is where it
+            // above never contain the tapped link - the launch URL is where it
             // lives. Checking it HERE, after the boot navigation, guarantees
             // the product modal wins over navigateTo('home') (no race).
             if (window.Capacitor && Capacitor.isPluginAvailable('App')) {
                 try {
                     Capacitor.Plugins.App.getLaunchUrl()
                         .then(l => openDeepLinkedProduct(l && l.url))
-                        .catch(() => { /* launched from the home icon â€” no url */ });
-                } catch (err) { /* bridge not ready â€” warm-start links still work */ }
+                        .catch(() => { /* launched from the home icon - no url */ });
+                } catch (err) { /* bridge not ready - warm-start links still work */ }
             }
 
             // STARTUP PRODUCT SYNC (web AND Android): pull the owner's catalog
-            // from the Google Apps Script backend and merge it into the grid â€”
+            // from the Google Apps Script backend and merge it into the grid -
             // while the localStorage cache keeps the first paint instant.
             fetchProductsFromBackend();
 
-            // PUSH NOTIFICATIONS (Android app only): permission â†’ FCM register
-            // â†’ token synced to the backend â†’ push tap opens the exact product.
+            // PUSH NOTIFICATIONS (Android app only): permission -> FCM register
+            // -> token synced to the backend -> push tap opens the exact product.
             initPushNotifications();
 
             // OWNER UNREAD DISPLAY (web AND Android): header bell icon +
@@ -4067,9 +3814,9 @@
             // the second script block parses, the REAL auth helpers re-
             // verify the session (expired sessions hide instantly) and
             // refresh the exact unread count.
-            // DEFERRED one tick (arrow â€” identifier too!): the session/auth
+            // DEFERRED one tick (arrow - identifier too!): the session/auth
             // helpers live in the second script block, which finishes parsing
-            // only after this boot call â€” a tick later they are all global
+            // only after this boot call - a tick later they are all global
             // and safe to call. typeof guard: even if block #2 somehow never
             // parses, the deferred tick must not throw.
             setTimeout(() => { if (typeof autoCheckOwnerSession === 'function') autoCheckOwnerSession(); }, 0);
@@ -4077,9 +3824,9 @@
 
             // SMART ROLE-BASED LAUNCH ROUTING (web AND Android): after the
             // storefront home page has painted behind it, a valid owner
-            // session slides the Admin Dashboard (orders view) straight in â€”
+            // session slides the Admin Dashboard (orders view) straight in -
             // live incoming orders visible instantly on the owner's phone.
-            // Guests/customers: no session â†’ no-op, plain storefront launch.
+            // Guests/customers: no session -> no-op, plain storefront launch.
             // Deep-link launches SKIP routing (a tapped product link must
             // always show that product, even on the owner's phone).
             // DEFERRED + guarded like the call above: routeOwnerLaunch lives
@@ -4096,8 +3843,8 @@
 
         // ===== APP LINKS HANDLER (Capacitor App plugin) =====
         // When the Android app is opened by tapping a WhatsApp "Product View"
-        // link â€” https://slipperproject.vercel.app/?product=<id> (App Link) or
-        // the legacy basicfootgear://product?id=<id> custom scheme â€” this
+        // link - https://slipperproject.vercel.app/?product=<id> (App Link) or
+        // the legacy basicfootgear://product?id=<id> custom scheme - this
         // extracts the product id and opens the product modal directly.
         // appUrlOpen covers warm starts (app already open, singleTask relaunch);
         // getLaunchUrl() covers cold starts (app launched BY the link).
@@ -4109,10 +3856,10 @@
                 if (u.protocol === 'basicfootgear:') {
                     pid = u.searchParams.get('id');            // custom scheme: ...://product?id=<id>
                 } else if (u.protocol === 'https:' || u.protocol === 'http:') {
-                    // App Link â€” every accepted shape:
+                    // App Link - every accepted shape:
                     //   /?product=<id>     (generated WhatsApp links)
                     //   /?openProduct=<id> (alias)
-                    //   /product?id=<id>   (old messages â€” vercel.json rewrite serves the SPA)
+                    //   /product?id=<id>   (old messages - vercel.json rewrite serves the SPA)
                     pid = u.searchParams.get('product')
                         || u.searchParams.get('openProduct')
                         || u.searchParams.get('id');
@@ -4120,37 +3867,37 @@
                 if (!pid) return;
                 // OWNER ROUTING HANDOVER: if the role-based launch routing
                 // already slid the dashboard in (owner's phone, cold-start
-                // product link), close it first â€” the tapped link must show
+                // product link), close it first - the tapped link must show
                 // THAT product on the storefront, not fight with the overlay.
                 try {
                     const dash = document.getElementById('adminDashboard');
                     if (dash && !dash.classList.contains('hidden')) closeAdminDashboard();
-                } catch (err) { /* dashboard not in DOM yet â€” nothing to hand over */ }
+                } catch (err) { /* dashboard not in DOM yet - nothing to hand over */ }
                 resolveProductWithBackend(pid).then(p => {
                     if (!p) {
-                        // Unknown EVERYWHERE â€” local storage AND the backend
+                        // Unknown EVERYWHERE - local storage AND the backend
                         showToast('Product link opened, but this item is not available yet.');
                         return;
                     }
                     navigateTo(p.category === 'shoes' ? 'shoes' : 'slippers');
                     setTimeout(() => openProductModal(pid), 350);
                 });
-            } catch (err) { /* malformed url â€” ignore */ }
+            } catch (err) { /* malformed url - ignore */ }
         }
         if (window.Capacitor && Capacitor.isPluginAvailable('App')) {
             const AppPlugin = Capacitor.Plugins.App;
             try {
-                // WARM START: app already open (singleTask) â€” a tapped link
+                // WARM START: app already open (singleTask) - a tapped link
                 // relaunches with a new intent and fires this event. Cold-start
                 // launch links are handled inside bootStorefront (above) so
                 // they always run AFTER the initial navigation.
                 AppPlugin.addListener('appUrlOpen', data => openDeepLinkedProduct(data && data.url));
-            } catch (err) { /* plugin bridge not ready â€” deep links fall back to the website */ }
+            } catch (err) { /* plugin bridge not ready - deep links fall back to the website */ }
         }
     </script>
 
     <!-- ============================================================
-         EXECUTIVE ADMIN DASHBOARD â€” merged in full from
+         EXECUTIVE ADMIN DASHBOARD - merged in full from
          basic_footgear_executive_admin_dashboard.html
          Hidden overlay: toggled from the footer "Admin Dashboard" link.
          Close Dashboard / Return to Store restores the storefront view.
@@ -4189,7 +3936,7 @@
                         class="w-full bg-obsidian/80 text-sm text-gray-200 pl-9 pr-4 py-2 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/30 transition-all placeholder:text-gray-500">
                 </div>
 
-                <!-- Section 3 (row): Admin Status, Live Clock & Controls â€” wraps gracefully
+                <!-- Section 3 (row): Admin Status, Live Clock & Controls - wraps gracefully
                      to a second mini-row on very narrow screens instead of clipping -->
                 <div class="flex flex-wrap items-center justify-between xl:justify-end gap-x-4 gap-y-2 w-full xl:w-auto">
                     <!-- Live Clock -->
@@ -4228,7 +3975,7 @@
                     </button>
 
                     <!-- VIEW STOREFRONT TOGGLE: seamless switch to the customer
-                         shopping view without ending the owner session â€” the
+                         shopping view without ending the owner session - the
                          floating bell FAB + header bell stay live while
                          browsing as a customer, so not a single order is
                          missed. Session stays untouched. -->
@@ -4242,7 +3989,7 @@
 
         <!-- MAIN CONTAINER -->
         <!-- pb-28 (mobile) keeps scrollable dashboard content clear of the fixed
-             "Close Dashboard Â· Return to Store" pill that floats bottom-right -->
+             "Close Dashboard · Return to Store" pill that floats bottom-right -->
         <main class="max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 pb-28 lg:pb-6 flex-grow space-y-6">
 
             <!-- LIVE MODE COUNTERS: COD vs Online Paid, tallied in real-time
@@ -4253,9 +4000,7 @@
                     <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
                     COD Orders Pending: <span id="codPendingCount">0</span>
                 </span>
-                <span class="mode-count-pill pill-upi">
-                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                    Paid Online Orders: <span id="upiPendingCount">0</span>
+                
                 </span>
             </section>
 
@@ -4397,7 +4142,7 @@
                     <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div>
                             <h3 class="font-serif font-bold text-lg text-gold-gradient">Footwear Catalog &amp; Stock</h3>
-                            <p class="text-xs text-gray-400">Full store inventory â€” <span id="catalogCount" class="text-gold font-bold">0</span> models across Slippers &amp; Shoes. Quickly update prices, stocks, and availability shown on your website.</p>
+                            <p class="text-xs text-gray-400">Full store inventory - <span id="catalogCount" class="text-gold font-bold">0</span> models across Slippers &amp; Shoes. Quickly update prices, stocks, and availability shown on your website.</p>
                         </div>
 
                         <button onclick="openAddProductModal()" class="w-full sm:w-auto bg-gradient-to-r from-gold-dark via-gold to-gold-dark hover:brightness-110 text-obsidian font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
@@ -4410,7 +4155,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3 pb-3 border-b border-gold/15">
                             <h4 class="font-serif font-bold text-base text-gold-gradient flex items-center space-x-2">
-                                <span class="text-lg">ðŸ©´</span>
+                                <span class="text-lg"><i class="fa-solid fa-socks" aria-hidden="true"></i></span>
                                 <span>Men's Slippers &amp; Slides Collection</span>
                             </h4>
                             <span id="slippersCount" class="shrink-0 text-[10px] font-bold text-gold bg-gold/10 border border-gold/30 px-3 py-1 rounded-full">0 Models</span>
@@ -4424,7 +4169,7 @@
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3 pb-3 border-b border-gold/15">
                             <h4 class="font-serif font-bold text-base text-gold-gradient flex items-center space-x-2">
-                                <span class="text-lg">ðŸ‘ž</span>
+                                <span class="text-lg"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i></span>
                                 <span>Men's Shoes &amp; Loafers Collection</span>
                             </h4>
                             <span id="shoesCount" class="shrink-0 text-[10px] font-bold text-gold bg-gold/10 border border-gold/30 px-3 py-1 rounded-full">0 Models</span>
@@ -4452,7 +4197,7 @@
 
         <!-- ADMIN FOOTER -->
         <footer class="border-t border-gold/20 glass-card py-4 mt-8 text-center text-xs text-gray-500">
-            <p>Â© 2026 <span class="text-gold font-semibold">BASIC FOOTGEAR</span> â€” Kayalpattinam Cash on Delivery Admin Panel. Direct WhatsApp Store Operations.</p>
+            <p>(c) 2026 <span class="text-gold font-semibold">BASIC FOOTGEAR</span> - Kayalpattinam Cash on Delivery Admin Panel. Direct WhatsApp Store Operations.</p>
         </footer>
 
         <!-- ORDER DETAILS MODAL -->
@@ -4484,12 +4229,12 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
                 <h3 class="font-serif font-bold text-xl text-gold-gradient">Add New Footwear Model</h3>
-                <p class="text-[11px] text-gray-400 -mt-2">Upload the three product angles from your PC or type local image paths â€” previews appear instantly.</p>
+                <p class="text-[11px] text-gray-400 -mt-2">Upload the three product angles from your PC or type local image paths - previews appear instantly.</p>
 
                 <form id="addProductForm" onsubmit="handleAddProduct(event)" class="space-y-3 text-xs">
                     <p class="text-[10px] leading-relaxed text-[#8A8578]">
                         <i class="fa-solid fa-circle-info text-[#D4AF37] mr-1"></i>
-                        All 3 angle chips are built for every product automatically â€” upload what you have;
+                        All 3 angle chips are built for every product automatically - upload what you have;
                         any skipped angle is covered by a styled stand-in view of your primary photo.
                     </p>
                     <div>
@@ -4512,7 +4257,7 @@
 
                     <!-- ANGLE 1: FRONT VIEW -->
                     <div class="rounded-xl p-3 space-y-2" style="background:#0A0A0A; border:1px solid rgba(212,175,55,0.35);">
-                        <label class="block text-[11px] font-semibold uppercase tracking-widest text-[#F7F4EB]"><i class="fa-solid fa-shoe-prints text-[#D4AF37] mr-1.5"></i>Angle 1 â€” Front View</label>
+                        <label class="block text-[11px] font-semibold uppercase tracking-widest text-[#F7F4EB]"><i class="fa-solid fa-shoe-prints text-[#D4AF37] mr-1.5"></i>Angle 1 - Front View</label>
                         <div class="flex gap-2 items-center">
                             <label class="flex-1 flex items-center justify-center gap-1.5 cursor-pointer rounded-lg px-2 py-2 text-[10px] font-bold uppercase tracking-wider transition hover:bg-[#D4AF37]/10"
                                    style="border:1px dashed rgba(212,175,55,0.5); color:#D4AF37;">
@@ -4529,7 +4274,7 @@
 
                     <!-- ANGLE 2: SIDE VIEW -->
                     <div class="rounded-xl p-3 space-y-2" style="background:#0A0A0A; border:1px solid rgba(212,175,55,0.35);">
-                        <label class="block text-[11px] font-semibold uppercase tracking-widest text-[#F7F4EB]"><i class="fa-solid fa-shoe-prints fa-rotate-270 text-[#D4AF37] mr-1.5"></i>Angle 2 â€” Side View</label>
+                        <label class="block text-[11px] font-semibold uppercase tracking-widest text-[#F7F4EB]"><i class="fa-solid fa-shoe-prints fa-rotate-270 text-[#D4AF37] mr-1.5"></i>Angle 2 - Side View</label>
                         <div class="flex gap-2 items-center">
                             <label class="flex-1 flex items-center justify-center gap-1.5 cursor-pointer rounded-lg px-2 py-2 text-[10px] font-bold uppercase tracking-wider transition hover:bg-[#D4AF37]/10"
                                    style="border:1px dashed rgba(212,175,55,0.5); color:#D4AF37;">
@@ -4546,7 +4291,7 @@
 
                     <!-- ANGLE 3: TOP / SOLE VIEW -->
                     <div class="rounded-xl p-3 space-y-2" style="background:#0A0A0A; border:1px solid rgba(212,175,55,0.35);">
-                        <label class="block text-[11px] font-semibold uppercase tracking-widest text-[#F7F4EB]"><i class="fa-solid fa-arrows-up-down text-[#D4AF37] mr-1.5"></i>Angle 3 â€” Top / Sole View</label>
+                        <label class="block text-[11px] font-semibold uppercase tracking-widest text-[#F7F4EB]"><i class="fa-solid fa-arrows-up-down text-[#D4AF37] mr-1.5"></i>Angle 3 - Top / Sole View</label>
                         <div class="flex gap-2 items-center">
                             <label class="flex-1 flex items-center justify-center gap-1.5 cursor-pointer rounded-lg px-2 py-2 text-[10px] font-bold uppercase tracking-wider transition hover:bg-[#D4AF37]/10"
                                    style="border:1px dashed rgba(212,175,55,0.5); color:#D4AF37;">
@@ -4578,13 +4323,13 @@
         <button onclick="closeAdminDashboard()" title="Close Dashboard / Return to Store"
             class="fixed bottom-6 right-6 z-[75] flex items-center gap-3 px-5 py-3.5 rounded-full bg-gradient-to-r from-burgundy-light to-burgundy border border-gold/50 text-gold hover:bg-gold hover:text-obsidian shadow-2xl transition-all hover:scale-105 active:scale-95">
             <i class="fa-solid fa-store text-sm"></i>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Close Dashboard Â· Return to Store</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Close Dashboard · Return to Store</span>
             <i class="fa-solid fa-arrow-right-long text-sm"></i>
         </button>
     </div>
 
     <!-- ============================================================
-         ADMIN LOGIN MODAL â€” strict credential gate for the
+         ADMIN LOGIN MODAL - strict credential gate for the
          Executive Admin Dashboard (obsidian / burgundy / warm gold)
          ============================================================ -->
     <div id="adminAuthModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4"
@@ -4616,7 +4361,7 @@
                 <div>
                     <label for="adminAuthPassword" class="block text-[11px] font-semibold uppercase tracking-widest text-[#D4AF37] mb-2">Password</label>
                     <div class="relative">
-                        <input id="adminAuthPassword" type="password" autocomplete="current-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                        <input id="adminAuthPassword" type="password" autocomplete="current-password" placeholder="--------"
                                class="w-full bg-black/60 text-gray-200 placeholder-gray-600 rounded-xl px-4 py-3 pr-11 text-sm border border-[#D4AF37]/30 focus:border-[#D4AF37] focus:outline-none focus:ring-1 focus:ring-[#D4AF37]/40 transition">
                         <button type="button" onclick="toggleAdminPassword()" aria-label="Show or hide password"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#D4AF37] transition">
@@ -4701,19 +4446,19 @@
             }
         ];
 
-        // Orders management persistence â€” the FULL ordersData array (default
+        // Orders management persistence - the FULL ordersData array (default
         // seed rows, storefront-registered and admin-added alike) is stored
         // under the single 'orders' key. Every mutation (new order, status
         // change, delete) saves immediately, and on load the stored copy
-        // REPLACES the defaults â€” so any order deleted in the dashboard stays
+        // REPLACES the defaults - so any order deleted in the dashboard stays
         // deleted after refresh.
         function saveOrdersData() {
             try {
                 localStorage.setItem('orders', JSON.stringify(ordersData));
-            } catch (err) { /* storage full â€” dashboard keeps working for this session */ }
+            } catch (err) { /* storage full - dashboard keeps working for this session */ }
         }
         (function loadOrdersData() {
-            // 1) The stored copy â€” INCLUDING an intentionally empty array â€”
+            // 1) The stored copy - INCLUDING an intentionally empty array -
             //    is the source of truth. JSON.parse('null') yields null only
             //    when the key is ABSENT, so a first visit (key missing) stays
             //    distinguishable from "user deleted every order" ([]), and an
@@ -4724,9 +4469,9 @@
                     ordersData = saved;
                     return;
                 }
-            } catch (err) { /* corrupt storage â€” fall back to defaults below */ }
+            } catch (err) { /* corrupt storage - fall back to defaults below */ }
             // 2) One-time migration from the legacy key (older build persisted
-            //    only storefront-sourced orders there) â€” runs only when 'orders'
+            //    only storefront-sourced orders there) - runs only when 'orders'
             //    is absent, never after a real stored list exists.
             try {
                 const legacy = JSON.parse(localStorage.getItem('bfSavedOrders') || '[]');
@@ -4735,13 +4480,13 @@
                         if (o && o.id && !ordersData.some(x => x.id === o.id)) ordersData.unshift(o);
                     });
                 }
-            } catch (err) { /* no usable legacy data â€” keep defaults */ }
+            } catch (err) { /* no usable legacy data - keep defaults */ }
             // 3) Key absent/corrupt: persist defaults so the key exists from
             //    now on and future deletions stay deleted.
             saveOrdersData();
         })();
 
-        // STOCK LEVELS â€” the admin grid is driven by the LIVE storefront catalog
+        // STOCK LEVELS - the admin grid is driven by the LIVE storefront catalog
         // (PRODUCTS, ~50 slippers + shoes incl. owner-added models). Only stock
         // counts are stored here; every catalog item defaults to 10 pairs until
         // the owner edits it (persisted across sessions).
@@ -4751,7 +4496,7 @@
 
         function saveStockLevels() {
             try { localStorage.setItem('bfStockLevels', JSON.stringify(stockLevels)); }
-            catch (err) { /* storage full â€” stock edits stay live for this session */ }
+            catch (err) { /* storage full - stock edits stay live for this session */ }
         }
 
         function getStock(productId) {
@@ -4794,7 +4539,7 @@
                             items: String(b.items || ''), size: String(b.size || ''), color: String(b.color || ''),
                             price: b.price != null ? b.price : '', address: String(b.address || ''),
                             status: String(b.status || 'New Order'), source: String(b.source || 'store'),
-                            paymentMode: String(b.paymentMode || '')
+                            paymentMode: 'COD'
                         };
                         byId.set(norm.id, norm);
                         // LIVE DIFF: session-scoped Set of every order id this
@@ -4819,8 +4564,8 @@
                     list.forEach(b => { if (b && b.id && byId.has(String(b.id))) { merged.push(byId.get(String(b.id))); byId.delete(String(b.id)); } });
                     pendingLocal.forEach(o => merged.unshift(o));
                     // Detect change (simple but reliable)
-                    const prev = JSON.stringify((ordersData || []).map(o => ({id:o.id,status:o.status,name:o.name,price:o.price,mobile:o.mobile,address:o.address,items:o.items,paymentMode:o.paymentMode})));
-                    const next = JSON.stringify(merged.map(o => ({id:o.id,status:o.status,name:o.name,price:o.price,mobile:o.mobile,address:o.address,items:o.items,paymentMode:o.paymentMode})));
+                    const prev = JSON.stringify((ordersData || []).map(o => ({id:o.id,status:o.status,name:o.name,price:o.price,mobile:o.mobile,address:o.address,items:o.items})));
+                    const next = JSON.stringify(merged.map(o => ({id:o.id,status:o.status,name:o.name,price:o.price,mobile:o.mobile,address:o.address,items:o.items})));
                     ordersData = merged;
                     saveOrdersData();
                     if (prev !== next) {
@@ -4839,153 +4584,96 @@
                 });
         }
 
-// ===== NEW-ORDER LIVE ALERTS (COD vs ONLINE PAID â€” dual popup + chime) =====
-        // Fired ONLY from syncOrdersFromBackend()'s session diff, and ONLY
-        // while the admin dashboard is actually on screen. Incoming fresh
-        // orders are grouped by PAYMENT MODE: COD orders slide in on the
-        // amber "cash pending" card, UPI-paid orders on the emerald "money
-        // already received" card â€” each with its own live pending counter
-        // and its own chime, so the owner tells them apart AT A GLANCE and
-        // BY EAR. In-memory state only â†’ a page reload re-baselines
-        // silently, so there are NEVER duplicate alerts.
+// ===== NEW-ORDER LIVE ALERTS (COD) =====
+        // Fired ONLY from syncOrdersFromBackend()'s session diff.
+        // Incoming fresh orders are queued as persistent COD alert cards.
+        // Cards never auto-dismiss: they stay until the owner dismisses them.
+        function orderModeOf(o) { return 'COD'; }
 
-        // PAYMENT-MODE RESOLVER: the explicit paymentMode field wins;
-        // the UPI- order-id prefix is the fallback for rows saved before
-        // the mode column existed. Everything else is classic COD.
-        function orderModeOf(o) {
-            if (o && o.paymentMode === 'UPI') return 'UPI';
-            if (o && String(o.id || '').startsWith('UPI-')) return 'UPI';
-            return 'COD';
-        }
-
-        // PERSISTENT ALERT QUEUE â€” each incoming order gets its OWN card in
-        // its mode's stack (COD top-right, Online Paid top-LEFT; never mixed).
-        // Cards NEVER auto-dismiss: a card stays until the owner taps âœ• on
-        // THAT card. Unaddressed orders stack up newest-on-top and stay
-        // clearly visible across dashboard open/close cycles.
-        window.__alertQueue = { cod: [], upi: [] };   // order ids per mode, newest first
-        window.__alertOrders = {};                    // id â†’ order snapshot (for rendering)
+        window.__alertQueue = { cod: [] };
+        window.__alertOrders = {};
 
         function announceNewOrders(fresh) {
             try {
                 if (!fresh || !fresh.length) return;
                 const dash = document.getElementById('adminDashboard');
                 const dashOpen = dash && !dash.classList.contains('hidden');
-                // Split the arrivals into the two distinct stacks. Queueing
-                // happens EVEN when the dashboard is closed â€” the cards
-                // patiently wait and show the moment it's opened again.
-                const codFresh = fresh.filter(o => orderModeOf(o) === 'COD');
-                const upiFresh = fresh.filter(o => orderModeOf(o) === 'UPI');
-                // fresh is newest-first; iterate REVERSED so each unshift
-                // leaves the newest order at the TOP of the stack.
+                const codFresh = (fresh || []).filter(Boolean);
                 codFresh.slice().reverse().forEach(o => queueAlertCard('cod', o));
-                upiFresh.slice().reverse().forEach(o => queueAlertCard('upi', o));
-                if (dashOpen) {
-                    if (codFresh.length) playOrderChime();     // cash-on-delivery tone
-                    if (upiFresh.length) playUpiChime();       // distinct "payment received" tone
-                }
+                if (dashOpen && codFresh.length) playOrderChime();
                 updateModeCounters();
-            } catch (err) { /* the alert must never break the sync */ }
+            } catch (err) { /* alert must never break sync */ }
         }
 
-        // QUEUE one order's persistent card (deduped by order id).
         function queueAlertCard(mode, order) {
-            const key = mode === 'cod' ? 'cod' : 'upi';
-            const oid = String(order.id || '');
+            const oid = String(order && order.id || '');
             if (!oid) return;
-            if (!window.__alertQueue[key]) window.__alertQueue[key] = [];
-            if (window.__alertQueue[key].indexOf(oid) === -1) window.__alertQueue[key].unshift(oid);
+            if (!window.__alertQueue.cod) window.__alertQueue.cod = [];
+            if (window.__alertQueue.cod.indexOf(oid) === -1) window.__alertQueue.cod.unshift(oid);
             window.__alertOrders[oid] = order;
             renderAlertStacks();
         }
 
-        // RENDER both stacks from the queue â€” newest on TOP, each card with
-        // its own live counter chip + per-card Dismiss (âœ•) button. Stacks are
-        // hidden while the dashboard is closed (cards persist in the queue).
         function renderAlertStacks() {
             try {
                 const dash = document.getElementById('adminDashboard');
                 const dashOpen = dash && !dash.classList.contains('hidden');
-                ['cod', 'upi'].forEach(mode => {
-                    const stack = document.getElementById(mode === 'cod' ? 'newOrderStackCod' : 'newOrderStackUpi');
-                    if (!stack) return;
-                    const isCod = mode === 'cod';
-                    const ids = window.__alertQueue[mode] || [];
-                    stack.innerHTML = ids.map(oid => {
-                        const o = window.__alertOrders[oid] || {};
-                        return '<div class="noa-card noa-' + mode + '" id="noa-card-' + bfEsc(oid) + '">' +
-                            '<span class="noa-icon" aria-hidden="true">' + (isCod ? 'ðŸ’µ' : 'ðŸ’°') + '</span>' +
-                            '<div class="min-w-0">' +
-                                '<div class="noa-title">' + (isCod ? 'COD Order Received!' : 'Paid Online Order Received!') + '</div>' +
-                                '<div class="noa-detail">' +
-                                    '<span>' + bfEsc(o.name || 'Customer') + '</span>' +
-                                    ' Â· ' + (isCod ? 'Total' : 'Paid') + ': <span class="noa-price">' + bfEsc(o.price || '') + '</span>' +
-                                    '<div class="noa-oid">Order #' + bfEsc(oid) + ' Â· ' + bfEsc(o.items || '') + (isCod ? '' : ' Â· UTR on order') + '</div>' +
-                                '</div>' +
-                                '<span class="noa-count noa-count-' + mode + '">' + (isCod ? 'COD Orders Pending: ' : 'Paid Online Orders: ') + modePendingCount(mode) + '</span>' +
-                                '<div class="noa-actions">' +
-                                    '<button class="noa-view" onclick="focusNewOrder(\'' + mode + '\',\'' + bfEsc(oid) + '\')">ðŸ‘ View Order</button>' +
-                                    '<button class="noa-dismiss" onclick="dismissOrderAlertCard(\'' + mode + '\',\'' + bfEsc(oid) + '\')">âœ• Dismiss</button>' +
-                                '</div>' +
+                const stack = document.getElementById('newOrderStackCod');
+                if (!stack) return;
+                const ids = window.__alertQueue.cod || [];
+                stack.innerHTML = ids.map(oid => {
+                    const o = window.__alertOrders[oid] || {};
+                    return '<div class="noa-card noa-cod" id="noa-card-' + bfEsc(oid) + '">' +
+                        '<span class="noa-icon" aria-hidden="true"><i class="fa-solid fa-box-open"></i></span>' +
+                        '<div class="min-w-0">' +
+                            '<div class="noa-title">New COD Order Received</div>' +
+                            '<div class="noa-detail">' +
+                                '<span>' + bfEsc(o.name || 'Customer') + '</span>' +
+                                ' - Total: <span class="noa-price">' + bfEsc(o.price || '') + '</span>' +
+                                '<div class="noa-oid">Order #' + bfEsc(oid) + ' - ' + bfEsc(o.items || '') + '</div>' +
                             '</div>' +
-                        '</div>';
-                    }).join('');
-                    if (ids.length === 0 || !dashOpen) stack.classList.add('hidden');
-                    else stack.classList.remove('hidden');
-                });
-            } catch (err) { /* stack render is best-effort */ }
+                            '<span class="noa-count noa-count-cod">COD Orders Pending: ' + modePendingCount('cod') + '</span>' +
+                            '<div class="noa-actions">' +
+                                '<button class="noa-view" onclick="focusNewOrder(\'cod\',\'' + bfEsc(oid) + '\')">View Order</button>' +
+                                '<button class="noa-dismiss" onclick="dismissOrderAlertCard(\'cod\',\'' + bfEsc(oid) + '\')">Dismiss</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+                if (ids.length === 0 || !dashOpen) stack.classList.add('hidden');
+                else stack.classList.remove('hidden');
+            } catch (err) { /* best effort */ }
         }
 
-        // MANUAL DISMISS (per card): removes ONLY the tapped order's card
-        // from its mode's stack â€” the rest of the queue stays untouched.
         function dismissOrderAlertCard(mode, orderId) {
             try {
-                const key = mode === 'cod' ? 'cod' : 'upi';
                 const oid = String(orderId || '');
-                if (window.__alertQueue[key]) {
-                    window.__alertQueue[key] = window.__alertQueue[key].filter(id => id !== oid);
-                }
+                window.__alertQueue.cod = (window.__alertQueue.cod || []).filter(id => id !== oid);
                 renderAlertStacks();
                 updateModeCounters();
             } catch (err) { /* silent */ }
         }
 
-        // LIVE PENDING COUNT per payment mode â€” "New Order" status rows only,
-        // straight from the live ordersData array.
         function modePendingCount(mode) {
             try {
-                return ordersData.filter(o =>
-                    String(o.status || '') === 'New Order' && orderModeOf(o) === (mode === 'cod' ? 'COD' : 'UPI')
-                ).length;
+                return (ordersData || []).filter(o => String(o.status || '') === 'New Order').length;
             } catch (err) { return 0; }
         }
 
-        // LIVE COUNTERS â€” dashboard strip pills + every card chip in both
-        // stacks (re-rendered live). Called after every sync / KPI pass so
-        // the tallies are always current ("COD Orders Pending: X" /
-        // "Paid Online Orders: Y").
         function updateModeCounters() {
             try {
                 const cod = modePendingCount('cod');
-                const upi = modePendingCount('upi');
                 const codStrip = document.getElementById('codPendingCount');
-                const upiStrip = document.getElementById('upiPendingCount');
                 if (codStrip) codStrip.textContent = String(cod);
-                if (upiStrip) upiStrip.textContent = String(upi);
-                renderAlertStacks();   // refresh the counter chip inside every queued card
-            } catch (err) { /* counters are best-effort */ }
+                renderAlertStacks();
+            } catch (err) { /* best-effort */ }
         }
 
-        // QUICK ACTION: view a SPECIFIC queued order â€” dismiss that card
-        // (it's now addressed), clear any search filter, scroll the order's
-        // row into view and blink it gold so the owner spots it instantly.
         function focusNewOrder(mode, orderId) {
             try {
-                const key = mode === 'upi' ? 'upi' : 'cod';
-                const id = String(orderId || (window.__alertQueue[key] || [])[0] || '');
+                const id = String(orderId || (window.__alertQueue.cod || [])[0] || '');
                 if (!id) return;
-                dismissOrderAlertCard(key, id);   // viewing = addressing that order
-                // A stale search filter would hide the row â€” reset it first.
+                dismissOrderAlertCard('cod', id);
                 const searchInput = document.getElementById('globalSearchInput');
                 if (searchInput && searchInput.value) {
                     searchInput.value = '';
@@ -4996,17 +4684,12 @@
                 if (row) {
                     row.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     row.classList.remove('new-order-flash');
-                    void row.offsetWidth;   // force reflow â†’ restart the blink animation
+                    void row.offsetWidth;
                     row.classList.add('new-order-flash');
                 }
-            } catch (err) { /* focus is best-effort */ }
+            } catch (err) { /* best-effort */ }
         }
 
-        // AUDIO CUE â€” COD: crisp two-note chime (E6 â†’ G6) via the Web Audio
-        // API. UPI orders get a DISTINCT three-note ascending tone (E6 â†’ G6 â†’
-        // C7) so "money already received" sounds different from "cash to
-        // collect". Zero extra assets, works in the Android WebView and on
-        // the web. Strictly try/catch-wrapped: audio must NEVER break the app.
         let __orderChimeCtx = null;
         function playOrderChime() {
             try {
@@ -5016,7 +4699,7 @@
                 const ctx = __orderChimeCtx;
                 if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
                 const now = ctx.currentTime;
-                [[1318.5, 0], [1568.0, 0.18]].forEach(pair => {   // E6 then G6 â€” bright, subtle
+                [[1318.5, 0], [1568.0, 0.18]].forEach(pair => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     osc.type = 'sine';
@@ -5030,42 +4713,13 @@
                     osc.start(at);
                     osc.stop(at + 0.55);
                 });
-            } catch (err) { /* no audio available â€” visual alert still fires */ }
+            } catch (err) { /* no audio available */ }
         }
-
-        // AUDIO CUE â€” UPI PAID: distinct three-note ascending "payment
-        // received" chime (E6 â†’ G6 â†’ C7). Same Web Audio pipeline, different
-        // tone ladder â€” the owner HEARS the difference instantly.
-        function playUpiChime() {
-            try {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) return;
-                if (!__orderChimeCtx) __orderChimeCtx = new AC();
-                const ctx = __orderChimeCtx;
-                if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* ignore */ } }
-                const now = ctx.currentTime;
-                [[1318.5, 0], [1568.0, 0.14], [2093.0, 0.28]].forEach(pair => {   // E6 â†’ G6 â†’ C7
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.value = pair[0];
-                    const at = now + pair[1];
-                    gain.gain.setValueAtTime(0.0001, at);
-                    gain.gain.exponentialRampToValueAtTime(0.24, at + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(at);
-                    osc.stop(at + 0.5);
-                });
-            } catch (err) { /* no audio available â€” visual alert still fires */ }
-        }
-
         // ===== FAST ORDERS POLL (5s, dashboard-open only) =====
         // While the owner is actively watching the Admin Dashboard, the
         // orders list re-syncs every 5 seconds so orders placed on ANY other
         // device pop up (with the New Order alert card + chime) almost
-        // instantly. The loop self-stops the moment the dashboard closes â€”
+        // instantly. The loop self-stops the moment the dashboard closes -
         // guests and the plain storefront NEVER pay this polling cost.
         function startFastOrderSync() {
             if (window.__fastOrderSyncTimer) return;
@@ -5084,7 +4738,7 @@
             }
         }
 
-        // INITIALIZE DASHBOARD (lazy â€” first open)
+        // INITIALIZE DASHBOARD (lazy - first open)
         function initAdminDashboard() {
             startLiveClock();
             renderOrdersTable(ordersData);
@@ -5111,25 +4765,25 @@
             // ===== ACCESS CHECK ("check-user-access") =====
             // The hidden dashboard markup can be un-hidden trivially in devtools,
             // so entry is gated here as well: without a live/expiry-valid session
-            // the overlay never opens â€” the sign-in modal is shown instead.
+            // the overlay never opens - the sign-in modal is shown instead.
             if (!adminHasValidSession()) {
                 openAdminAuthModal();
-                showToast('Admin session expired â€” please sign in.');
+                showToast('Admin session expired - please sign in.');
                 return;
             }
             document.getElementById('adminDashboard').classList.remove('hidden');
             document.body.style.overflow = 'hidden'; // lock storefront scroll while open
             document.getElementById('adminDashboard').scrollTop = 0;
-            badgeClear(); // admin is viewing orders now â€” reset the app icon badge counter
+            badgeClear(); // admin is viewing orders now - reset the app icon badge counter
             // Floating bell FAB tucked away while the dashboard covers the
-            // screen (belt & braces â€” the z-70+ overlay hides it anyway).
+            // screen (belt & braces - the z-70+ overlay hides it anyway).
             const fab = document.getElementById('ownerBellFab');
             if (fab) fab.classList.add('hidden');
             if (!window.__adminDashboardReady) {
                 initAdminDashboard();
                 window.__adminDashboardReady = true;
             }
-            syncOrdersFromBackend();   // EVERY open â†’ freshest order list from the sheet
+            syncOrdersFromBackend();   // EVERY open -> freshest order list from the sheet
             startFastOrderSync();      // 5s live poll while the dashboard stays open
             renderAlertStacks();       // show any orders queued WHILE the dashboard was closed
         }
@@ -5141,22 +4795,22 @@
             // tidy up any open admin sub-modals behind the overlay
             closeModal('orderModal');
             closeModal('addProductModal');
-            // Re-render the owner surfaces from the last known count â€” brings
+            // Re-render the owner surfaces from the last known count - brings
             // the floating bell FAB (and banner/pill) straight back with the
             // correct session gating and unread number.
             updateOwnerBanner(typeof window.__ownerUnreadCount === 'number' ? window.__ownerUnreadCount : 0);
-            stopFastOrderSync();   // dashboard closed â†’ no background polling cost
-            // Hide both alert stacks (cards stay QUEUED in memory â€” they come
+            stopFastOrderSync();   // dashboard closed -> no background polling cost
+            // Hide both alert stacks (cards stay QUEUED in memory - they come
             // straight back when the dashboard is opened again).
-            ['newOrderStackCod', 'newOrderStackUpi'].forEach(id => {
+            ['newOrderStackCod'].forEach(id => {
                 const s = document.getElementById(id);
                 if (s) s.classList.add('hidden');
             });
         }
 
         // ============================================================
-        // ADMIN AUTHENTICATION â€” hardened credential gate
-        // 1) The password is stored ONLY as a salted SHA-256 hash â€” never in
+        // ADMIN AUTHENTICATION - hardened credential gate
+        // 1) The password is stored ONLY as a salted SHA-256 hash - never in
         //    plaintext. Login hashes the submitted value with the same salt
         //    and compares against it.
         // 2) Brute-force lockout: 5 failed attempts lock the gate for 5
@@ -5171,7 +4825,7 @@
         // ============================================================
         const ADMIN_EMAIL = 'footgearbasic@gmail.com';
         const AUTH_SALT = 'bfkg-admin-v1:';
-        // sha256(AUTH_SALT + ADMIN_PASSWORD) â€” regenerate after any password change
+        // sha256(AUTH_SALT + ADMIN_PASSWORD) - regenerate after any password change
         const ADMIN_PASSWORD_HASH = '80f5a0ae37b4c9bb98677dc1d811d10e197db0e1e0ea0669e2546f4f7f357987';
         const AUTH_LOCK_MAX = 5;                 // failed attempts before lockout
         const AUTH_LOCK_MS = 5 * 60 * 1000;      // lockout duration
@@ -5181,7 +4835,7 @@
             try {
                 const s = JSON.parse(localStorage.getItem('bfAuthLock') || '');
                 if (s && typeof s.n === 'number' && typeof s.until === 'number') return s;
-            } catch (err) { /* absent or corrupt storage â€” fresh state */ }
+            } catch (err) { /* absent or corrupt storage - fresh state */ }
             return { n: 0, until: 0 };
         }
         function authLockSave(state) {
@@ -5199,7 +4853,7 @@
             // process, so on every Android relaunch the session was gone and
             // the owner had to re-login before the bell icon appeared. The
             // token is now MIRRORED to localStorage (survives relaunches,
-            // same expiry enforced by exp) â€” sessionStorage is checked first
+            // same expiry enforced by exp) - sessionStorage is checked first
             // (fast path), localStorage second (persistence path).
             let raw = null;
             try { raw = sessionStorage.getItem('bfAdminSession'); } catch (err) { /* unavailable */ }
@@ -5212,14 +4866,14 @@
             } catch (err) { return false; }
         }
 
-        // SMART ROLE-BASED LAUNCH ROUTING â€” called deferred from
+        // SMART ROLE-BASED LAUNCH ROUTING - called deferred from
         // bootStorefront() right after the owner display is restored. If THIS
         // device holds a valid owner session, the launch bypasses the
         // storefront home page and lands DIRECTLY in the Admin Dashboard
         // (orders view) so live incoming orders are visible instantly. On a
-        // customer's/guest's phone there is no session â†’ nothing happens and
+        // customer's/guest's phone there is no session -> nothing happens and
         // the normal storefront home page stays exactly as before.
-        // SELF-HEALING: same retry pattern as autoCheckOwnerSession â€” on a
+        // SELF-HEALING: same retry pattern as autoCheckOwnerSession - on a
         // slow Android cold start the auth helpers may not be parsed yet when
         // the deferred boot tick fires; retry every 100ms (max ~2s).
         // SECURITY: openAdminDashboard() re-verifies the session itself, so
@@ -5231,26 +4885,26 @@
                     throw new Error('auth helpers not parsed yet');
                 }
                 if (adminHasValidSession()) {
-                    openAdminDashboard();   // owner's phone â†’ orders view instantly
+                    openAdminDashboard();   // owner's phone -> orders view instantly
                     return true;
                 }
-                return false;               // customer/guest â†’ storefront home (no-op)
+                return false;               // customer/guest -> storefront home (no-op)
             } catch (err) {
                 if (attempt < 20) setTimeout(() => routeOwnerLaunch(attempt + 1), 100);
                 return false;
             }
         }
 
-        // AUTO-RESTORE OWNER STATE AT BOOT â€” runs during app initialization,
+        // AUTO-RESTORE OWNER STATE AT BOOT - runs during app initialization,
         // before the owner touches anything. If a valid persisted session
         // exists in storage, the owner state goes ACTIVE immediately:
         // updateOwnerBanner() forces the header bell to display:inline-flex
         // right now (pill fills in the moment the count lands) and the
-        // backend ?action=unreadcount fetch fires automatically â€” no round
+        // backend ?action=unreadcount fetch fires automatically - no round
         // trip to the Admin Dashboard needed. Guests get nothing.
         // SELF-HEALING: on a slow Android cold start the second script block
         // (auth helpers) may not be parsed yet when the deferred boot tick
-        // fires â€” retry every 100ms (max ~2s) instead of crashing silently.
+        // fires - retry every 100ms (max ~2s) instead of crashing silently.
         function autoCheckOwnerSession(attempt) {
             attempt = attempt || 0;
             try {
@@ -5258,11 +4912,11 @@
                     throw new Error('auth helpers not parsed yet');
                 }
                 if (adminHasValidSession()) {
-                    updateOwnerBanner(0);      // force the bell NOW â€” pill arrives with the fetch
-                    refreshOwnerUnread();      // exact unread count â†’ pill + banner + launcher badge
+                    updateOwnerBanner(0);      // force the bell NOW - pill arrives with the fetch
+                    refreshOwnerUnread();      // exact unread count -> pill + banner + launcher badge
                     return true;
                 }
-                updateOwnerBanner(0);          // guest/unknown device â€” force everything hidden
+                updateOwnerBanner(0);          // guest/unknown device - force everything hidden
                 return false;
             } catch (err) {
                 if (attempt < 20) setTimeout(() => autoCheckOwnerSession(attempt + 1), 100);
@@ -5272,15 +4926,15 @@
 
         // LOGOUT: wipe every piece of authentication state so the next
         // dashboard access requires a fresh sign-in. The brute-force lock
-        // counter is reset too â€” a logged-in admin is already verified.
+        // counter is reset too - a logged-in admin is already verified.
         function adminLogout() {
             try { sessionStorage.removeItem('bfAdminSession'); } catch (err) { /* storage unavailable */ }
-            try { localStorage.removeItem('bfAdminSession'); } catch (err) { /* not mirrored â€” ignore */ }
+            try { localStorage.removeItem('bfAdminSession'); } catch (err) { /* not mirrored - ignore */ }
             // Cached unread count must not leak into the next launch's
-            // first paint â€” a logged-out device starts 100% clean.
+            // first paint - a logged-out device starts 100% clean.
             try { localStorage.removeItem('bfOwnerUnreadCount'); } catch (err) { /* best-effort */ }
             authLockSave({ n: 0, until: 0 });
-            updateOwnerBanner(0);   // owner session ended â†’ banner disappears at once
+            updateOwnerBanner(0);   // owner session ended -> banner disappears at once
             closeAdminDashboard();
             showToast('Logged out securely. Sign in again to access the dashboard.');
         }
@@ -5347,7 +5001,7 @@
                 authLockSave({ n: 0, until: 0 });
                 const session = JSON.stringify({ t: Date.now(), exp: Date.now() + AUTH_SESSION_MS });
                 try { sessionStorage.setItem('bfAdminSession', session); } catch (err) { /* unavailable */ }
-                try { localStorage.setItem('bfAdminSession', session); } catch (err) { /* unavailable â€” sessionStorage still covers this app run */ }
+                try { localStorage.setItem('bfAdminSession', session); } catch (err) { /* unavailable - sessionStorage still covers this app run */ }
                 closeAdminAuthModal();
                 openAdminDashboard();
                 showToast('Welcome back, Executive Admin!');
@@ -5402,7 +5056,7 @@
         function updateKPIs() {
             document.getElementById('kpiTotalOrders').innerText = ordersData.length;
             // COD Order Value recalculated live from the remaining active orders
-            // (price strings may be formatted like "₹8,580" â€” strip to digits first)
+            // (price strings may be formatted like "₹8,580" - strip to digits first)
             const codValue = ordersData.reduce((sum, o) => {
                 const amt = parseFloat(String(o.price || '').replace(/[^\d.]/g, ''));
                 return sum + (isNaN(amt) ? 0 : amt);
@@ -5431,12 +5085,7 @@
                 if(order.status === 'Cash Collected') badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
                 if(order.status === 'Cancelled') badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
-                // PAYMENT-MODE CHIP: COD vs UPI PAID â€” visible at a glance in
-                // the order id cell and in the price sub-label.
-                const isUpi = orderModeOf(order) === 'UPI';
-                const modeChip = isUpi
-                    ? `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.45);color:#6EE7B7;">UPI Paid</span>`
-                    : `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.45);color:#FCD34D;">COD</span>`;
+                                const modeChip = `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.45);color:#FCD34D;">COD</span>`;
 
                 // Pre-filled WhatsApp response message
                 // encodeURIComponent makes the message XSS-safe; digits guard guards the wa.me href
@@ -5455,7 +5104,7 @@
                             <div class="font-medium text-gray-200 max-w-xs truncate">${bfEsc(order.items)}</div>
                             <span class="text-[10px] text-gold bg-gold/10 px-1.5 py-0.5 rounded border border-gold/20">Size: ${bfEsc(order.size)}</span>
                         </td>
-                        <td class="p-3.5 font-bold text-emerald-400">${bfEsc(order.price)} <br><span class="text-[9px] text-gray-400 uppercase font-normal">${isUpi ? '(UPI Paid Online)' : '(COD Cash)'}</span></td>
+                        <td class="p-3.5 font-bold text-emerald-400">${bfEsc(order.price)} <br><span class="text-[9px] text-gray-400 uppercase font-normal">(Cash on Delivery)</span></td>
                         <td class="p-3.5 max-w-xs truncate text-gray-300">${bfEsc(order.address)}</td>
                         <td class="p-3.5">
                             <select onchange="updateOrderStatus('${bfEsc(order.id)}', this.value)" aria-label="Update COD delivery status for order ${bfEsc(order.id)}" class="text-[10px] font-semibold rounded-lg px-2 py-1 border ${badgeClass} bg-obsidian/80 focus:outline-none">
@@ -5483,7 +5132,7 @@
             });
         }
 
-        // RENDER PRODUCTS GRID â€” the FULL store catalog (every slipper + shoe on
+        // RENDER PRODUCTS GRID - the FULL store catalog (every slipper + shoe on
         // the website, including owner-added models), split into two dedicated
         // category collections so inventory never mixes together.
         function adminCatalogCardHtml(p) {
@@ -5491,7 +5140,7 @@
             const chipsEntries = isAngleCard ? dedupeCardAngles(p, resolveCardImages(p) || p.images) : null;
             // Stand-in (mirrored side) views now participate: the chip carries a
             // data-standin marker and setProductAngle applies the same scaleX(-1)
-            // flip the storefront slider uses â€” so EVERY slipper shows all 3 chips
+            // flip the storefront slider uses - so EVERY slipper shows all 3 chips
             // (Side Profile / Alternate Side / Sole / Bottom) even without a
             // dedicated side photo file on disk.
             const chipsHtml = chipsEntries
@@ -5608,7 +5257,7 @@
                     if (!res.ok || body.status === 'error') {
                         throw new Error((body && (body.message || body.status)) || ('HTTP ' + res.status));
                     }
-                    // Confirmed deleted in sheet (or already missing) â€” refresh from sheet truth.
+                    // Confirmed deleted in sheet (or already missing) - refresh from sheet truth.
                     return syncOrdersFromBackend().then(() => {
                         showToast(`Order ${orderId} deleted from sheet.`);
                         refreshOwnerUnread();
@@ -5622,7 +5271,7 @@
                     renderOrdersTable(ordersData);
                     updateKPIs();
                     syncOrdersFromBackend();
-                    showToast('Delete failed â€” sheet not updated. Check connection and try again.');
+                    showToast('Delete failed - sheet not updated. Check connection and try again.');
                 });
         }
 
@@ -5778,12 +5427,12 @@ function viewOrderDetails(orderId) {
             const side = adminAngleState.Side;
             const top = adminAngleState.Top;
             if (!front && !side && !top) {
-                showToast('Add at least one angle image â€” upload a file or type its path');
+                showToast('Add at least one angle image - upload a file or type its path');
                 return;
             }
             const newP = {
                 // Fully dynamic reference ID: unique even if two models are added in
-                // the same millisecond â€” no manual hardcoding anywhere in the flow
+                // the same millisecond - no manual hardcoding anywhere in the flow
                 id: `own-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
                 name: document.getElementById('newProdName').value,
                 category: document.getElementById('newProdCat').value,
@@ -5806,9 +5455,9 @@ function viewOrderDetails(orderId) {
             // Slippers or Shoes collection. images{} feeds the cards' existing
             // 3-angle dot slider + hover auto-slide; angleLabels inherit the
             // canonical per-category view names (shoes: Side Profile / Top View /
-            // Front Angle â€” slippers: Side Profile / Alternate Side / Sole/Bottom).
-            // Asset mapping is fully automatic and PER CATEGORY â€” and EVERY slot
-            // is always covered (real upload â†’ true photo; missing â†’ a visually
+            // Front Angle - slippers: Side Profile / Alternate Side / Sole/Bottom).
+            // Asset mapping is fully automatic and PER CATEGORY - and EVERY slot
+            // is always covered (real upload -> true photo; missing -> a visually
             // distinct style of stand-in) so every new product ALWAYS renders
             // all 3 angle chips and all 3 carousel dots:
             //   SLIPPERS: catalog photo first (index 0), Alternate Side as the other
@@ -5839,9 +5488,9 @@ function viewOrderDetails(orderId) {
                         left: topSrc || { standin: 'detail' },               // Top View (real top, else detail stand-in)
                         back: (frontSrc && frontSrc !== sideSrc) ? frontSrc : { standin: 'closeup' }   // Front Angle
                     },
-                    // no angleLabels â†’ inherits the canonical shoe names:
-                    // Side Profile (index 0) / Top View / Front Angle â€” matching seed shoes
-                    description: 'Handpicked by the boutique owner â€” fresh addition to the collection.',
+                    // no angleLabels -> inherits the canonical shoe names:
+                    // Side Profile (index 0) / Top View / Front Angle - matching seed shoes
+                    description: 'Handpicked by the boutique owner - fresh addition to the collection.',
                     sizes: [6, 7, 8, 9, 10, 11],
                     imgFront: newP.imgFront,
                     imgSide: newP.imgSide,
@@ -5865,9 +5514,9 @@ function viewOrderDetails(orderId) {
                         ...(newP.imgTop && newP.imgTop !== frontSrc && newP.imgTop !== newP.imgSide
                             ? { back: newP.imgTop } : { back: { standin: 'detail' } })   // Sole / Bottom (or detail stand-in)
                     },
-                    // no angleLabels â†’ inherits the canonical slipper names:
-                    // Side Profile / Alternate Side / Sole / Bottom â€” matching seed slippers
-                    description: 'Handpicked by the boutique owner â€” fresh addition to the collection.',
+                    // no angleLabels -> inherits the canonical slipper names:
+                    // Side Profile / Alternate Side / Sole / Bottom - matching seed slippers
+                    description: 'Handpicked by the boutique owner - fresh addition to the collection.',
                     sizes: [6, 7, 8, 9, 10, 11],
                     imgFront: newP.imgFront,
                     imgSide: newP.imgSide,
@@ -5879,7 +5528,7 @@ function viewOrderDetails(orderId) {
             try {
                 localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS));
             } catch (err) {
-                showToast('Note: images too large for offline persistence â€” product stays live for this session');
+                showToast('Note: images too large for offline persistence - product stays live for this session');
             }
 
             // Live DOM refresh of whatever storefront view is open (no page reload)
@@ -5889,7 +5538,7 @@ function viewOrderDetails(orderId) {
             closeModal('addProductModal');
             resetAdminAnglePreviews();
             // Cloud sync: POST the product to the Apps Script backend so its
-            // deep link resolves on EVERY device. Fire-and-forget â€” the
+            // deep link resolves on EVERY device. Fire-and-forget - the
             // storefront already shows it.
             postProductToBackend(storefrontProduct);
             showToast(`New footwear added to New Arrivals & ${storefrontProduct.category === 'shoes' ? 'Shoes' : 'Slippers'} collection!`);
@@ -5932,7 +5581,7 @@ function viewOrderDetails(orderId) {
                     renderOrdersTable(ordersData);
                     updateKPIs();
                     syncOrdersFromBackend();
-                    showToast('Status update failed â€” sheet not updated. Please try again.');
+                    showToast('Status update failed - sheet not updated. Please try again.');
                 });
         }
 
@@ -6070,7 +5719,7 @@ function getDeletedProductIds() {
            Font Awesome renders icons via <i> elements, which can't
            carry an alt attribute. The correct, standards-compliant
            treatment is aria-hidden="true" so screen readers skip the
-           glyph â€” every control it decorates either has visible text
+           glyph - every control it decorates either has visible text
            or its own aria-label (see button/form audit).
            A MutationObserver keeps icons injected by dynamic re-renders
            (product grid, cart drawer, orders table, modals) tagged too.
