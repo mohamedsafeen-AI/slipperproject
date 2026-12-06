@@ -1375,6 +1375,7 @@
         // Insert a backend product into the live catalog + persist the cache
         function mergeBackendProduct(p) {
             if (!p || !p.id) return null;
+            if (typeof isProductDeleted === 'function' && isProductDeleted(p.id)) return null;
             const sp = backendToStorefront(p);
             const existing = PRODUCTS.find(x => x.id === p.id);
             if (existing) {
@@ -2181,6 +2182,16 @@
                 if (!p.image) p.image = p.img || frontSrc;   // partial legacy records
             }
         }
+        // Drop any products the admin deleted (persisted tombstones) so they never reappear after refresh.
+        try {
+            const _deletedIds = (function(){ try { return JSON.parse(localStorage.getItem('bfDeletedProductIds')||'[]'); } catch(e){ return []; } })();
+            const _delSet = new Set(Array.isArray(_deletedIds) ? _deletedIds.map(String) : []);
+            if (_delSet.size > 0) {
+                for (let i = DYNAMIC_PRODUCTS.length - 1; i >= 0; i--) { if (_delSet.has(String(DYNAMIC_PRODUCTS[i] && DYNAMIC_PRODUCTS[i].id))) DYNAMIC_PRODUCTS.splice(i,1); }
+                for (let i = PRODUCTS.length - 1; i >= 0; i--) { if (_delSet.has(String(PRODUCTS[i] && PRODUCTS[i].id))) PRODUCTS.splice(i,1); }
+                try { localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); } catch(e) {}
+            }
+        } catch(e) {}
         DYNAMIC_PRODUCTS.forEach(p => {
             if (p && p.id && p.name && !PRODUCTS.some(x => x.id === p.id)) {
                 try { remapLegacyOwnerProductAngles(p); } catch (err) {}
@@ -5508,9 +5519,10 @@
                             </div>
                             <div class="pt-2 border-t border-gold/10 flex flex-wrap justify-between items-center gap-x-2 gap-y-1">
                                 <span class="text-[10px] text-gray-500">ID: ${bfEsc(p.id)}</span>
-                                <span class="flex gap-3">
+                                <span class="flex gap-3 items-center flex-wrap justify-end">
                                     <button onclick="copyProductLink('${bfEsc(p.id)}')" title="Copy shareable product deep link" class="text-[11px] text-gold hover:underline font-semibold"><i class="fa-solid fa-link mr-1"></i>Copy Link</button>
                                     <button onclick="quickEditStock('${bfEsc(p.id)}')" class="text-[11px] text-gold hover:underline font-semibold"><i class="fa-solid fa-pen-to-square mr-1"></i>Update Stock</button>
+                                    <button onclick="deleteAdminProduct('${bfEsc(p.id)}')" title="Delete this product from dashboard and Google Sheet" class="text-[11px] text-red-400 hover:text-red-200 hover:underline font-semibold"><i class="fa-solid fa-trash mr-1"></i>Delete</button>
                                 </span>
                             </div>
                         </div>
@@ -5924,7 +5936,99 @@ function viewOrderDetails(orderId) {
                 });
         }
 
-function quickEditStock(id) {
+function getDeletedProductIds() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('bfDeletedProductIds') || '[]');
+                return Array.isArray(raw) ? raw.map(String) : [];
+            } catch (e) { return []; }
+        }
+        function saveDeletedProductIds(ids) {
+            try { localStorage.setItem('bfDeletedProductIds', JSON.stringify(Array.from(new Set((ids||[]).map(String))))); } catch (e) {}
+        }
+        function markProductDeleted(id) {
+            const ids = getDeletedProductIds();
+            const sid = String(id || '');
+            if (sid && !ids.includes(sid)) { ids.push(sid); saveDeletedProductIds(ids); }
+        }
+        function unmarkProductDeleted(id) {
+            const sid = String(id || '');
+            saveDeletedProductIds(getDeletedProductIds().filter(x => x !== sid));
+        }
+        function isProductDeleted(id) {
+            return getDeletedProductIds().includes(String(id || ''));
+        }
+
+        function deleteAdminProduct(id) {
+            const pid = String(id || '');
+            const prod = (typeof PRODUCTS !== 'undefined' ? PRODUCTS : []).find(p => String(p.id) === pid);
+            if (!prod) { showToast('Product not found.'); return; }
+            const label = (prod.name || pid) + ' (' + pid + ')';
+            const ok = confirm('Delete "' + label + '" permanently from Dashboard and Google Sheet?\n\nThis cannot be undone.');
+            if (!ok) return;
+            if (!backendEnabled()) {
+                showToast('Cannot delete: backend is not configured. Connect the Apps Script URL first.');
+                return;
+            }
+
+            const prevProducts = (typeof PRODUCTS !== 'undefined' ? PRODUCTS.slice() : []);
+            const prevDynamic = (typeof DYNAMIC_PRODUCTS !== 'undefined' ? DYNAMIC_PRODUCTS.slice() : []);
+            const prevDeletedIds = getDeletedProductIds();
+
+            // Optimistic remove from active/dynamic/local state + cache
+            markProductDeleted(pid);
+            if (typeof DYNAMIC_PRODUCTS !== 'undefined' && Array.isArray(DYNAMIC_PRODUCTS)) {
+                for (let i = DYNAMIC_PRODUCTS.length - 1; i >= 0; i--) {
+                    if (String(DYNAMIC_PRODUCTS[i].id) === pid) DYNAMIC_PRODUCTS.splice(i, 1);
+                }
+                try { localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); } catch (e) {}
+            }
+            if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) {
+                for (let i = PRODUCTS.length - 1; i >= 0; i--) {
+                    if (String(PRODUCTS[i].id) === pid) PRODUCTS.splice(i, 1);
+                }
+            }
+            renderProductsGrid();
+            if (['home', 'slippers', 'shoes', 'new', 'all'].includes(currentPage)) navigateTo(currentPage);
+            showToast('Deleting product from Google Sheet...');
+
+            backendFetch('', {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ type: 'delete_product', id: pid, productId: pid, name: prod.name || '' })
+            })
+                .then(r => r.text().then(t => ({ ok: r.ok, text: t })))
+                .then(res => {
+                    let body = {};
+                    try { body = JSON.parse(res.text); } catch (e) { body = {}; }
+                    if (!res.ok || body.status === 'error') {
+                        throw new Error((body && (body.message || body.status)) || ('HTTP ' + res.status));
+                    }
+                    markProductDeleted(pid);
+                    return fetchProductsFromBackend().then(() => {
+                        renderProductsGrid();
+                        if (['home', 'slippers', 'shoes', 'new', 'all'].includes(currentPage)) navigateTo(currentPage);
+                        showToast('Product deleted from dashboard and Google Sheet.');
+                    });
+                })
+                .catch(err => {
+                    console.warn('Product delete failed:', err);
+                    saveDeletedProductIds(prevDeletedIds);
+                    if (typeof PRODUCTS !== 'undefined') { PRODUCTS.length = 0; prevProducts.forEach(p => PRODUCTS.push(p)); }
+                    if (typeof DYNAMIC_PRODUCTS !== 'undefined') {
+                        DYNAMIC_PRODUCTS.length = 0; prevDynamic.forEach(p => DYNAMIC_PRODUCTS.push(p));
+                        try { localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); } catch (e) {}
+                    }
+                    renderProductsGrid();
+                    if (['home', 'slippers', 'shoes', 'new', 'all'].includes(currentPage)) navigateTo(currentPage);
+                    fetchProductsFromBackend().then(() => {
+                        renderProductsGrid();
+                        if (['home', 'slippers', 'shoes', 'new', 'all'].includes(currentPage)) navigateTo(currentPage);
+                    });
+                    showToast('Delete failed - sheet not updated. Please try again.');
+                });
+        }
+
+        function quickEditStock(id) {
             const newStock = prompt("Enter updated stock count for ID " + id + ":");
             if(newStock !== null) {
                 const prod = PRODUCTS.find(p => p.id === id);

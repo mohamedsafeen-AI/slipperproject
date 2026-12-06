@@ -749,16 +749,16 @@ function doPost(e) {
       return jsonOut_({ ok: true, deletedAll: true, status: 'deleted_all', badge: 0 });
     }
 
-    if (type === 'deleteproduct' || type === 'product_delete') {
+    if (type === 'delete_product' || type === 'deleteproduct' || type === 'product_delete') {
       var dpSheet = getSheet_('Products', PRODUCTS_HEADER);
       var dpRows = readRows_(dpSheet, PRODUCTS_HEADER.length);
       var dpIdx = -1;
       for (var pi = 0; pi < dpRows.length; pi++) {
         if (String(dpRows[pi][0]) === String(d.id)) { dpIdx = pi; break; }
       }
-      if (dpIdx === -1) return jsonOut_({ status: 'deleted', note: 'already_missing' });
+      if (dpIdx === -1) return jsonOut_({ ok: true, deleted: true, status: 'deleted', note: 'already_missing' });
       dpSheet.deleteRow(dpIdx + 2);
-      return jsonOut_({ status: 'deleted' });
+      return jsonOut_({ ok: true, deleted: true, status: 'deleted' });
     }
 if (type === 'push') {
       var results = notifyAllTokens_(d.title || 'BASIC FOOTGEAR', d.body || '', { product: String(d.product || '') }, countUnreadOrders_());
