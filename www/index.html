@@ -380,6 +380,7 @@
         }
         #ownerOrdersBtn:active { transform: scale(0.94); }
         #ownerOrdersBtn .onb-count {
+            pointer-events: none;
             position: absolute;
             top: -4px;
             right: -4px;
@@ -464,6 +465,7 @@
             to   { transform: none; opacity: 1; }
         }
         #ownerBellFab .obf-count {
+            pointer-events: none;
             position: absolute;
             top: -5px;
             right: -3px;
@@ -731,7 +733,7 @@
                      default) - appears only for a live owner session with the
                      live pending-orders count as its badge pill. Guests and
                      normal users never see it. Tap = admin dashboard. -->
-                <button id="ownerOrdersBtn" onclick="openAdminDashboard()" role="button"
+                <button id="ownerOrdersBtn" type="button" onclick="event.stopPropagation(); openAdminDashboard();" role="button" style="z-index:10;"
                     aria-label="Pending orders - open admin dashboard" title="Pending orders">
                     <i class="fa-solid fa-bell"></i>
                     <span id="ownerNavBadge" class="onb-count hidden">0</span>
