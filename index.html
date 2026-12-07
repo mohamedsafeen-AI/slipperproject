@@ -722,7 +722,7 @@
                 </div>
 
                 <!-- Admin Portal: guarded entrance to the executive dashboard -->
-                <button onclick="openAdminAuthModal()" aria-label="Admin Portal" title="Admin Portal"
+                <button id="adminPortalBtn" type="button" onclick="event.stopPropagation(); openAdminAuthModal();" aria-label="Admin Portal" title="Admin Portal"
                     class="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-full bg-burgundy/40 border border-gold/40 text-gold hover:bg-gold hover:text-obsidian text-[11px] font-semibold tracking-widest uppercase transition">
                     <i class="fa-solid fa-lock text-[10px]"></i><span class="hidden xl:inline">Admin Portal</span>
                 </button>
@@ -737,7 +737,7 @@
                     <span id="ownerNavBadge" class="onb-count hidden">0</span>
                 </button>
 
-                <button onclick="openCartModal()" aria-label="Open shopping cart" class="relative shrink-0 p-2.5 bg-charcoal border border-luxuryBorder rounded-full hover:border-gold transition text-gold">
+                <button id="cartHeaderBtn" type="button" onclick="event.stopPropagation(); openCartModal();" aria-label="Open shopping cart" class="relative z-20 shrink-0 p-2.5 bg-charcoal border border-luxuryBorder rounded-full hover:border-gold transition text-gold">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span id="cartCount" class="absolute -top-1 -right-1 bg-gold text-obsidian text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                 </button>
@@ -759,7 +759,7 @@
             <button onclick="navigateTo('new'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-ivory border-b border-luxuryBorder/40">NEW ARRIVALS</button>
             <button onclick="navigateTo('story'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-ivory border-b border-luxuryBorder/40">ABOUT US</button>
             <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left py-2 font-medium text-gold font-semibold">STORE & CONTACT</button>
-            <button onclick="toggleMobileMenu(); openAdminAuthModal()" class="block w-full text-left py-2 font-medium text-ivory border-t border-luxuryBorder/40"><i class="fa-solid fa-lock mr-2 text-gold text-xs"></i>ADMIN PORTAL</button>
+            <button type="button" onclick="event.stopPropagation(); toggleMobileMenu(); openAdminAuthModal();" class="block w-full text-left py-2 font-medium text-ivory border-t border-luxuryBorder/40"><i class="fa-solid fa-lock mr-2 text-gold text-xs"></i>ADMIN PORTAL</button>
         </div>
     </header>
 
@@ -798,7 +798,7 @@
                     <li><button onclick="openSizeGuideModal()" class="hover:text-gold transition text-left"><i class="fa-solid fa-ruler-combined mr-1.5 text-[10px] opacity-70"></i>Slipper &amp; Shoe Size Guide</button></li>
                     <li><button onclick="goToContactSection('boutiqueLocation')" class="hover:text-gold transition text-left"><i class="fa-solid fa-location-dot mr-1.5 text-[10px] opacity-70"></i>Kayalpattinam Boutique Location</button></li>
                     <li><button onclick="goToContactSection('contactFormCard')" class="hover:text-gold transition text-left"><i class="fa-regular fa-envelope mr-1.5 text-[10px] opacity-70"></i>Contact Us / Inquiry</button></li>
-                    <li><button onclick="openAdminAuthModal()" class="hover:text-gold transition text-left"><i class="fa-solid fa-user-lock mr-1.5 text-[10px] opacity-70"></i>Admin Portal</button></li>
+                    <li><button type="button" onclick="event.stopPropagation(); openAdminAuthModal();" class="hover:text-gold transition text-left"><i class="fa-solid fa-user-lock mr-1.5 text-[10px] opacity-70"></i>Admin Portal</button></li>
                 </ul>
             </div>
 
