@@ -116,7 +116,26 @@
         /* ---------- Hero Slider: luxury cross-fade, compact + responsive ---------- */
         .hero-slide {
             transition: opacity 0.7s ease-in-out;
-            will-change: opacity;
+            will-change: opacity, transform;
+        }
+        /* Slide-specific framing: each slide gets its own subtle position and
+           angle so the footwear/shoe imagery is not repeated at identical
+           coordinates. The slight scale keeps every rotated poster covering
+           the frame with no exposed edges on desktop or mobile. */
+        .hero-slide[data-hero-slide="1"] {
+            object-position: 38% 50%;
+            transform-origin: 38% 46%;
+            transform: scale(1.05) translate3d(-0.6%, 0.4%, 0) rotate(-0.8deg);
+        }
+        .hero-slide[data-hero-slide="2"] {
+            object-position: 64% 52%;
+            transform-origin: 64% 54%;
+            transform: scale(1.055) translate3d(0.7%, -0.5%, 0) rotate(0.9deg);
+        }
+        .hero-slide[data-hero-slide="3"] {
+            object-position: 50% 62%;
+            transform-origin: 50% 62%;
+            transform: perspective(1200px) scale(1.06) translate3d(-0.2%, -0.7%, 0) rotateY(1.2deg) rotate(-0.35deg);
         }
         /* Responsive frame tuned to the posters' native 2060x761 aspect (2.707:1):
            the height always tracks the container width, so the FULL banner photo is
@@ -2297,24 +2316,24 @@
                                     background-color: #32151F;">
                             <!-- Slides (high-res posters, compact cover-cropped frame) -->
                             <!-- Slides 1-5 (high-res 2060x761 posters, cover-cropped frame) -->
-                            <img src="./assestes/slide1.webp" fetchpriority="high" width="2060" height="763"
+                            <img data-hero-slide="1" src="./assestes/slide1.webp" fetchpriority="high" width="2060" height="763"
                                  srcset="./assestes/slide1_480.webp 480w, ./assestes/slide1_800.webp 800w, ./assestes/slide1.webp 2060w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Street Wear - We Don't Follow Trends, We Set the Standards. Lifestyle, Comfort, Culture."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 1; object-position: center;">
-                            <img src="./assestes/slide2.webp" fetchpriority="low" decoding="async" width="2065" height="761"
+                                 style="opacity: 1; object-position: 38% 50%;">
+                            <img data-hero-slide="2" src="./assestes/slide2.webp" fetchpriority="low" decoding="async" width="2065" height="761"
                                  srcset="./assestes/slide2_480.webp 480w, ./assestes/slide2_800.webp 800w, ./assestes/slide2.webp 2065w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Classic Comfort. Modern Confidence. - Unstoppable Time to Style."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: center;">
-                            <img src="./assestes/slide3.webp" fetchpriority="low" decoding="async" width="2066" height="761"
+                                 style="opacity: 0; object-position: 64% 52%;">
+                            <img data-hero-slide="3" src="./assestes/slide3.webp" fetchpriority="low" decoding="async" width="2066" height="761"
                                  srcset="./assestes/slide3_480.webp 480w, ./assestes/slide3_800.webp 800w, ./assestes/slide3.webp 2066w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Relaxed Fit, Refined Look - handcrafted leather slide sandals."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: center;">
+                                 style="opacity: 0; object-position: 50% 62%;">
                             <img src="./assestes/slide4.webp" fetchpriority="low" decoding="async" width="2070" height="760"
                                  srcset="./assestes/slide4_480.webp 480w, ./assestes/slide4_800.webp 800w, ./assestes/slide4.webp 2070w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
