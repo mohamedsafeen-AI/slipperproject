@@ -880,7 +880,7 @@ function testTelegram() {
       size: '8',
       color: 'Black',
       price: 499,
-      address: 'Test address, Kayalpattinam',
+      address: 'Beach road/customs road, Near jamiul azhar masjid, Kayalpatnam 628204',
       status: 'New Order',
       source: 'test'
     });
