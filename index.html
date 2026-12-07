@@ -117,25 +117,38 @@
         .hero-slide {
             transition: opacity 0.7s ease-in-out;
             will-change: opacity, transform;
+            backface-visibility: hidden;
         }
-        /* Slide-specific framing: each slide gets its own subtle position and
-           angle so the footwear/shoe imagery is not repeated at identical
-           coordinates. The slight scale keeps every rotated poster covering
-           the frame with no exposed edges on desktop or mobile. */
+        /* Slide-specific framing: EVERY slide gets its own clearly visible
+           rotation and position so the footwear/shoe imagery never repeats at
+           identical coordinates. The posters are wide banners, so each rotated
+           poster is scaled enough to keep the whole frame covered (no burgundy
+           corner gaps) on desktop and mobile. heroPaint() only fades opacity and
+           never resets these transforms, so each slide keeps its own pose. */
         .hero-slide[data-hero-slide="1"] {
-            object-position: 38% 50%;
-            transform-origin: 38% 46%;
-            transform: scale(1.05) translate3d(-0.6%, 0.4%, 0) rotate(-0.8deg);
+            object-position: 36% 50%;
+            transform-origin: 44% 52%;
+            transform: scale(1.36) translate3d(-1.2%, 0.6%, 0) rotate(-6.5deg);
         }
         .hero-slide[data-hero-slide="2"] {
-            object-position: 64% 52%;
-            transform-origin: 64% 54%;
-            transform: scale(1.055) translate3d(0.7%, -0.5%, 0) rotate(0.9deg);
+            object-position: 66% 52%;
+            transform-origin: 56% 48%;
+            transform: scale(1.40) translate3d(1.4%, -0.8%, 0) rotate(7.5deg);
         }
         .hero-slide[data-hero-slide="3"] {
-            object-position: 50% 62%;
-            transform-origin: 50% 62%;
-            transform: perspective(1200px) scale(1.06) translate3d(-0.2%, -0.7%, 0) rotateY(1.2deg) rotate(-0.35deg);
+            object-position: 46% 60%;
+            transform-origin: 52% 46%;
+            transform: scale(1.44) translate3d(-1%, -1%, 0) rotate(-8.5deg);
+        }
+        .hero-slide[data-hero-slide="4"] {
+            object-position: 58% 46%;
+            transform-origin: 48% 54%;
+            transform: scale(1.32) translate3d(1%, 1.2%, 0) rotate(5.5deg);
+        }
+        .hero-slide[data-hero-slide="5"] {
+            object-position: 42% 56%;
+            transform-origin: 58% 50%;
+            transform: scale(1.37) translate3d(-1.5%, 0.8%, 0) rotate(-7deg);
         }
         /* Responsive frame tuned to the posters' native 2060x761 aspect (2.707:1):
            the height always tracks the container width, so the FULL banner photo is
@@ -2321,31 +2334,31 @@
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Street Wear - We Don't Follow Trends, We Set the Standards. Lifestyle, Comfort, Culture."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 1; object-position: 38% 50%;">
+                                 style="opacity: 1; object-position: 36% 50%;">
                             <img data-hero-slide="2" src="./assestes/slide2.webp" fetchpriority="low" decoding="async" width="2065" height="761"
                                  srcset="./assestes/slide2_480.webp 480w, ./assestes/slide2_800.webp 800w, ./assestes/slide2.webp 2065w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Classic Comfort. Modern Confidence. - Unstoppable Time to Style."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 64% 52%;">
+                                 style="opacity: 0; object-position: 66% 52%;">
                             <img data-hero-slide="3" src="./assestes/slide3.webp" fetchpriority="low" decoding="async" width="2066" height="761"
                                  srcset="./assestes/slide3_480.webp 480w, ./assestes/slide3_800.webp 800w, ./assestes/slide3.webp 2066w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Relaxed Fit, Refined Look - handcrafted leather slide sandals."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 50% 62%;">
-                            <img src="./assestes/slide4.webp" fetchpriority="low" decoding="async" width="2070" height="760"
+                                 style="opacity: 0; object-position: 46% 60%;">
+                            <img data-hero-slide="4" src="./assestes/slide4.webp" fetchpriority="low" decoding="async" width="2070" height="760"
                                  srcset="./assestes/slide4_480.webp 480w, ./assestes/slide4_800.webp 800w, ./assestes/slide4.webp 2070w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Walk Your Journey - light and strong BASIC FOOTGEAR lifestyle footwear."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: center;">
-                            <img src="./assestes/slide5.webp" fetchpriority="low" decoding="async" width="2067" height="761"
+                                 style="opacity: 0; object-position: 58% 46%;">
+                            <img data-hero-slide="5" src="./assestes/slide5.webp" fetchpriority="low" decoding="async" width="2067" height="761"
                                  srcset="./assestes/slide5_480.webp 480w, ./assestes/slide5_800.webp 800w, ./assestes/slide5.webp 2067w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="The Sandals You'll Reach for All Summer - Easy Style for Everyday Plans."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: center;">
+                                 style="opacity: 0; object-position: 42% 56%;">
                         </div>
                 </section>
 
@@ -2861,7 +2874,7 @@
                         <div class="relative h-64 overflow-hidden bg-white" style="padding: 16px; isolation: isolate;">
                             ${isAngleCard ? `
                             <img data-card-angle-img="${bfEsc(product.id)}" src="${bfEsc(currentEntry ? currentEntry.src : product.image)}" srcset="${srcsetForSrc(currentEntry ? currentEntry.src : product.image)}" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw" loading="lazy" decoding="async"
-                                ${currentEntry && currentEntry.standin ? `style="transform: ${angleTransformFor(product, angleImages, currentEntry.angle)};"` : ''}
+                                ${currentEntry ? `style="transform: ${angleTransformFor(product, angleImages, currentEntry.angle)};"` : ''}
                                 onerror="handleCardImgError(this, '${bfEsc(product.id)}', '${currentAngle}')" alt="${bfEsc(product.name)}" class="photo-blend w-full h-full object-contain transition-all duration-500">
                             <div class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md text-[9px] uppercase tracking-widest font-bold pointer-events-none transition-all duration-300"
                                 data-angle-chip="${bfEsc(product.id)}"
@@ -2971,9 +2984,9 @@
         //   detail  -> flip + gentle zoom (close-up framing, e.g. Top View fallback)
         //   closeup -> no flip, gentle zoom (detail crop, e.g. Front Angle fallback)
         const STANDIN_STYLES = {
-            mirror:  'scaleX(-1)',
-            detail:  'scaleX(-1) scale(1.16)',
-            closeup: 'scale(1.16)'
+            mirror:  'scaleX(-1) rotate(4.5deg) scale(1.05)',
+            detail:  'scaleX(-1) rotate(-6deg) scale(1.16)',
+            closeup: 'rotate(6deg) scale(1.16)'
         };
 
         // Transform resolver for a card/modal angle view. Stand-in views render
@@ -3038,13 +3051,8 @@
             // mirrored stand-in on ANY slot (incl. the top slot of front-only
             // shoes) -> flip; the legacy slipper missing-file fallback keeps its flip
             const imgs = resolveCardImages(product);
-            if (angleIsStandin(product, imgs, angleKey)) {
-                imgEl.style.transform = angleTransformFor(product, imgs, angleKey);
-            } else if (angleKey && angleKey !== 'top' && product.category === 'slippers') {
-                imgEl.style.transform = ANGLE_TRANSFORMS[angleKey] || 'none';
-            } else {
-                imgEl.style.transform = '';
-            }
+            // every angle keeps its own visible pose; stand-ins also mirror
+            imgEl.style.transform = angleTransformFor(product, imgs, angleKey);
         }
 
         // Hover always begins from the card's primary view (index 0), then loops
@@ -3106,10 +3114,8 @@
                 img.getAttribute('src') &&
                 img.getAttribute('src').indexOf(wanted) !== -1;
             if (clean) {
-                // still make sure the dots - and the stand-in flip - reflect reality
-                if (standin) {
-                    img.style.transform = angleTransformFor(product, imgs, angle);   // any category with a mirrored stand-in
-                }
+                // still make sure the dots - and the angle pose - reflect reality
+                img.style.transform = angleTransformFor(product, imgs, angle);
                 syncCardAngleDots(productId, angle);
                 return;
             }
@@ -3138,7 +3144,7 @@
                     syncSrcset(img, target);
                 } else if (angle === 'top') {
                     img.onerror = null;
-                    img.style.transform = '';                      // clean primary view, no stand-in flip left over
+                    img.style.transform = angleTransformFor(product, imgs, angle);   // primary view keeps its own pose
                 } else {
                     img.onerror = () => {
                         img.onerror = null;
@@ -3152,9 +3158,8 @@
                 if (!standin) {
                     img.onload = () => {
                         img.style.opacity = '1';
-                        // the REAL angle file loaded -> display it untransformed
-                        // (clears a previous view's stand-in flip, e.g. Left -> Sole)
-                        if (img.getAttribute('src') === target) img.style.transform = '';
+                        // the REAL angle file loaded -> apply this angle's visible pose
+                        if (img.getAttribute('src') === target) img.style.transform = angleTransformFor(product, imgs, angle);
                     };
                     img.src = target;
                 }
@@ -3377,14 +3382,14 @@
             if (set) img.setAttribute('srcset', set); else img.removeAttribute('srcset');
         }
 
-        // ===== Multi-angle photo switching (slippers) =====
-        // Angles with dedicated files on disk (backside1-10.png for the sole view)
-        // are shown untransformed. Angle files that don't exist yet (left)
-        // fall back to the primary photo with a light CSS stand-in.
+        // ===== Multi-angle photo switching (slippers + shoes) =====
+        // Every angle gets its own clearly visible pose (rotation + framing), so
+        // the footwear visibly changes angle when the card slider / dots cycle.
+        // Missing angle files fall back to the primary photo with a stand-in flip.
         const ANGLE_TRANSFORMS = {
-            top: 'none',
-            back: 'none',
-            left: 'scaleX(-1)'
+            top:   'rotate(-3.5deg) scale(1.03)',
+            left:  'rotate(4.5deg) scale(1.045)',
+            back:  'rotate(-6deg) scale(1.06)'
         };
         function setAngleTransform(node, angle) {
             if (!node) return;
@@ -3409,15 +3414,15 @@
             const target = angleSrcFor(product, imgs, angle);
             // the stand-in style applies to ANY stand-in view, including
             // the top slot of front-only owner shoes ("Side Profile" stand-in)
-            const flip = standin ? angleTransformFor(product, imgs, angle) : (ANGLE_TRANSFORMS[angle] || 'none');
+            const flip = angleTransformFor(product, imgs, angle);
 
             img.onerror = null;
             if (standin) {
                 // mirrored stand-in: primary photo + flip, no network request
                 img.onload = () => { img.style.opacity = '1'; setAngleTransform(img, flip); };
             } else if (angle === 'top') {
-                // Original image, untransformed
-                img.onload = () => { img.style.opacity = '1'; setAngleTransform(img, 'none'); };
+                // Original photo with its own visible card pose
+                img.onload = () => { img.style.opacity = '1'; setAngleTransform(img, flip); };
             } else {
                 img.onerror = () => {
                     img.onerror = null;
@@ -3428,8 +3433,8 @@
                 };
                 img.onload = () => {
                     img.style.opacity = '1';
-                    // the REAL angle file loaded -> display it untransformed
-                    setAngleTransform(img, 'none');
+                    // the REAL angle file loaded -> give it this angle's visible pose
+                    setAngleTransform(img, flip);
                 };
             }
             // clean single-layer swap: micro-fade -> swap -> the onload handler restores
@@ -3441,7 +3446,7 @@
             setTimeout(() => {
                 if (img.style.opacity !== '1' && img.getAttribute('src')) {
                     img.style.opacity = '1';
-                    setAngleTransform(img, (standin || (angle !== 'top' && img.getAttribute('src') === product.image)) ? flip : 'none');
+                    setAngleTransform(img, flip);
                 }
             }, 400);
 
@@ -5207,7 +5212,7 @@
             // dedicated side photo file on disk.
             const chipsHtml = chipsEntries
                 ? chipsEntries.map((e, i) =>
-                    `<button type="button" onclick="setProductAngle(this)" data-src="${bfEsc(e.src)}" data-standin="${e.standin ? 1 : 0}" class="angle-chip ${i === 0 ? 'angle-chip-active' : ''}">${angleLabelFor(p, e.angle)}</button>`
+                    `<button type="button" onclick="setProductAngle(this)" data-src="${bfEsc(e.src)}" data-angle="${e.angle}" data-standin="${e.standin ? 1 : 0}" class="angle-chip ${i === 0 ? 'angle-chip-active' : ''}">${angleLabelFor(p, e.angle)}</button>`
                 ).join('')
                 : '';
             const firstEntry = chipsEntries && chipsEntries.length ? chipsEntries[0] : null;
@@ -5218,7 +5223,7 @@
             return `
                     <div data-pid="${bfEsc(p.id)}" class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover:border-gold/50 transition-all">
                         <div class="h-40 overflow-hidden relative">
-                            <img src="${bfEsc(imgSrc)}" loading="lazy" decoding="async" alt="${bfEsc(p.name)}" class="prod-angle-img w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" ${firstEntry && firstEntry.standin ? `style="transform: scaleX(-1);"` : ''}>
+                            <img src="${bfEsc(imgSrc)}" loading="lazy" decoding="async" alt="${bfEsc(p.name)}" class="prod-angle-img w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" ${firstEntry ? `style="transform: ${angleTransformFor(p, resolveCardImages(p) || p.images, firstEntry.angle)};"` : ''}>
                             <span class="absolute top-3 right-3 bg-obsidian/80 text-gold text-[10px] font-bold px-2 py-0.5 rounded-full border border-gold/30">${category}</span>
                             <div class="absolute bottom-2 left-2 flex gap-1.5 flex-wrap">${chipsHtml}</div>
                         </div>
@@ -5474,13 +5479,10 @@ function viewOrderDetails(orderId) {
             btn.classList.add('angle-chip-active');
             const img = card.querySelector('.prod-angle-img');
             img.src = btn.dataset.src;
-            // mirrored stand-in view (Alternate Side without a real side file):
-            // flip the primary photo in place, exactly like the storefront slider
-            if (btn.dataset.standin === '1') {
-                img.style.transform = 'scaleX(-1)';
-            } else {
-                img.style.transform = '';   // real angle file: clear any leftover flip
-            }
+            // every angle chip gets its own visible pose; stand-ins also mirror
+            const angle = btn.dataset.angle || 'top';
+            const pose = ANGLE_TRANSFORMS[angle] || 'none';
+            img.style.transform = (btn.dataset.standin === '1' ? 'scaleX(-1) ' : '') + pose;
         }
 
         function handleAddProduct(e) {
