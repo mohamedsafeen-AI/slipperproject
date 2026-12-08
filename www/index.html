@@ -1330,9 +1330,13 @@
                 reviews: 0,
                 tag: 'New',
                 image: img,
-                images: cat === 'shoes'
-                    ? { top: img || { standin: 'mirror' }, left: img || { standin: 'detail' }, back: img || { standin: 'closeup' } }
-                    : { top: img || { standin: 'closeup' }, left: { standin: 'mirror' }, back: { standin: 'detail' } },
+                // Use only real distinct images (never duplicate the same photo across slides).
+                images: (function(){
+                    const o = {}; const seen = new Set();
+                    const add = (k,v)=>{ if(typeof v==='string' && v && !seen.has(v)){ seen.add(v); o[k]=v; } };
+                    add('front', img); // single backend image -> Front View
+                    return o;
+                })(),
                 description: p.description || 'Handpicked by the boutique owner - fresh addition to the collection.',
                 sizes: [6, 7, 8, 9, 10, 11],
                 stock: p.stock
@@ -2916,10 +2920,18 @@
         // ===== Card-level multi-angle slider (slippers + shoes) =====
         // Hovering a footwear card auto-slides its available views on a steady 2s
         // interval with a clean 0.3s opacity fade. Dots remain a manual switcher.
-        // Requested gallery order for EVERY product: Top View -> Front View -> Side View.
+        // Gallery order (separate per category, per spec):
+        //   Men's Slippers: Slide 1 FRONT VIEW, Slide 2 TOP VIEW, Slide 3 SIDE VIEW.
+        //   Men's Shoes:    Slide 1 SIDE VIEW,  Slide 2 FRONT VIEW, Slide 3 TOP VIEW.
         // Keys are semantic (top/front/side). Only real, distinct images are shown.
-        const CARD_ANGLE_ORDER = ['top', 'front', 'side'];
-        // Canonical angle names (same for shoes and slippers, per product spec).
+        const CARD_ANGLE_ORDER = {
+            slippers: ['front', 'top', 'side'],
+            shoes:    ['side', 'front', 'top']
+        };
+        function angleOrderFor(product) {
+            return (product && CARD_ANGLE_ORDER[product.category]) || CARD_ANGLE_ORDER.slippers;
+        }
+        // Canonical angle names (same labels; order differs by category).
         const CARD_ANGLE_LABELS = {
             slippers: { top: 'Top View', front: 'Front View', side: 'Side View' },
             shoes:    { top: 'Top View', front: 'Front View', side: 'Side View' }
@@ -2991,7 +3003,7 @@
         function dedupeCardAngles(product, imgs) {
             const seen = new Set();
             const out = [];
-            CARD_ANGLE_ORDER.forEach(a => {
+            angleOrderFor(product).forEach(a => {
                 if (!imgs || !imgs[a]) return;
                 const standin = angleIsStandin(product, imgs, a);
                 const src = angleSrcFor(product, imgs, a);
@@ -3008,9 +3020,8 @@
             return dedupeCardAngles(product, resolveCardImages(product) || product.images).map(e => e.angle);
         }
 
-        // Every card ALWAYS starts at Slide 1 = TOP VIEW (index 0 of the
-        // available views in requested order). Secondary angles reveal through
-        // hover auto-slide or dot/thumbnail clicks.
+        // Every card ALWAYS starts at Slide 1 (index 0 of the category's
+        // requested order): Slippers = FRONT VIEW, Shoes = SIDE VIEW.
         function cardDefaultAngle(product) {
             const angles = cardAnglesFor(product);
             return angles[0];
@@ -3044,7 +3055,7 @@
                 (p.category === 'slippers' || p.category === 'shoes') && p.images);
             if (!product) return;
             cardSliderStop(productId);                     // clear any stale interval
-            const primary = cardDefaults[productId] || cardDefaultAngle(product);   // always the primary (index-0) view
+            const primary = cardDefaults[productId] || cardDefaultAngle(product);   // always the primary (index-0 / default) view
             cardAngle[productId] = primary;
             cardAngleSet(productId, primary);              // fades off a stale view; clean-skips when primary is live
             cardSliderTimers[productId] = setInterval(() => {
