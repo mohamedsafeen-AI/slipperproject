@@ -116,38 +116,18 @@
         /* ---------- Hero Slider: luxury cross-fade, compact + responsive ---------- */
         .hero-slide {
             transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
+            will-change: opacity;
             backface-visibility: hidden;
         }
-        /* Slide-specific framing: each slide gets a DISTINCT but gentle
-           angle/position so the footwear imagery doesn't repeat identically,
-           without over-zooming or cutting off banner text/subjects. Small
-           scale covers rotation corners inside the rounded overflow:hidden frame. */
-        .hero-slide[data-hero-slide="1"] {
-            object-position: 48% 50%;
-            transform-origin: 50% 50%;
-            transform: scale(1.08) translate3d(-0.8%, 0, 0) rotate(-1.8deg);
-        }
-        .hero-slide[data-hero-slide="2"] {
-            object-position: 52% 50%;
-            transform-origin: 50% 50%;
-            transform: scale(1.09) translate3d(0.8%, 0, 0) rotate(2deg);
-        }
-        .hero-slide[data-hero-slide="3"] {
-            object-position: 50% 48%;
-            transform-origin: 50% 50%;
-            transform: scale(1.10) translate3d(0, -0.6%, 0) rotate(-2.4deg);
-        }
-        .hero-slide[data-hero-slide="4"] {
-            object-position: 50% 52%;
-            transform-origin: 50% 50%;
-            transform: scale(1.08) translate3d(0.6%, 0.4%, 0) rotate(1.6deg);
-        }
-        .hero-slide[data-hero-slide="5"] {
-            object-position: 48% 50%;
-            transform-origin: 50% 50%;
-            transform: scale(1.09) translate3d(-0.6%, 0.2%, 0) rotate(-2deg);
-        }
+        /* Slide-specific framing: each slide uses a distinct object-position for
+           a clean, crisp, well-fitted frame (no rotation/offset that can blur or
+           clip edges). object-fit:cover keeps the banner fully attached to the
+           rounded container at every viewport size. */
+        .hero-slide[data-hero-slide="1"] { object-position: 42% 50%; }
+        .hero-slide[data-hero-slide="2"] { object-position: 58% 50%; }
+        .hero-slide[data-hero-slide="3"] { object-position: 50% 46%; }
+        .hero-slide[data-hero-slide="4"] { object-position: 50% 54%; }
+        .hero-slide[data-hero-slide="5"] { object-position: 46% 50%; }
         /* Responsive frame tuned to the posters' native 2060x761 aspect (2.707:1):
            the height always tracks the container width, so the FULL banner photo is
            visible at every screen size - no half-crop on phones, no burgundy
@@ -2323,31 +2303,31 @@
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Street Wear - We Don't Follow Trends, We Set the Standards. Lifestyle, Comfort, Culture."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 1; object-position: 48% 50%;">
+                                 style="opacity: 1; object-position: 42% 50%;">
                             <img data-hero-slide="2" src="./assestes/slide2.webp" fetchpriority="low" decoding="async" width="2065" height="761"
                                  srcset="./assestes/slide2_480.webp 480w, ./assestes/slide2_800.webp 800w, ./assestes/slide2.webp 2065w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Classic Comfort. Modern Confidence. - Unstoppable Time to Style."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 52% 50%;">
+                                 style="opacity: 0; object-position: 58% 50%;">
                             <img data-hero-slide="3" src="./assestes/slide3.webp" fetchpriority="low" decoding="async" width="2066" height="761"
                                  srcset="./assestes/slide3_480.webp 480w, ./assestes/slide3_800.webp 800w, ./assestes/slide3.webp 2066w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Relaxed Fit, Refined Look - handcrafted leather slide sandals."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 50% 48%;">
+                                 style="opacity: 0; object-position: 50% 46%;">
                             <img data-hero-slide="4" src="./assestes/slide4.webp" fetchpriority="low" decoding="async" width="2070" height="760"
                                  srcset="./assestes/slide4_480.webp 480w, ./assestes/slide4_800.webp 800w, ./assestes/slide4.webp 2070w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Walk Your Journey - light and strong BASIC FOOTGEAR lifestyle footwear."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 50% 52%;">
+                                 style="opacity: 0; object-position: 50% 54%;">
                             <img data-hero-slide="5" src="./assestes/slide5.webp" fetchpriority="low" decoding="async" width="2067" height="761"
                                  srcset="./assestes/slide5_480.webp 480w, ./assestes/slide5_800.webp 800w, ./assestes/slide5.webp 2067w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="The Sandals You'll Reach for All Summer - Easy Style for Everyday Plans."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 48% 50%;">
+                                 style="opacity: 0; object-position: 46% 50%;">
                         </div>
                 </section>
 
@@ -5734,3 +5714,4 @@ function getDeletedProductIds() {
     </script>
 </body>
 </html>
+
