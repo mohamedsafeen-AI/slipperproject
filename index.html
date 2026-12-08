@@ -115,40 +115,38 @@
         /* ---------- Hero Carousel: luxury cross-fade + slow Ken Burns zoom ---------- */
         /* ---------- Hero Slider: luxury cross-fade, compact + responsive ---------- */
         .hero-slide {
-            transition: opacity 0.7s ease-in-out;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
             will-change: opacity, transform;
             backface-visibility: hidden;
         }
-        /* Slide-specific framing: EVERY slide gets its own clearly visible
-           rotation and position so the footwear/shoe imagery never repeats at
-           identical coordinates. The posters are wide banners, so each rotated
-           poster is scaled enough to keep the whole frame covered (no burgundy
-           corner gaps) on desktop and mobile. heroPaint() only fades opacity and
-           never resets these transforms, so each slide keeps its own pose. */
+        /* Slide-specific framing: each slide gets a DISTINCT but gentle
+           angle/position so the footwear imagery doesn't repeat identically,
+           without over-zooming or cutting off banner text/subjects. Small
+           scale covers rotation corners inside the rounded overflow:hidden frame. */
         .hero-slide[data-hero-slide="1"] {
-            object-position: 36% 50%;
-            transform-origin: 44% 52%;
-            transform: scale(1.36) translate3d(-1.2%, 0.6%, 0) rotate(-6.5deg);
+            object-position: 48% 50%;
+            transform-origin: 50% 50%;
+            transform: scale(1.08) translate3d(-0.8%, 0, 0) rotate(-1.8deg);
         }
         .hero-slide[data-hero-slide="2"] {
-            object-position: 66% 52%;
-            transform-origin: 56% 48%;
-            transform: scale(1.40) translate3d(1.4%, -0.8%, 0) rotate(7.5deg);
+            object-position: 52% 50%;
+            transform-origin: 50% 50%;
+            transform: scale(1.09) translate3d(0.8%, 0, 0) rotate(2deg);
         }
         .hero-slide[data-hero-slide="3"] {
-            object-position: 46% 60%;
-            transform-origin: 52% 46%;
-            transform: scale(1.44) translate3d(-1%, -1%, 0) rotate(-8.5deg);
+            object-position: 50% 48%;
+            transform-origin: 50% 50%;
+            transform: scale(1.10) translate3d(0, -0.6%, 0) rotate(-2.4deg);
         }
         .hero-slide[data-hero-slide="4"] {
-            object-position: 58% 46%;
-            transform-origin: 48% 54%;
-            transform: scale(1.32) translate3d(1%, 1.2%, 0) rotate(5.5deg);
+            object-position: 50% 52%;
+            transform-origin: 50% 50%;
+            transform: scale(1.08) translate3d(0.6%, 0.4%, 0) rotate(1.6deg);
         }
         .hero-slide[data-hero-slide="5"] {
-            object-position: 42% 56%;
-            transform-origin: 58% 50%;
-            transform: scale(1.37) translate3d(-1.5%, 0.8%, 0) rotate(-7deg);
+            object-position: 48% 50%;
+            transform-origin: 50% 50%;
+            transform: scale(1.09) translate3d(-0.6%, 0.2%, 0) rotate(-2deg);
         }
         /* Responsive frame tuned to the posters' native 2060x761 aspect (2.707:1):
            the height always tracks the container width, so the FULL banner photo is
@@ -2306,7 +2304,7 @@
                 const carousel = document.getElementById('heroCarousel');
                 if (!carousel) { clearInterval(heroTimer); heroTimer = null; return; } // home page left - stop cleanly
                 heroPaint(carousel, heroIndex + 1);
-            }, 3000);
+            }, 4500);
         }
 
         // Render Home Page
@@ -2325,31 +2323,31 @@
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Street Wear - We Don't Follow Trends, We Set the Standards. Lifestyle, Comfort, Culture."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 1; object-position: 36% 50%;">
+                                 style="opacity: 1; object-position: 48% 50%;">
                             <img data-hero-slide="2" src="./assestes/slide2.webp" fetchpriority="low" decoding="async" width="2065" height="761"
                                  srcset="./assestes/slide2_480.webp 480w, ./assestes/slide2_800.webp 800w, ./assestes/slide2.webp 2065w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Classic Comfort. Modern Confidence. - Unstoppable Time to Style."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 66% 52%;">
+                                 style="opacity: 0; object-position: 52% 50%;">
                             <img data-hero-slide="3" src="./assestes/slide3.webp" fetchpriority="low" decoding="async" width="2066" height="761"
                                  srcset="./assestes/slide3_480.webp 480w, ./assestes/slide3_800.webp 800w, ./assestes/slide3.webp 2066w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Relaxed Fit, Refined Look - handcrafted leather slide sandals."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 46% 60%;">
+                                 style="opacity: 0; object-position: 50% 48%;">
                             <img data-hero-slide="4" src="./assestes/slide4.webp" fetchpriority="low" decoding="async" width="2070" height="760"
                                  srcset="./assestes/slide4_480.webp 480w, ./assestes/slide4_800.webp 800w, ./assestes/slide4.webp 2070w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="Walk Your Journey - light and strong BASIC FOOTGEAR lifestyle footwear."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 58% 46%;">
+                                 style="opacity: 0; object-position: 50% 52%;">
                             <img data-hero-slide="5" src="./assestes/slide5.webp" fetchpriority="low" decoding="async" width="2067" height="761"
                                  srcset="./assestes/slide5_480.webp 480w, ./assestes/slide5_800.webp 800w, ./assestes/slide5.webp 2067w"
                                  sizes="(min-width: 1370px) 1234px, 95vw"
                                  alt="The Sandals You'll Reach for All Summer - Easy Style for Everyday Plans."
                                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center"
-                                 style="opacity: 0; object-position: 42% 56%;">
+                                 style="opacity: 0; object-position: 48% 50%;">
                         </div>
                 </section>
 
