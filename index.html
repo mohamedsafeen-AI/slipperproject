@@ -115,7 +115,7 @@
         /* ---------- Hero Carousel: luxury cross-fade + slow Ken Burns zoom ---------- */
         /* ---------- Hero Slider: luxury cross-fade, compact + responsive ---------- */
         .hero-slide {
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
             backface-visibility: hidden;
         }
@@ -2290,7 +2290,7 @@
             const carousel = document.getElementById('heroCarousel');
             if (!carousel) return;
             heroPaint(carousel, index);
-            if (manual) heroStartAutoplay(); // restart the 3s clock after manual control use
+            if (manual) heroStartAutoplay(); // restart autoplay clock after manual control use
         }
 
         // Pause on hover / touch so users can study a slide
@@ -2304,7 +2304,7 @@
                 const carousel = document.getElementById('heroCarousel');
                 if (!carousel) { clearInterval(heroTimer); heroTimer = null; return; } // home page left - stop cleanly
                 heroPaint(carousel, heroIndex + 1);
-            }, 2400);
+            }, 2800);
         }
 
         // Render Home Page
