@@ -196,21 +196,12 @@
 
         /* ===== Dashboard modules: stacked cards on mobile/tab ===== */
         /* Below lg (1024px) the module tab "slider" is disabled: the tab bar
-           disappears and all three management modules (COD Dispatch, Catalog
-           Quick Manager, WhatsApp Inbox) render as separate, distinct,
-           full-width stacked cards - everything visible at a glance without
-           horizontal swiping. Desktop/tablet>=lg keeps the tabbed layout. */
+           sections (COD Orders Dispatch Manager and Adding New Shoe and
+           Slipper Collection) render as separate, distinct, full-width
+           stacked cards - everything visible at a glance without
+           horizontal swiping. */
         @media (max-width: 1023px) {
-            #moduleTabBar { display: none !important; }
-            /* flatten the shared tab-card chrome - each module gets its own */
-            #modulesContainer {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                overflow: visible !important;
-            }
             .admin-module {
-                /* defeats switchTab()'s inactive .hidden so ALL modules show */
                 display: block !important;
                 background: linear-gradient(160deg, rgba(28, 11, 18, 0.75) 0%, rgba(10, 10, 10, 0.92) 60%) !important;
                 border: 1px solid rgba(212, 175, 55, 0.25) !important;
@@ -4009,7 +4000,7 @@
             </section>
 
             <!-- ANALYTICS KPI OVERVIEW CARDS (COD Specific) -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
 
                 <!-- Card 1: Total COD Orders -->
                 <div class="glass-card-burgundy rounded-2xl p-5 relative overflow-hidden group hover:border-gold/50 transition-all duration-300">
@@ -4056,53 +4047,25 @@
                     </div>
                 </div>
 
-                <!-- Card 4: WhatsApp Customer Inquiries -->
-                <div class="glass-card-burgundy rounded-2xl p-5 relative overflow-hidden group hover:border-gold/50 transition-all duration-300">
-                    <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fa-brands fa-whatsapp text-7xl text-emerald-500"></i>
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <span class="text-xs font-medium text-gold/80 uppercase tracking-wider">WhatsApp Inquiries</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Get In Touch</span>
-                    </div>
-                    <div class="mt-3">
-                        <h2 class="text-2xl lg:text-3xl font-bold font-serif text-white tracking-wide" id="kpiInquiriesCount">6 Pending</h2>
-                        <p class="text-xs text-emerald-400 mt-1"><i class="fa-brands fa-whatsapp mr-1"></i> Direct customer queries</p>
-                    </div>
-                </div>
-
             </section>
 
-            <!-- NAVIGATION TABS & DASHBOARD MODULES CONTAINER -->
-            <div id="modulesContainer" class="glass-card rounded-2xl overflow-hidden border border-gold/20 shadow-2xl">
+            <!-- DASHBOARD MODULES (clearly separated) -->
+            <div class="space-y-6 lg:space-y-8">
 
-                <!-- Module Navigation Tab Bar -->
-                <div id="moduleTabBar" class="flex overflow-x-auto border-b border-gold/20 bg-obsidian/60 no-scrollbar">
-                    <button onclick="switchTab('ordersTab')" id="btn-ordersTab" class="nav-tab-active flex items-center space-x-2 px-6 py-4 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 hover:text-gold">
-                        <i class="fa-solid fa-truck-ramp-box text-sm"></i>
-                        <span>COD Orders Dispatch Manager</span>
-                        <span id="badgeOrderCount" class="ml-1.5 px-2 py-0.5 rounded-full bg-gold/20 text-gold text-[10px]">4</span>
-                    </button>
-
-                    <button onclick="switchTab('productsTab')" id="btn-productsTab" class="flex items-center space-x-2 px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-400 whitespace-nowrap transition-all duration-200 hover:text-gold">
-                        <i class="fa-solid fa-shoe-prints text-sm"></i>
-                        <span>Slipper & Shoe Catalog Quick Manager</span>
-                    </button>
-
-                    <button onclick="switchTab('inquiriesTab')" id="btn-inquiriesTab" class="flex items-center space-x-2 px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-400 whitespace-nowrap transition-all duration-200 hover:text-gold">
-                        <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
-                        <span>WhatsApp Direct Inbox ("Get in Touch")</span>
-                        <span id="badgeInquiryCount" class="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px]">3</span>
-                    </button>
-                </div>
-
-                <!-- MODULE 1: COD ORDERS DISPATCH MANAGER -->
-                <section id="ordersTab" class="admin-module p-4 lg:p-6 space-y-4">
-                    <!-- Action Controls -->
-                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <!-- SECTION 1: COD ORDERS DISPATCH MANAGER -->
+                <section id="ordersTab" class="admin-module glass-card rounded-2xl overflow-hidden border border-gold/20 shadow-2xl p-4 lg:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-gold/15">
                         <div>
-                            <h3 class="font-serif font-bold text-lg text-gold-gradient">Cash on Delivery (COD) Dispatch & Collections</h3>
-                            <p class="text-xs text-gray-400">Manage incoming WhatsApp COD orders, verify addresses, and update cash collection status.</p>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold/15 border border-gold/30 text-gold text-[11px] font-bold">1</span>
+                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold/80">COD Orders</p>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-gold-gradient flex items-center gap-2">
+                                <i class="fa-solid fa-truck-ramp-box text-gold text-base"></i>
+                                <span>COD Orders Dispatch Manager</span>
+                                <span id="badgeOrderCount" class="ml-1 px-2 py-0.5 rounded-full bg-gold/20 text-gold text-[10px] font-bold">0</span>
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-1">Manage incoming WhatsApp COD orders, verify addresses, and update cash collection status.</p>
                         </div>
 
                         <div class="flex items-center space-x-3 w-full sm:w-auto">
@@ -4141,12 +4104,19 @@
                     </div>
                 </section>
 
-                <!-- MODULE 2: PRODUCT CATALOG & STOCK MANAGER -->
-                <section id="productsTab" class="admin-module p-4 lg:p-6 space-y-6 hidden">
-                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <!-- SECTION 2: ADDING NEW SHOE AND SLIPPER COLLECTION -->
+                <section id="productsTab" class="admin-module glass-card rounded-2xl overflow-hidden border border-gold/20 shadow-2xl p-4 lg:p-6 space-y-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-gold/15">
                         <div>
-                            <h3 class="font-serif font-bold text-lg text-gold-gradient">Footwear Catalog &amp; Stock</h3>
-                            <p class="text-xs text-gray-400">Full store inventory - <span id="catalogCount" class="text-gold font-bold">0</span> models across Slippers &amp; Shoes. Quickly update prices, stocks, and availability shown on your website.</p>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold/15 border border-gold/30 text-gold text-[11px] font-bold">2</span>
+                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold/80">Catalog / Add New Products</p>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-gold-gradient flex items-center gap-2">
+                                <i class="fa-solid fa-shoe-prints text-gold text-base"></i>
+                                <span>Adding New Shoe and Slipper Collection</span>
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-1">Add new men's shoes and slippers here - upload photos, set price/stock, and manage your full collection. <span id="catalogCount" class="text-gold font-bold">0</span> models currently listed.</p>
                         </div>
 
                         <button onclick="openAddProductModal()" class="w-full sm:w-auto bg-gradient-to-r from-gold-dark via-gold to-gold-dark hover:brightness-110 text-obsidian font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
@@ -4181,18 +4151,6 @@
                         <div id="shoesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
                             <!-- JS Populated Shoe Cards -->
                         </div>
-                    </div>
-                </section>
-
-                <!-- MODULE 3: WHATSAPP DIRECT INBOX -->
-                <section id="inquiriesTab" class="admin-module p-4 lg:p-6 space-y-4 hidden">
-                    <div>
-                        <h3 class="font-serif font-bold text-lg text-gold-gradient">WhatsApp Direct Inbox ("Get in Touch")</h3>
-                        <p class="text-xs text-gray-400">General customer inquiries from the website. Reply directly to their WhatsApp with a single click.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6" id="inquiriesContainer">
-                        <!-- JS Populated Inquiries -->
                     </div>
                 </section>
 
@@ -4508,12 +4466,6 @@
             return (typeof s === 'number' && s >= 0) ? s : DEFAULT_STOCK;
         }
 
-        // GET IN TOUCH INQUIRIES DATA
-        let inquiriesData = [
-            { id: "INQ-201", name: "Ahsan Maricar", mobile: "9843956568", email: "ahsan@gmail.com", msg: "Intha slipper UK 8 size stock la irukaa brother?", time: "10 mins ago" },
-            { id: "INQ-202", name: "Sheikh Abdullah", mobile: "9789012345", email: "sheikh@gmail.com", msg: "Do you offer custom leather fitting for home delivery in Kayalpattinam?", time: "1 hour ago" },
-            { id: "INQ-203", name: "Siddiq Buhari", mobile: "9655123456", email: "buhari@gmail.com", msg: "Can I collect Cash on Delivery directly at your Kayalpattinam store?", time: "3 hours ago" }
-        ];
 
                 // BACKEND -> DASHBOARD ORDER SYNC (Google Sheet is the source of truth).
         // - Reads the real Orders sheet via Apps Script.
@@ -4748,7 +4700,6 @@
             renderOrdersTable(ordersData);
             syncOrdersFromBackend();   // instant local paint + live backend merge
             renderProductsGrid();
-            renderInquiries();
             updateKPIs();
 
             // Search Filter
@@ -5049,21 +5000,7 @@
             }, 1000);
         }
 
-        // TAB SWITCHING
-        function switchTab(tabId) {
-            const tabs = ['ordersTab', 'productsTab', 'inquiriesTab'];
-            tabs.forEach(t => {
-                document.getElementById(t).classList.add('hidden');
-                const btn = document.getElementById('btn-' + t);
-                btn.classList.remove('nav-tab-active');
-                btn.classList.add('text-gray-400');
-            });
-
-            document.getElementById(tabId).classList.remove('hidden');
-            const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.classList.add('nav-tab-active');
-            activeBtn.classList.remove('text-gray-400');
-        }
+        // (Tab switching removed - COD Orders and Adding New Shoe and Slipper Collection are shown as separate sections.)
 
         // UPDATE KPI COUNTS
         function updateKPIs() {
@@ -5077,8 +5014,6 @@
             document.getElementById('kpiTotalRevenue').innerText = '₹' + codValue.toLocaleString('en-IN');
             document.getElementById('badgeOrderCount').innerText = ordersData.filter(o => o.status === 'New Order').length;
             document.getElementById('kpiPendingDeliveries').innerText = ordersData.filter(o => o.status === 'Out for Delivery' || o.status === 'New Order').length + " Orders";
-            document.getElementById('kpiInquiriesCount').innerText = inquiriesData.length + " Pending";
-            document.getElementById('badgeInquiryCount').innerText = inquiriesData.length;
             updateModeCounters();   // live COD vs Online Paid tallies (strip pills + alert cards)
         }
 
@@ -5209,38 +5144,6 @@
             if (total) total.innerText = slipperCount + shoeCount;
         }
 
-        // RENDER WHATSAPP INQUIRIES
-        function renderInquiries() {
-            const container = document.getElementById('inquiriesContainer');
-            container.innerHTML = '';
-
-            inquiriesData.forEach(inq => {
-                // encodeURIComponent makes the message XSS-safe; digits guard guards the wa.me href
-                const encodedMsg = encodeURIComponent(`Hello ${inq.name}, thank you for reaching out to BASIC FOOTGEAR Kayalpattinam! Regarding your message: "${inq.msg}"`);
-                const inqMob = String(inq.mobile || '').replace(/\D/g, '');
-                const waUrl = `https://wa.me/91${inqMob}?text=${encodedMsg}`;
-
-                container.innerHTML += `
-                    <div class="glass-card-burgundy rounded-2xl p-4 border border-gold/20 space-y-3 relative">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-bold text-sm text-gold">${bfEsc(inq.name)}</h4>
-                                <p class="text-[10px] text-gray-400"><i class="fa-solid fa-phone text-gold/60 mr-1"></i>${bfEsc(inq.mobile)}</p>
-                            </div>
-                            <span class="text-[10px] text-gray-500">${bfEsc(inq.time)}</span>
-                        </div>
-                        <p class="text-xs text-gray-300 bg-obsidian/60 p-3 rounded-xl border border-gold/10 italic">"${bfEsc(inq.msg)}"</p>
-                        <div class="flex justify-between items-center pt-2">
-                            <span class="text-[10px] text-gold/70">${bfEsc(inq.email)}</span>
-                            <a href="${waUrl}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center space-x-1.5 transition-all">
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <span>Reply on WhatsApp</span>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            });
-        }
 
         // MODAL LOGIC
                 function deleteOrder(orderId) {
