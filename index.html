@@ -4136,8 +4136,8 @@
          ============================================================ -->
     <div id="adminDashboard" class="hidden fixed inset-0 z-[70] overflow-y-auto min-h-screen flex flex-col justify-between antialiased selection:bg-gold selection:text-obsidian">
 
-        <!-- TOP EXECUTIVE HEADER -->
-        <header class="sticky top-0 z-40 glass-card border-b border-gold/20 px-4 lg:px-8 py-3">
+        <!-- TOP EXECUTIVE HEADER (normal flow - does not stick on scroll) -->
+        <header class="relative z-40 glass-card border-b border-gold/20 px-4 lg:px-8 py-4 lg:py-3">
             <!-- Top area: three distinct sections that stack as individual full-width
                  rows on mobile/tablet (no squish/overflow), and flow into a single
                  row only from xl up where everything fits comfortably. -->
@@ -4170,51 +4170,55 @@
 
                 <!-- Section 3 (row): Admin Status, Live Clock & Controls - wraps gracefully
                      to a second mini-row on very narrow screens instead of clipping -->
-                <div class="flex flex-wrap items-center justify-between xl:justify-end gap-x-4 gap-y-2 w-full xl:w-auto">
-                    <!-- Live Clock -->
-                    <div class="border-r border-gold/30 pr-4 xl:border-r-0 xl:pr-0">
-                        <div id="liveClock" class="font-mono text-sm font-semibold text-gold">--:--:--</div>
-                        <div id="liveDate" class="text-[11px] text-gray-400">-- --- ----</div>
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between xl:justify-end gap-3 sm:gap-x-4 sm:gap-y-3 w-full xl:w-auto">
+                    <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                        <!-- Live Clock -->
+                        <div class="border-r border-gold/30 pr-4">
+                            <div id="liveClock" class="font-mono text-sm font-semibold text-gold">--:--:--</div>
+                            <div id="liveDate" class="text-[11px] text-gray-400">-- --- ----</div>
+                        </div>
+
+                        <!-- Refresh Data -->
+                        <button onclick="refreshDashboardData()" title="Sync COD Data" aria-label="Sync COD dashboard data"
+                            class="p-2.5 rounded-xl bg-burgundy/60 hover:bg-burgundy text-gold border border-gold/30 transition-all hover:scale-105 active:scale-95 shadow-md shrink-0">
+                            <i id="refreshIcon" class="fa-solid fa-rotate"></i>
+                        </button>
+
+                        <!-- Admin Profile -->
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gold to-burgundy p-0.5 shadow-md shrink-0">
+                                <img src="https://ui-avatars.com/api/?name=Store+Owner&background=32151F&color=D6B574&bold=true" decoding="async" alt="Store Owner profile photo" class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <div class="text-left min-w-0">
+                                <h4 class="text-xs font-bold text-gray-100 whitespace-nowrap">Store Owner</h4>
+                                <p class="text-[10px] text-emerald-400 whitespace-nowrap"><i class="fa-brands fa-whatsapp mr-1"></i>+91 9361929425</p>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Refresh Data -->
-                    <button onclick="refreshDashboardData()" title="Sync COD Data" aria-label="Sync COD dashboard data"
-                        class="p-2.5 rounded-xl bg-burgundy/60 hover:bg-burgundy text-gold border border-gold/30 transition-all hover:scale-105 active:scale-95 shadow-md">
-                        <i id="refreshIcon" class="fa-solid fa-rotate"></i>
-                    </button>
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+                        <!-- Logout: ends the admin session, returns to the locked sign-in gate -->
+                        <button onclick="adminLogout()" title="Logout / End Admin Session"
+                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-rose-500/10 hover:bg-rose-500 border border-rose-400/40 text-rose-300 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-[1.02] active:scale-95 shadow-md w-full sm:w-auto">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </button>
 
-                    <!-- Admin Profile -->
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gold to-burgundy p-0.5 shadow-md shrink-0">
-                            <img src="https://ui-avatars.com/api/?name=Store+Owner&background=32151F&color=D6B574&bold=true" decoding="async" alt="Store Owner profile photo" class="w-full h-full rounded-full object-cover">
-                        </div>
-                        <div class="text-left min-w-0">
-                            <h4 class="text-xs font-bold text-gray-100 whitespace-nowrap">Store Owner</h4>
-                            <p class="text-[10px] text-emerald-400 whitespace-nowrap"><i class="fa-brands fa-whatsapp mr-1"></i>+91 9361929425</p>
-                        </div>
+                        <!-- Close Dashboard / Return to Store -->
+                        <button onclick="closeAdminDashboard()" title="Close Dashboard / Return to Store"
+                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-burgundy/60 hover:bg-gold border border-gold/40 text-gold hover:text-obsidian text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-[1.02] active:scale-95 shadow-md w-full sm:w-auto">
+                            <i class="fa-solid fa-arrow-left"></i> Close
+                        </button>
+
+                        <!-- VIEW STOREFRONT TOGGLE: seamless switch to the customer
+                             shopping view without ending the owner session - the
+                             floating bell FAB + header bell stay live while
+                             browsing as a customer, so not a single order is
+                             missed. Session stays untouched. -->
+                        <button onclick="closeAdminDashboard()" title="View Storefront (session stays active)"
+                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500 border border-emerald-400/40 text-emerald-300 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-[1.02] active:scale-95 shadow-md w-full sm:w-auto">
+                            <i class="fa-solid fa-store"></i> View Storefront
+                        </button>
                     </div>
-
-                    <!-- Logout: ends the admin session, returns to the locked sign-in gate -->
-                    <button onclick="adminLogout()" title="Logout / End Admin Session"
-                        class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-rose-500/10 hover:bg-rose-500 border border-rose-400/40 text-rose-300 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md">
-                        <i class="fa-solid fa-right-from-bracket"></i> Logout
-                    </button>
-
-                    <!-- Close Dashboard / Return to Store -->
-                    <button onclick="closeAdminDashboard()" title="Close Dashboard / Return to Store"
-                        class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-burgundy/60 hover:bg-gold border border-gold/40 text-gold hover:text-obsidian text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md">
-                        <i class="fa-solid fa-arrow-left"></i> Close
-                    </button>
-
-                    <!-- VIEW STOREFRONT TOGGLE: seamless switch to the customer
-                         shopping view without ending the owner session - the
-                         floating bell FAB + header bell stay live while
-                         browsing as a customer, so not a single order is
-                         missed. Session stays untouched. -->
-                    <button onclick="closeAdminDashboard()" title="View Storefront (session stays active)"
-                        class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500 border border-emerald-400/40 text-emerald-300 hover:text-white text-[11px] font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md">
-                        <i class="fa-solid fa-store"></i> View Storefront
-                    </button>
                 </div>
             </div>
         </header>
@@ -4305,24 +4309,24 @@
                             <p class="text-xs text-gray-400 mt-1">Manage incoming WhatsApp COD orders, verify addresses, and update cash collection status.</p>
                         </div>
 
-                        <div class="flex items-center space-x-3 w-full sm:w-auto">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                             <!-- COD Status Filter -->
-                            <select id="orderStatusFilter" onchange="filterOrdersTable()" aria-label="Filter orders by COD delivery status" class="bg-burgundy-dark text-xs text-gold border border-gold/30 rounded-xl px-3 py-2 focus:outline-none focus:border-gold">
+                            <select id="orderStatusFilter" onchange="filterOrdersTable()" aria-label="Filter orders by COD delivery status" class="w-full sm:w-auto bg-burgundy-dark text-xs text-gold border border-gold/30 rounded-xl px-3 py-2.5 focus:outline-none focus:border-gold">
                                 <option value="ALL">All COD Statuses</option>
                                 <option value="New Order">New Order (Pending Dispatch)</option>
                                 <option value="Out for Delivery">Out for Delivery (COD)</option>
                                 <option value="Cash Collected">Cash Collected & Completed</option>
                                 <option value="Cancelled">Returned / Cancelled</option>
                             </select>
-                            <button onclick="deleteAllOrders()" title="Delete all orders from dashboard and Google Sheet" aria-label="Delete all orders" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-red-900/40 hover:bg-red-800/70 border border-red-500/40 text-red-200 text-xs font-semibold transition shrink-0">
+                            <button onclick="deleteAllOrders()" title="Delete all orders from dashboard and Google Sheet" aria-label="Delete all orders" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-900/40 hover:bg-red-800/70 border border-red-500/40 text-red-200 text-xs font-semibold transition shrink-0 w-full sm:w-auto">
                                 <i class="fa-solid fa-trash-can"></i> Delete All
                             </button>
                         </div>
                     </div>
 
-                    <!-- Orders Table -->
-                    <div class="overflow-x-auto rounded-xl border border-gold/10 bg-obsidian/40">
-                        <table class="w-full text-left text-xs">
+                    <!-- Orders (Desktop table) -->
+                    <div class="hidden md:block overflow-x-auto rounded-xl border border-gold/10 bg-obsidian/40">
+                        <table class="w-full text-left text-xs min-w-[980px]">
                             <thead class="bg-burgundy/80 text-gold uppercase text-[10px] tracking-wider border-b border-gold/20">
                                 <tr>
                                     <th class="p-3.5">Order ID</th>
@@ -4338,6 +4342,11 @@
                                 <!-- JS Dynamically Populated -->
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Orders (Mobile cards - full details, no cramped table) -->
+                    <div id="ordersCardsMobile" class="md:hidden space-y-3">
+                        <!-- JS Dynamically Populated -->
                     </div>
                 </section>
 
@@ -4633,10 +4642,10 @@
 
         <!-- FLOATING CLOSE: Return to Store -->
         <button onclick="closeAdminDashboard()" title="Close Dashboard / Return to Store"
-            class="fixed bottom-6 right-6 z-[75] flex items-center gap-3 px-5 py-3.5 rounded-full bg-gradient-to-r from-burgundy-light to-burgundy border border-gold/50 text-gold hover:bg-gold hover:text-obsidian shadow-2xl transition-all hover:scale-105 active:scale-95">
+            class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[75] flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-burgundy-light to-burgundy border border-gold/50 text-gold hover:bg-gold hover:text-obsidian shadow-2xl transition-all hover:scale-105 active:scale-95 max-w-[calc(100vw-2rem)]">
             <i class="fa-solid fa-store text-sm"></i>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Close Dashboard · Return to Store</span>
-            <i class="fa-solid fa-arrow-right-long text-sm"></i>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">Close Dashboard / Return to Store</span>
+            <i class="fa-solid fa-arrow-right-long text-sm hidden sm:inline"></i>
         </button>
     </div>
 
@@ -5496,13 +5505,16 @@
             updateModeCounters();   // live COD vs Online Paid tallies (strip pills + alert cards)
         }
 
-        // RENDER ORDERS TABLE
+        // RENDER ORDERS TABLE (desktop table + mobile full-detail cards)
         function renderOrdersTable(data) {
             const tbody = document.getElementById('ordersTableBody');
-            tbody.innerHTML = '';
+            const mobile = document.getElementById('ordersCardsMobile');
+            if (tbody) tbody.innerHTML = '';
+            if (mobile) mobile.innerHTML = '';
 
             if(data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-500">No orders matching query.</td></tr>`;
+                if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-gray-500">No orders matching query.</td></tr>`;
+                if (mobile) mobile.innerHTML = `<div class="rounded-xl border border-gold/10 bg-obsidian/40 p-5 text-center text-sm text-gray-500">No orders matching query.</div>`;
                 return;
             }
 
@@ -5512,29 +5524,39 @@
                 if(order.status === 'Cash Collected') badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
                 if(order.status === 'Cancelled') badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
-                                const modeChip = `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.45);color:#FCD34D;">COD</span>`;
+                const modeChip = `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ml-1" style="background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.45);color:#FCD34D;">COD</span>`;
 
                 // Pre-filled WhatsApp response message
                 // encodeURIComponent makes the message XSS-safe; digits guard guards the wa.me href
                 const msg = encodeURIComponent(`Hello ${order.name}, this is BASIC FOOTGEAR Kayalpattinam regarding your COD Order #${order.id}.\nItems: ${order.items}\nTotal COD Amount: ${order.price}\nDelivery Address: ${order.address}.\nPlease confirm your availability for cash payment on delivery. Thank you!`);
                 const waMob = String(order.mobile || '').replace(/\D/g, '');
                 const waUrl = `https://wa.me/91${waMob}?text=${msg}`;
+                const safeId = bfEsc(order.id);
+                const safeName = bfEsc(order.name);
+                const safeMobile = bfEsc(order.mobile);
+                const safeItems = bfEsc(order.items);
+                const safeSize = bfEsc(order.size || '-');
+                const safeColor = bfEsc(order.color || '-');
+                const safePrice = bfEsc(order.price || '-');
+                const safeAddress = bfEsc(order.address || '-');
+                const safeStatus = bfEsc(order.status || 'New Order');
+                const safeNotes = bfEsc(order.notes || '');
 
-                tbody.innerHTML += `
-                    <tr class="hover:bg-burgundy/30 transition-colors" data-order-id="${bfEsc(order.id)}">
-                        <td class="p-3.5 font-mono text-gold font-bold">${bfEsc(order.id)}${modeChip}</td>
+                if (tbody) tbody.innerHTML += `
+                    <tr class="hover:bg-burgundy/30 transition-colors" data-order-id="${safeId}">
+                        <td class="p-3.5 font-mono text-gold font-bold">${safeId}${modeChip}</td>
                         <td class="p-3.5">
-                            <div class="font-semibold text-gray-200">${bfEsc(order.name)}</div>
-                            <div class="text-[10px] text-gray-400"><i class="fa-solid fa-phone text-gold/70 mr-1"></i>${bfEsc(order.mobile)}</div>
+                            <div class="font-semibold text-gray-200">${safeName}</div>
+                            <div class="text-[10px] text-gray-400"><i class="fa-solid fa-phone text-gold/70 mr-1"></i>${safeMobile}</div>
                         </td>
                         <td class="p-3.5">
-                            <div class="font-medium text-gray-200 max-w-xs truncate">${bfEsc(order.items)}</div>
-                            <span class="text-[10px] text-gold bg-gold/10 px-1.5 py-0.5 rounded border border-gold/20">Size: ${bfEsc(order.size)}</span>
+                            <div class="font-medium text-gray-200 max-w-xs truncate">${safeItems}</div>
+                            <span class="text-[10px] text-gold bg-gold/10 px-1.5 py-0.5 rounded border border-gold/20">Size: ${safeSize}</span>
                         </td>
-                        <td class="p-3.5 font-bold text-emerald-400">${bfEsc(order.price)} <br><span class="text-[9px] text-gray-400 uppercase font-normal">(Cash on Delivery)</span></td>
-                        <td class="p-3.5 max-w-xs truncate text-gray-300">${bfEsc(order.address)}</td>
+                        <td class="p-3.5 font-bold text-emerald-400">${safePrice} <br><span class="text-[9px] text-gray-400 uppercase font-normal">(Cash on Delivery)</span></td>
+                        <td class="p-3.5 max-w-xs truncate text-gray-300">${safeAddress}</td>
                         <td class="p-3.5">
-                            <select onchange="updateOrderStatus('${bfEsc(order.id)}', this.value)" aria-label="Update COD delivery status for order ${bfEsc(order.id)}" class="text-[10px] font-semibold rounded-lg px-2 py-1 border ${badgeClass} bg-obsidian/80 focus:outline-none">
+                            <select onchange="updateOrderStatus('${safeId}', this.value)" aria-label="Update COD delivery status for order ${safeId}" class="text-[10px] font-semibold rounded-lg px-2 py-1 border ${badgeClass} bg-obsidian/80 focus:outline-none">
                                 <option value="New Order" ${order.status==='New Order'?'selected':''}>New Order (Pending)</option>
                                 <option value="Out for Delivery" ${order.status==='Out for Delivery'?'selected':''}>Out for Delivery (COD)</option>
                                 <option value="Cash Collected" ${order.status==='Cash Collected'?'selected':''}>Cash Collected & Completed</option>
@@ -5543,18 +5565,89 @@
                         </td>
                         <td class="p-3.5 text-center">
                             <div class="flex items-center justify-center gap-2">
-                                <button onclick="viewOrderDetails('${bfEsc(order.id)}')" title="View Address &amp; Details" aria-label="View order ${bfEsc(order.id)}" class="lux-act-btn">
+                                <button onclick="viewOrderDetails('${safeId}')" title="View Address &amp; Details" aria-label="View order ${safeId}" class="lux-act-btn">
                                     <i class="fa-solid fa-eye"></i>
                                 </button>
-                                <a href="${waUrl}" target="_blank" title="Send WhatsApp Delivery Update" aria-label="WhatsApp order ${bfEsc(order.id)}" class="lux-act-btn lux-act-wa">
+                                <a href="${waUrl}" target="_blank" title="Send WhatsApp Delivery Update" aria-label="WhatsApp order ${safeId}" class="lux-act-btn lux-act-wa">
                                     <i class="fa-brands fa-whatsapp text-sm"></i>
                                 </a>
-                                <button onclick="deleteOrder('${bfEsc(order.id)}')" title="Delete / Remove this Order" aria-label="Delete order ${bfEsc(order.id)}" class="lux-act-btn lux-act-del">
+                                <button onclick="deleteOrder('${safeId}')" title="Delete / Remove this Order" aria-label="Delete order ${safeId}" class="lux-act-btn lux-act-del">
                                     <i class="fa-solid fa-trash text-[11px]"></i>
                                 </button>
                             </div>
                         </td>
                     </tr>
+                `;
+
+                if (mobile) mobile.innerHTML += `
+                    <article class="rounded-2xl border border-gold/15 bg-obsidian/55 p-4 shadow-lg" data-order-id="${safeId}">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[10px] uppercase tracking-[0.16em] text-gold/70">Order ID</p>
+                                <div class="mt-1 flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-sm font-bold text-gold break-all">${safeId}</span>
+                                    ${modeChip}
+                                </div>
+                            </div>
+                            <span class="shrink-0 text-[10px] font-semibold rounded-full px-2.5 py-1 border ${badgeClass}">${safeStatus}</span>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-1 gap-3 text-xs">
+                            <div class="rounded-xl border border-gold/10 bg-black/20 p-3">
+                                <p class="text-[10px] uppercase tracking-wider text-gold/70 mb-1">Customer</p>
+                                <p class="font-semibold text-gray-100 break-words">${safeName}</p>
+                                <p class="mt-1 text-gray-300 break-all"><i class="fa-solid fa-phone text-gold/70 mr-1.5"></i>${safeMobile}</p>
+                            </div>
+
+                            <div class="rounded-xl border border-gold/10 bg-black/20 p-3">
+                                <p class="text-[10px] uppercase tracking-wider text-gold/70 mb-1">Product / Footwear Details</p>
+                                <p class="text-gray-100 leading-relaxed break-words whitespace-normal">${safeItems}</p>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center rounded-md border border-gold/20 bg-gold/10 px-2 py-1 text-[10px] text-gold">Size: ${safeSize}</span>
+                                    <span class="inline-flex items-center rounded-md border border-gold/20 bg-gold/10 px-2 py-1 text-[10px] text-gold">Color: ${safeColor}</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-xl border border-gold/10 bg-black/20 p-3">
+                                    <p class="text-[10px] uppercase tracking-wider text-gold/70 mb-1">COD Amount</p>
+                                    <p class="font-bold text-emerald-400 text-sm break-words">${safePrice}</p>
+                                    <p class="text-[10px] text-gray-400 mt-1">(Cash on Delivery)</p>
+                                </div>
+                                <div class="rounded-xl border border-gold/10 bg-black/20 p-3">
+                                    <p class="text-[10px] uppercase tracking-wider text-gold/70 mb-1">Status</p>
+                                    <select onchange="updateOrderStatus('${safeId}', this.value)" aria-label="Update COD delivery status for order ${safeId}" class="w-full text-[10px] font-semibold rounded-lg px-2 py-2 border ${badgeClass} bg-obsidian/80 focus:outline-none">
+                                        <option value="New Order" ${order.status==='New Order'?'selected':''}>New Order (Pending)</option>
+                                        <option value="Out for Delivery" ${order.status==='Out for Delivery'?'selected':''}>Out for Delivery (COD)</option>
+                                        <option value="Cash Collected" ${order.status==='Cash Collected'?'selected':''}>Cash Collected & Completed</option>
+                                        <option value="Cancelled" ${order.status==='Cancelled'?'selected':''}>Cancelled / Returned</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border border-gold/10 bg-black/20 p-3">
+                                <p class="text-[10px] uppercase tracking-wider text-gold/70 mb-1">Delivery / Pickup Address</p>
+                                <p class="text-gray-200 leading-relaxed break-words whitespace-normal">${safeAddress}</p>
+                            </div>
+
+                            <div class="rounded-xl border border-gold/10 bg-black/20 p-3">
+                                <p class="text-[10px] uppercase tracking-wider text-gold/70 mb-1">Notes / Time</p>
+                                <p class="text-gray-300 leading-relaxed break-words whitespace-normal">${safeNotes || '—'}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <button onclick="viewOrderDetails('${safeId}')" title="View Address &amp; Details" aria-label="View order ${safeId}" class="lux-act-btn flex-1 min-w-[44px] justify-center">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <a href="${waUrl}" target="_blank" title="Send WhatsApp Delivery Update" aria-label="WhatsApp order ${safeId}" class="lux-act-btn lux-act-wa flex-1 min-w-[44px] justify-center">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                            </a>
+                            <button onclick="deleteOrder('${safeId}')" title="Delete / Remove this Order" aria-label="Delete order ${safeId}" class="lux-act-btn lux-act-del flex-1 min-w-[44px] justify-center">
+                                <i class="fa-solid fa-trash text-[11px]"></i>
+                            </button>
+                        </div>
+                    </article>
                 `;
             });
         }
