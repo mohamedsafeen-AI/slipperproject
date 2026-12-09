@@ -1282,7 +1282,7 @@
                 .finally(() => clearTimeout(timer));
         }
 
-        // Normalize a backend record {id,title,category,price,image,description,stock}
+        // Normalize a backend record {id,title,category,price,image,description,stock,sizeStock}
         // into the FULL storefront shape the grid/modal/cart expect (3-angle
         // images with stand-ins, sizes, tag - identical to handleAddProduct's
         // storefrontProduct), so backend products render exactly like
@@ -1290,6 +1290,12 @@
         function backendToStorefront(p) {
             const cat = String(p.category || '').toLowerCase() === 'shoes' ? 'shoes' : 'slippers';
             const img = p.image || '';
+            let sizeStock = p.sizeStock;
+            if (typeof sizeStock === 'string') { try { sizeStock = JSON.parse(sizeStock); } catch (e) { sizeStock = undefined; } }
+            if (!sizeStock || typeof sizeStock !== 'object') sizeStock = undefined;
+            const std = [6,7,8,9,10,11];
+            const stockNum = (p.stock !== undefined && p.stock !== null && p.stock !== '') ? (parseInt(p.stock,10)) : undefined;
+            const total = sizeStock ? std.reduce((a,sz)=>a + (parseInt(sizeStock[String(sz)],10)||0), 0) : (Number.isFinite(stockNum) ? stockNum : undefined);
             return {
                 id: p.id,
                 name: p.title || p.name || 'New Product',
@@ -1308,7 +1314,8 @@
                 })(),
                 description: p.description || 'Handpicked by the boutique owner - fresh addition to the collection.',
                 sizes: [6, 7, 8, 9, 10, 11],
-                stock: p.stock
+                stock: total,
+                ...(sizeStock ? { sizeStock } : {})
             };
         }
 
@@ -1320,12 +1327,15 @@
             const existing = PRODUCTS.find(x => x.id === p.id);
             if (existing) {
                 // Update sheet-driven fields so edits in Google Sheet reflect on the site.
-                ['name','category','price','image','description','stock'].forEach(k => {
+                ['name','category','price','image','description','stock','sizeStock'].forEach(k => {
                     if (sp[k] !== undefined && sp[k] !== null && sp[k] !== '') existing[k] = sp[k];
                 });
                 // Refresh images/sizes when backend provides real data
                 if (sp.images && typeof sp.images === 'object') existing.images = sp.images;
                 if (Array.isArray(sp.sizes) && sp.sizes.length) existing.sizes = sp.sizes;
+                if (sp.sizeStock && typeof sp.sizeStock === 'object') {
+                    try { if (typeof setSizeStockMap === 'function') setSizeStockMap(existing.id, sp.sizeStock, { silent: true }); } catch (e) { existing.sizeStock = sp.sizeStock; }
+                }
                 if (typeof DYNAMIC_PRODUCTS !== 'undefined') {
                     const di = DYNAMIC_PRODUCTS.findIndex(x => x.id === p.id);
                     if (di >= 0) DYNAMIC_PRODUCTS[di] = Object.assign({}, DYNAMIC_PRODUCTS[di], sp);
@@ -1333,6 +1343,9 @@
                     try { localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); } catch (e) {}
                 }
                 return existing;
+            }
+            if (sp.sizeStock && typeof sp.sizeStock === 'object') {
+                try { if (typeof setSizeStockMap === 'function') setSizeStockMap(sp.id, sp.sizeStock, { silent: true }); } catch (e) {}
             }
             PRODUCTS.unshift(sp);
             if (typeof DYNAMIC_PRODUCTS !== 'undefined' && !DYNAMIC_PRODUCTS.some(x => x.id === sp.id)) DYNAMIC_PRODUCTS.unshift(sp);
@@ -1399,6 +1412,11 @@
         // every other device.
         function postProductToBackend(sp) {
             if (!backendEnabled()) return Promise.resolve(false);
+            const sizeStock = (sp && sp.sizeStock && typeof sp.sizeStock === 'object') ? sp.sizeStock
+                : ((typeof getSizeStockMap === 'function' && sp && sp.id) ? getSizeStockMap(sp.id) : undefined);
+            const totalStock = (sizeStock && typeof sizeStock === 'object' && typeof totalFromSizeStock === 'function')
+                ? totalFromSizeStock(sizeStock)
+                : (sp.stock != null ? sp.stock : '');
             const payload = {
                 type: 'product',
                 id: sp.id,
@@ -1407,7 +1425,8 @@
                 price: sp.price,
                 image: typeof sp.image === 'string' ? sp.image : '',
                 description: sp.description || '',
-                stock: sp.stock != null ? sp.stock : ''
+                stock: totalStock,
+                ...(sizeStock ? { sizeStock } : {})
             };
             return backendFetch('', {
                 method: 'POST',
@@ -2772,15 +2791,53 @@
         }
 
         // Product Card Template (renders with the product's primary angle by default)
-        // ===== Live stock (single source of truth: 'bfStockLevels' in localStorage) =====
-        // The Executive Admin Dashboard writes stock through to this key on every
-        // "Update Stock" edit and then fires a 'bfStockChanged' event, which refreshes
-        // every storefront badge in place - no reload, no card re-render.
+        // ===== Live stock (single source of truth: 'bfSizeStockLevels' + 'bfStockLevels') =====
+        // Stock is tracked PER SIZE (6-11). The Admin Dashboard writes per-size maps
+        // (and keeps total in sync) then fires 'bfStockChanged', which refreshes
+        // storefront badges/size selectors in place - no reload.
+        const SF_STANDARD_SIZES = [6, 7, 8, 9, 10, 11];
+        function sfNormalizeSizeStock(raw, fallbackTotal) {
+            const out = {};
+            const hasRaw = raw && typeof raw === 'object' && !Array.isArray(raw);
+            let hasAny = false;
+            SF_STANDARD_SIZES.forEach(sz => {
+                const k = String(sz);
+                if (hasRaw && Object.prototype.hasOwnProperty.call(raw, k)) { const n = parseInt(raw[k], 10); out[k] = (Number.isFinite(n) && n >= 0) ? n : 0; hasAny = true; }
+                else if (hasRaw && Object.prototype.hasOwnProperty.call(raw, sz)) { const n = parseInt(raw[sz], 10); out[k] = (Number.isFinite(n) && n >= 0) ? n : 0; hasAny = true; }
+                else out[k] = null;
+            });
+            if (hasAny) { SF_STANDARD_SIZES.forEach(sz => { const k=String(sz); if (out[k] === null) out[k]=0; }); return out; }
+            const total = (typeof fallbackTotal === 'number' && Number.isFinite(fallbackTotal) && fallbackTotal >= 0) ? Math.floor(fallbackTotal) : 60;
+            const base = Math.floor(total / SF_STANDARD_SIZES.length); let rem = total - (base * SF_STANDARD_SIZES.length);
+            const order = [8,9,7,10,6,11]; const dist = {}; SF_STANDARD_SIZES.forEach(sz => { dist[String(sz)] = base; });
+            for (let i=0;i<order.length && rem>0;i++){ dist[String(order[i])] += 1; rem--; }
+            SF_STANDARD_SIZES.forEach(sz => { out[String(sz)] = dist[String(sz)]; });
+            return out;
+        }
+        function storefrontSizeStockMap(productId) {
+            try {
+                const sizeMap = JSON.parse(localStorage.getItem('bfSizeStockLevels') || '{}');
+                const totals = JSON.parse(localStorage.getItem('bfStockLevels') || '{}');
+                const raw = sizeMap[productId];
+                if (raw && typeof raw === 'object') return sfNormalizeSizeStock(raw, undefined);
+                const legacy = (typeof totals[productId] === 'number' && totals[productId] >= 0) ? totals[productId] : 10;
+                // also check live product object for embedded sizeStock
+                const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x => x && x.id === productId) : null;
+                if (p && p.sizeStock && typeof p.sizeStock === 'object') return sfNormalizeSizeStock(p.sizeStock, legacy);
+                return sfNormalizeSizeStock(null, legacy);
+            } catch (err) {
+                return sfNormalizeSizeStock(null, 10);
+            }
+        }
+        function storefrontStockForSize(productId, size) {
+            const map = storefrontSizeStockMap(productId);
+            const n = parseInt(map[String(size)], 10);
+            return (Number.isFinite(n) && n >= 0) ? n : 0;
+        }
         function storefrontStock(productId) {
             try {
-                const map = JSON.parse(localStorage.getItem('bfStockLevels') || '{}');
-                const s = map[productId];
-                return (typeof s === 'number' && s >= 0) ? s : 10;   // matches admin DEFAULT_STOCK
+                const map = storefrontSizeStockMap(productId);
+                return SF_STANDARD_SIZES.reduce((sum, sz) => sum + (parseInt(map[String(sz)], 10) || 0), 0);
             } catch (err) { return 10; }
         }
 
@@ -2794,6 +2851,14 @@
                             <i class="fa-solid fa-circle text-[5px]"></i>${label}
                         </span>`;
         }
+
+        function normalizeStorefrontProductSizes() {
+            const sizes = [6,7,8,9,10,11];
+            if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) {
+                PRODUCTS.forEach(p => { if (p && (p.category === 'slippers' || p.category === 'shoes')) p.sizes = sizes.slice(); });
+            }
+        }
+        document.addEventListener('DOMContentLoaded', normalizeStorefrontProductSizes);
 
         function refreshStockBadges(productId) {
             if (!productId) {
@@ -3203,10 +3268,22 @@
                         <div class="mb-6">
                             <label class="block text-xs text-gold mb-2 uppercase font-semibold">Select Size (UK/IND):</label>
                             <div class="flex flex-wrap gap-2" id="sizeWrap">
-                                ${product.sizes.map(s => `<button type="button" onclick="pickSize(${s})" data-size="${s}"
-                                    class="size-btn px-3 py-1.5 bg-obsidian border border-luxuryBorder rounded text-xs font-bold text-ivory hover:border-gold transition duration-150">${s}</button>`).join('')}
+                                ${((typeof SF_STANDARD_SIZES !== 'undefined' ? SF_STANDARD_SIZES : (product.sizes && product.sizes.length ? product.sizes : [6,7,8,9,10,11]))).map(s => {
+                                    const qty = (typeof storefrontStockForSize === 'function') ? storefrontStockForSize(product.id, s) : 0;
+                                    const oos = qty <= 0;
+                                    const stockLabel = oos ? 'Out of stock' : qty + ' left';
+                                    return `<button type="button" onclick="pickSize(${s}, '${bfEsc(product.id)}')" data-size="${s}" data-stock="${qty}" ${oos ? 'disabled aria-disabled="true"' : ''}
+                                    class="size-btn px-3 py-1.5 rounded text-xs font-bold transition duration-150 border ${oos
+                                        ? 'bg-obsidian/40 text-gray-500 border-red-900/40 cursor-not-allowed line-through opacity-70'
+                                        : 'bg-obsidian text-ivory border-luxuryBorder hover:border-gold'}" title="Size ${s}: ${stockLabel}">
+                                    <span class="block leading-none">${s}</span>
+                                    <span class="block text-[9px] mt-1 ${oos ? 'text-red-400/80' : 'text-emerald-400/90'}" style="text-decoration:none;display:inline-block;">${oos ? '0' : qty}</span>
+                                </button>`;
+                                }).join('')}
                             </div>
+                            <p class="text-[10px] text-mutedText mt-2"><i class="fa-solid fa-circle-info text-gold mr-1"></i>Sizes show available pairs. <span class="text-red-400">0 / Out of stock</span> sizes are disabled.</p>
                             <p id="sizeWarn" class="hidden text-xs text-gold mt-2">Please select a size first.</p>
+                            <p id="sizeStockWarn" class="hidden text-xs text-red-400 mt-2"></p>
                         </div>
 
                         <button onclick="addSelectionToCart('${bfEsc(product.id)}')" class="gold-btn w-full py-3 rounded-xl font-bold text-xs uppercase tracking-widest">
@@ -3275,19 +3352,31 @@
             document.getElementById('colorName').textContent = 'Selected Color: ' + name;
         }
 
-        function pickSize(size) {
+        function pickSize(size, productId) {
+            const pid = productId || (typeof currentProductId !== 'undefined' ? currentProductId : null);
+            if (pid && typeof storefrontStockForSize === 'function') {
+                const avail = storefrontStockForSize(pid, size);
+                if (avail <= 0) {
+                    const sw = document.getElementById('sizeStockWarn');
+                    if (sw) { sw.textContent = `Size UK ${size} is out of stock. Please choose another size.`; sw.classList.remove('hidden'); }
+                    return;
+                }
+            }
             selectedSize = size;
             document.querySelectorAll('#sizeWrap .size-btn').forEach(btn => {
                 const active = parseInt(btn.dataset.size) === size;
-                btn.classList.toggle('bg-gold', active);
-                btn.classList.toggle('text-obsidian', active);
-                btn.classList.toggle('border-gold', active);
-                btn.classList.toggle('bg-obsidian', !active);
-                btn.classList.toggle('text-ivory', !active);
-                btn.classList.toggle('border-luxuryBorder', !active);
+                const oos = btn.hasAttribute('disabled');
+                btn.classList.toggle('bg-gold', active && !oos);
+                btn.classList.toggle('text-obsidian', active && !oos);
+                btn.classList.toggle('border-gold', active && !oos);
+                btn.classList.toggle('bg-obsidian', !active && !oos);
+                btn.classList.toggle('text-ivory', !active && !oos);
+                btn.classList.toggle('border-luxuryBorder', !active && !oos);
             });
             const warn = document.getElementById('sizeWarn');
             if (warn) warn.classList.add('hidden');
+            const sw = document.getElementById('sizeStockWarn');
+            if (sw) { sw.textContent = ''; sw.classList.add('hidden'); }
         }
 
         // ===== Responsive image variants (WebP srcset) =====
@@ -3439,6 +3528,22 @@
         }
 
         // Cart Logic
+        function availableSizesForProduct(productId) {
+            const sizes = (typeof SF_STANDARD_SIZES !== 'undefined') ? SF_STANDARD_SIZES : [6,7,8,9,10,11];
+            return sizes.filter(sz => (typeof storefrontStockForSize === 'function' ? storefrontStockForSize(productId, sz) : 0) > 0);
+        }
+        function cartQtyForSize(productId, size) {
+            return cart
+                .filter(item => item && item.id === productId && String(item.pickedSize) === String(size))
+                .reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+        }
+        function canAddToCartSize(productId, size, addQty) {
+            const avail = (typeof storefrontStockForSize === 'function') ? storefrontStockForSize(productId, size) : 0;
+            const already = cartQtyForSize(productId, size);
+            const want = (parseInt(addQty, 10) || 0);
+            return (already + want) <= avail;
+        }
+
         function addToCart(productId) {
             const product = PRODUCTS.find(p => p.id === productId);
             if (!product) return;
@@ -3446,12 +3551,29 @@
             const color = product.cardVariants
                 ? (cardColor[productId] || product.cardVariants[0].name)
                 : '';   // no color selection on non-variant models
-            const size = selectedSize || product.sizes[0];
+            const preferred = selectedSize || (product.sizes && product.sizes[0]);
+            let size = preferred;
+            const availPreferred = (typeof storefrontStockForSize === 'function') ? storefrontStockForSize(productId, preferred) : 0;
+            if (!preferred || availPreferred <= 0 || !canAddToCartSize(productId, preferred, 1)) {
+                const firstAvail = availableSizesForProduct(productId).find(sz => canAddToCartSize(productId, sz, 1));
+                if (!firstAvail) {
+                    showToast(`Sorry, ${product.name} is currently out of stock for available sizes.`);
+                    return;
+                }
+                size = firstAvail;
+                if (preferred && String(preferred) !== String(firstAvail)) {
+                    showToast(`Size UK ${preferred} unavailable - added UK ${firstAvail} instead.`);
+                }
+            }
             const key = productId + '-' + color + '-' + size;
             const variantImage = product.cardVariants ? resolveVariant(product, color) : product.image;
 
             const existing = cart.find(item => item.key === key);
             if (existing) {
+                if (!canAddToCartSize(productId, size, 1)) {
+                    showToast(`Only ${storefrontStockForSize(productId, size)} pair(s) available for size UK ${size}.`);
+                    return;
+                }
                 existing.qty += 1;
             } else {
                 cart.push({ ...product, qty: 1, key: key, pickedColor: color, pickedSize: size, pickedImage: variantImage });
@@ -3475,6 +3597,20 @@
                 return;
             }
 
+            const avail = (typeof storefrontStockForSize === 'function') ? storefrontStockForSize(productId, selectedSize) : 0;
+            if (avail <= 0) {
+                const sw = document.getElementById('sizeStockWarn');
+                if (sw) { sw.textContent = `Size UK ${selectedSize} is out of stock. Please choose another size.`; sw.classList.remove('hidden'); }
+                return;
+            }
+            if (!canAddToCartSize(productId, selectedSize, 1)) {
+                const sw = document.getElementById('sizeStockWarn');
+                const msg = `Only ${avail} pair(s) available for size UK ${selectedSize}. You already have ${cartQtyForSize(productId, selectedSize)} in cart.`;
+                if (sw) { sw.textContent = msg; sw.classList.remove('hidden'); }
+                showToast(msg);
+                return;
+            }
+
             const color = selectedColor || (product.cardVariants ? product.cardVariants[0].name : '');
             const size = selectedSize;
             const key = productId + '-' + color + '-' + size;
@@ -3488,7 +3624,7 @@
             }
             saveCart();
             updateCartUI();
-            showToast(`Added to Cart: ${product.name} - Size: ${size}, Color: ${color}`);
+            showToast(`Added to Cart: ${product.name} - Size: ${size}${color ? ', Color: ' + color : ''}`);
             closeProductModal();
             openCartModal();
         }
@@ -3599,6 +3735,33 @@
                 return;
             }
 
+            // ===== Per-size stock validation (prevents ordering more than available) =====
+            const stockIssues = [];
+            const sizeDemand = {};
+            cart.forEach(item => {
+                const pid = item.id;
+                const sz = String(item.pickedSize || '').trim();
+                const qty = parseInt(item.qty, 10) || 0;
+                if (!pid || !sz || qty <= 0) return;
+                const k = pid + '__' + sz;
+                sizeDemand[k] = (sizeDemand[k] || 0) + qty;
+            });
+            Object.keys(sizeDemand).forEach(k => {
+                const [pid, sz] = k.split('__');
+                const need = sizeDemand[k];
+                const avail = (typeof storefrontStockForSize === 'function') ? storefrontStockForSize(pid, sz) : 0;
+                if (need > avail) {
+                    const p = (typeof findProductAnywhere === 'function') ? findProductAnywhere(pid) : (PRODUCTS.find(x => x.id === pid));
+                    const name = p ? p.name : pid;
+                    stockIssues.push(`${name} (UK ${sz}): need ${need}, only ${avail} available`);
+                }
+            });
+            if (stockIssues.length) {
+                showToast('Stock unavailable for selected size: ' + stockIssues[0]);
+                alert('Cannot place order - stock limit exceeded for selected size(s):\n\n' + stockIssues.join('\n') + '\n\nPlease adjust size/quantity in cart.');
+                return;
+            }
+
             // ===== Generate a unique COD Order ID =====
             let orderId = `COD-${Math.floor(1000 + Math.random() * 9000)}`;
             while (ordersData.some(o => o.id === orderId)) {
@@ -3638,6 +3801,65 @@
             // Cloud sync: log the order into the backend 'Orders' sheet so the
             // dashboard survives device changes.
             postOrderToBackend(newOrder);
+
+            // ===== Deduct per-size stock (selected size) and keep totals synced =====
+            try {
+                const ssRaw = JSON.parse(localStorage.getItem('bfSizeStockLevels') || '{}');
+                const totalsRaw = JSON.parse(localStorage.getItem('bfStockLevels') || '{}');
+                const changedIds = new Set();
+                cart.forEach(item => {
+                    const pid = item.id;
+                    const sz = String(item.pickedSize || '').trim();
+                    const qty = Math.max(0, parseInt(item.qty, 10) || 0);
+                    if (!pid || !sz || qty <= 0) return;
+                    // normalize/create map
+                    let map = ssRaw[pid];
+                    if (!map || typeof map !== 'object') {
+                        // migrate from total
+                        const legacy = (typeof totalsRaw[pid] === 'number' && totalsRaw[pid] >= 0) ? totalsRaw[pid] : 10;
+                        const sizes = [6,7,8,9,10,11];
+                        const base = Math.floor(legacy / sizes.length); let rem = legacy - base * sizes.length;
+                        const orderDist = [8,9,7,10,6,11]; map = {}; sizes.forEach(n=>{ map[String(n)] = base; });
+                        for (let i=0;i<orderDist.length && rem>0;i++){ map[String(orderDist[i])] += 1; rem--; }
+                    } else {
+                        const norm = {};
+                        [6,7,8,9,10,11].forEach(n => { const v = parseInt(map[String(n)],10); norm[String(n)] = (Number.isFinite(v) && v>=0) ? v : 0; });
+                        map = norm;
+                    }
+                    const cur = Math.max(0, parseInt(map[sz], 10) || 0);
+                    map[sz] = Math.max(0, cur - qty);
+                    ssRaw[pid] = map;
+                    totalsRaw[pid] = [6,7,8,9,10,11].reduce((a,n)=>a + (parseInt(map[String(n)],10)||0), 0);
+                    changedIds.add(pid);
+                    // keep live in-memory product objects synced (storefront/admin share page)
+                    try {
+                        const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x=>x && x.id===pid) : null;
+                        if (p) { p.sizeStock = { ...map }; p.stock = totalsRaw[pid]; p.sizes = [6,7,8,9,10,11]; }
+                    } catch(e) {}
+                    try {
+                        if (typeof DYNAMIC_PRODUCTS !== 'undefined' && Array.isArray(DYNAMIC_PRODUCTS)) {
+                            const dp = DYNAMIC_PRODUCTS.find(x=>x && x.id===pid);
+                            if (dp) { dp.sizeStock = { ...map }; dp.stock = totalsRaw[pid]; dp.sizes = [6,7,8,9,10,11]; localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); }
+                        }
+                    } catch(e) {}
+                });
+                localStorage.setItem('bfSizeStockLevels', JSON.stringify(ssRaw));
+                localStorage.setItem('bfStockLevels', JSON.stringify(totalsRaw));
+                // also sync admin in-memory maps if present
+                try { if (typeof sizeStockLevels !== 'undefined' && sizeStockLevels) Object.assign(sizeStockLevels, ssRaw); } catch(e) {}
+                try { if (typeof stockLevels !== 'undefined' && stockLevels) Object.assign(stockLevels, totalsRaw); } catch(e) {}
+                changedIds.forEach(pid => {
+                    document.dispatchEvent(new CustomEvent('bfStockChanged', { detail: { id: pid } }));
+                    // fire-and-forget backend product stock sync (keeps sheet aligned when configured)
+                    try {
+                        const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x=>x && x.id===pid) : null;
+                        if (p && typeof postProductToBackend === 'function' && typeof backendEnabled === 'function' && backendEnabled()) {
+                            postProductToBackend(p);
+                        }
+                    } catch(e) {}
+                });
+            } catch (e) { console.warn('Size stock deduction failed:', e); }
+
             showToast(`Order ${orderId} registered in Admin Dashboard - opening WhatsApp...`);
 
             // ===== WhatsApp message with full customer + order details =====
@@ -4268,9 +4490,39 @@
                                class="w-full bg-black/60 text-[#F7F4EB] placeholder-gray-600 rounded-lg px-3 py-2 text-xs border border-[#D4AF37]/25 focus:border-[#D4AF37] focus:outline-none transition">
                     </div>
 
-                    <div>
-                        <label for="newProdStock" class="block text-[#F7F4EB] mb-1 font-semibold">Available Stock Pairs</label>
-                        <input type="number" id="newProdStock" required placeholder="10" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-xl p-2.5 focus:border-[#D4AF37] focus:outline-none transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block text-[#F7F4EB] font-semibold">Stock by Size (UK 6–11)</label>
+                            <span class="text-[10px] text-gray-400">Total: <strong id="newProdStockTotal" class="text-gold">0</strong> pairs</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400">Enter available quantity for each size. Total stock is auto-calculated.</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30">
+                                <span class="block text-[10px] text-gold font-semibold mb-1">Size 6</span>
+                                <input type="number" min="0" step="1" value="0" id="newProdStock_6" oninput="updateNewProdStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none transition" placeholder="0">
+                            </label>
+                            <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30">
+                                <span class="block text-[10px] text-gold font-semibold mb-1">Size 7</span>
+                                <input type="number" min="0" step="1" value="0" id="newProdStock_7" oninput="updateNewProdStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none transition" placeholder="0">
+                            </label>
+                            <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30">
+                                <span class="block text-[10px] text-gold font-semibold mb-1">Size 8</span>
+                                <input type="number" min="0" step="1" value="0" id="newProdStock_8" oninput="updateNewProdStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none transition" placeholder="0">
+                            </label>
+                            <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30">
+                                <span class="block text-[10px] text-gold font-semibold mb-1">Size 9</span>
+                                <input type="number" min="0" step="1" value="0" id="newProdStock_9" oninput="updateNewProdStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none transition" placeholder="0">
+                            </label>
+                            <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30">
+                                <span class="block text-[10px] text-gold font-semibold mb-1">Size 10</span>
+                                <input type="number" min="0" step="1" value="0" id="newProdStock_10" oninput="updateNewProdStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none transition" placeholder="0">
+                            </label>
+                            <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30">
+                                <span class="block text-[10px] text-gold font-semibold mb-1">Size 11</span>
+                                <input type="number" min="0" step="1" value="0" id="newProdStock_11" oninput="updateNewProdStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] placeholder-gray-600 border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none transition" placeholder="0">
+                            </label>
+                        </div>
+                        <input type="hidden" id="newProdStock" value="0">
                     </div>
 
                     <div class="pt-3 flex justify-end space-x-3">
@@ -4278,6 +4530,35 @@
                         <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-gold-dark to-gold text-obsidian font-bold hover:brightness-110">Save Footwear</button>
                     </div>
                 </form>
+            </div>
+        </div>
+
+        <!-- EDIT PER-SIZE STOCK MODAL -->
+        <div id="editStockModal" class="fixed inset-0 z-[91] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+            <div class="w-full max-w-md rounded-2xl relative p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto"
+                 style="background:linear-gradient(160deg, #1C0B12 0%, #0A0A0A 60%); border:1px solid #D4AF37; box-shadow:0 0 60px rgba(212,175,55,0.12), 0 24px 48px rgba(0,0,0,0.7);">
+                <button onclick="closeModal('editStockModal')" aria-label="Close stock editor" class="absolute top-4 right-4 z-10 text-gray-400 hover:text-[#D4AF37] text-lg transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 class="font-serif font-bold text-xl text-gold-gradient">Update Stock by Size</h3>
+                <p id="editStockProductLabel" class="text-[11px] text-gray-400 -mt-2"></p>
+                <input type="hidden" id="editStockProductId">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-[10px] text-gray-400">Sizes 6–11 (UK). Set 0 to mark a size out of stock.</p>
+                    <span class="text-[10px] text-gray-400">Total: <strong id="editStockTotal" class="text-gold">0</strong></span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30"><span class="block text-[10px] text-gold font-semibold mb-1">Size 6</span><input type="number" min="0" step="1" id="editStock_6" oninput="updateEditStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none"></label>
+                    <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30"><span class="block text-[10px] text-gold font-semibold mb-1">Size 7</span><input type="number" min="0" step="1" id="editStock_7" oninput="updateEditStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none"></label>
+                    <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30"><span class="block text-[10px] text-gold font-semibold mb-1">Size 8</span><input type="number" min="0" step="1" id="editStock_8" oninput="updateEditStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none"></label>
+                    <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30"><span class="block text-[10px] text-gold font-semibold mb-1">Size 9</span><input type="number" min="0" step="1" id="editStock_9" oninput="updateEditStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none"></label>
+                    <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30"><span class="block text-[10px] text-gold font-semibold mb-1">Size 10</span><input type="number" min="0" step="1" id="editStock_10" oninput="updateEditStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none"></label>
+                    <label class="rounded-lg p-2 border border-[#D4AF37]/20 bg-black/30"><span class="block text-[10px] text-gold font-semibold mb-1">Size 11</span><input type="number" min="0" step="1" id="editStock_11" oninput="updateEditStockTotal()" class="w-full bg-[#0A0A0A] text-[#F7F4EB] border border-[#D4AF37]/30 rounded-lg px-2 py-2 text-xs focus:border-[#D4AF37] focus:outline-none"></label>
+                </div>
+                <div class="pt-2 flex justify-end space-x-3">
+                    <button type="button" onclick="closeModal('editStockModal')" class="px-4 py-2 rounded-xl bg-obsidian border border-gray-700 text-gray-400">Cancel</button>
+                    <button type="button" onclick="saveEditStock()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-gold-dark to-gold text-obsidian font-bold hover:brightness-110">Save Stock</button>
+                </div>
             </div>
         </div>
 
@@ -4448,22 +4729,150 @@
             saveOrdersData();
         })();
 
-        // STOCK LEVELS - the admin grid is driven by the LIVE storefront catalog
-        // (PRODUCTS, ~50 slippers + shoes incl. owner-added models). Only stock
-        // counts are stored here; every catalog item defaults to 10 pairs until
-        // the owner edits it (persisted across sessions).
+        // STOCK LEVELS (per-size, sizes 6-11) - the admin grid is driven by the LIVE
+        // storefront catalog (PRODUCTS, incl. owner-added models). Stock is tracked
+        // PER SIZE (6-11) and the overall total is always the sum of per-size counts.
+        // Legacy total-only "bfStockLevels" data is migrated into per-size maps.
         const DEFAULT_STOCK = 10;
+        const STANDARD_SIZES = [6, 7, 8, 9, 10, 11];
+        const DEFAULT_STOCK_PER_SIZE = 10;
         let stockLevels = {};
+        let sizeStockLevels = {};
         try { stockLevels = JSON.parse(localStorage.getItem('bfStockLevels') || '{}'); } catch (err) { stockLevels = {}; }
+        try { sizeStockLevels = JSON.parse(localStorage.getItem('bfSizeStockLevels') || '{}'); } catch (err) { sizeStockLevels = {}; }
+
+        function normalizeSizeStock(raw, fallbackTotal) {
+            const out = {};
+            const hasRaw = raw && typeof raw === 'object' && !Array.isArray(raw);
+            let hasAny = false;
+            STANDARD_SIZES.forEach(sz => {
+                const k = String(sz);
+                if (hasRaw && Object.prototype.hasOwnProperty.call(raw, k)) {
+                    const n = parseInt(raw[k], 10);
+                    out[k] = (Number.isFinite(n) && n >= 0) ? n : 0;
+                    hasAny = true;
+                } else if (hasRaw && Object.prototype.hasOwnProperty.call(raw, sz)) {
+                    const n = parseInt(raw[sz], 10);
+                    out[k] = (Number.isFinite(n) && n >= 0) ? n : 0;
+                    hasAny = true;
+                } else {
+                    out[k] = null;
+                }
+            });
+            if (hasAny) {
+                STANDARD_SIZES.forEach(sz => { const k = String(sz); if (out[k] === null) out[k] = 0; });
+                return out;
+            }
+            const total = (typeof fallbackTotal === 'number' && Number.isFinite(fallbackTotal) && fallbackTotal >= 0)
+                ? Math.floor(fallbackTotal)
+                : (DEFAULT_STOCK_PER_SIZE * STANDARD_SIZES.length);
+            // Migrate a legacy total by distributing evenly across 6-11 so the sum stays exact.
+            const base = Math.floor(total / STANDARD_SIZES.length);
+            let rem = total - (base * STANDARD_SIZES.length);
+            const order = [8, 9, 7, 10, 6, 11];
+            const dist = {};
+            STANDARD_SIZES.forEach(sz => { dist[String(sz)] = base; });
+            for (let i = 0; i < order.length && rem > 0; i++) { dist[String(order[i])] += 1; rem--; }
+            STANDARD_SIZES.forEach(sz => { out[String(sz)] = dist[String(sz)]; });
+            return out;
+        }
+
+        function totalFromSizeStock(map) {
+            const m = normalizeSizeStock(map, 0);
+            return STANDARD_SIZES.reduce((sum, sz) => sum + (parseInt(m[String(sz)], 10) || 0), 0);
+        }
 
         function saveStockLevels() {
-            try { localStorage.setItem('bfStockLevels', JSON.stringify(stockLevels)); }
-            catch (err) { /* storage full - stock edits stay live for this session */ }
+            try { localStorage.setItem('bfStockLevels', JSON.stringify(stockLevels)); } catch (err) { /* storage full */ }
+            try { localStorage.setItem('bfSizeStockLevels', JSON.stringify(sizeStockLevels)); } catch (err) { /* storage full */ }
+        }
+
+        function getSizeStockMap(productId, fallbackTotal) {
+            const existing = sizeStockLevels[productId];
+            if (existing && typeof existing === 'object') {
+                const norm = normalizeSizeStock(existing, fallbackTotal);
+                // self-heal stored shape
+                sizeStockLevels[productId] = norm;
+                const total = totalFromSizeStock(norm);
+                stockLevels[productId] = total;
+                return { ...norm };
+            }
+            // migrate from legacy total (bfStockLevels) or product.stock or provided fallback
+            let legacy = fallbackTotal;
+            if (!(typeof legacy === 'number' && Number.isFinite(legacy) && legacy >= 0)) {
+                const s = stockLevels[productId];
+                if (typeof s === 'number' && Number.isFinite(s) && s >= 0) legacy = s;
+            }
+            if (!(typeof legacy === 'number' && Number.isFinite(legacy) && legacy >= 0)) {
+                const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x => x && x.id === productId) : null;
+                if (p && typeof p.stock === 'number' && Number.isFinite(p.stock) && p.stock >= 0) legacy = p.stock;
+                else if (p && p.sizeStock && typeof p.sizeStock === 'object') {
+                    const normP = normalizeSizeStock(p.sizeStock, undefined);
+                    sizeStockLevels[productId] = normP;
+                    stockLevels[productId] = totalFromSizeStock(normP);
+                    return { ...normP };
+                }
+            }
+            const norm = normalizeSizeStock(null, legacy);
+            sizeStockLevels[productId] = norm;
+            stockLevels[productId] = totalFromSizeStock(norm);
+            return { ...norm };
         }
 
         function getStock(productId) {
-            const s = stockLevels[productId];
-            return (typeof s === 'number' && s >= 0) ? s : DEFAULT_STOCK;
+            const map = getSizeStockMap(productId);
+            return totalFromSizeStock(map);
+        }
+
+        function getSizeStock(productId, size) {
+            const map = getSizeStockMap(productId);
+            const n = parseInt(map[String(size)], 10);
+            return (Number.isFinite(n) && n >= 0) ? n : 0;
+        }
+
+        function setSizeStockMap(productId, map, opts) {
+            const norm = normalizeSizeStock(map, 0);
+            sizeStockLevels[productId] = norm;
+            stockLevels[productId] = totalFromSizeStock(norm);
+            // keep live product object in sync too
+            if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) {
+                const p = PRODUCTS.find(x => x && x.id === productId);
+                if (p) { p.sizeStock = { ...norm }; p.stock = stockLevels[productId]; p.sizes = STANDARD_SIZES.slice(); }
+            }
+            if (typeof DYNAMIC_PRODUCTS !== 'undefined' && Array.isArray(DYNAMIC_PRODUCTS)) {
+                const dp = DYNAMIC_PRODUCTS.find(x => x && x.id === productId);
+                if (dp) { dp.sizeStock = { ...norm }; dp.stock = stockLevels[productId]; dp.sizes = STANDARD_SIZES.slice(); try { localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); } catch (e) {} }
+            }
+            saveStockLevels();
+            if (!opts || !opts.silent) document.dispatchEvent(new CustomEvent('bfStockChanged', { detail: { id: productId } }));
+            return norm;
+        }
+
+        function ensureSizeStockForProduct(product) {
+            if (!product || !product.id) return null;
+            // standardize sizes on product
+            product.sizes = STANDARD_SIZES.slice();
+            const fallback = (typeof product.stock === 'number' && Number.isFinite(product.stock) && product.stock >= 0) ? product.stock : undefined;
+            const map = (product.sizeStock && typeof product.sizeStock === 'object')
+                ? normalizeSizeStock(product.sizeStock, fallback)
+                : getSizeStockMap(product.id, fallback);
+            sizeStockLevels[product.id] = normalizeSizeStock(map, fallback);
+            stockLevels[product.id] = totalFromSizeStock(sizeStockLevels[product.id]);
+            product.sizeStock = { ...sizeStockLevels[product.id] };
+            product.stock = stockLevels[product.id];
+            return product.sizeStock;
+        }
+
+        function migrateAllSizeStocks() {
+            if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) {
+                PRODUCTS.forEach(p => ensureSizeStockForProduct(p));
+            }
+            // also migrate any stored dynamic products that might not be in PRODUCTS yet
+            if (typeof DYNAMIC_PRODUCTS !== 'undefined' && Array.isArray(DYNAMIC_PRODUCTS)) {
+                DYNAMIC_PRODUCTS.forEach(p => ensureSizeStockForProduct(p));
+                try { localStorage.setItem('bfDynamicProducts', JSON.stringify(DYNAMIC_PRODUCTS)); } catch (e) {}
+            }
+            saveStockLevels();
         }
 
 
@@ -4696,6 +5105,7 @@
 
         // INITIALIZE DASHBOARD (lazy - first open)
         function initAdminDashboard() {
+            migrateAllSizeStocks();
             startLiveClock();
             renderOrdersTable(ordersData);
             syncOrdersFromBackend();   // instant local paint + live backend merge
@@ -5099,7 +5509,13 @@
             const firstEntry = chipsEntries && chipsEntries.length ? chipsEntries[0] : null;
             const imgSrc = firstEntry ? firstEntry.src : p.image;
             const stock = getStock(p.id);
+            const sizeMap = (typeof getSizeStockMap === 'function') ? getSizeStockMap(p.id) : {};
             const category = p.category === 'shoes' ? 'Shoes' : 'Slippers';
+            const sizeChips = (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).map(sz => {
+                const q = parseInt(sizeMap[String(sz)], 10) || 0;
+                const oos = q <= 0;
+                return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[9px] ${oos ? 'border-red-500/30 text-red-300 bg-red-500/10' : 'border-emerald-500/20 text-emerald-300 bg-emerald-500/5'}"><span class="text-gold/90">${sz}</span><span class="font-semibold">${q}</span></span>`;
+            }).join('');
 
             return `
                     <div data-pid="${bfEsc(p.id)}" class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover:border-gold/50 transition-all">
@@ -5112,7 +5528,11 @@
                             <h4 class="font-serif font-bold text-sm text-gray-100">${bfEsc(p.name)}</h4>
                             <div class="flex justify-between items-center text-xs">
                                 <span class="font-bold text-gold text-sm">₹${p.price.toLocaleString()}</span>
-                                <span class="text-gray-400">Stock: <strong class="${stock < 10 ? 'text-amber-400':'text-emerald-400'}">${stock} pairs</strong></span>
+                                <span class="text-gray-400">Total: <strong class="${stock < 10 ? 'text-amber-400':'text-emerald-400'}">${stock} pairs</strong></span>
+                            </div>
+                            <div class="rounded-lg border border-gold/10 bg-black/20 p-2">
+                                <p class="text-[9px] uppercase tracking-wider text-gold/80 mb-1.5">Stock by Size (6–11)</p>
+                                <div class="flex flex-wrap gap-1.5">${sizeChips}</div>
                             </div>
                             <div class="pt-2 border-t border-gold/10 flex flex-wrap justify-between items-center gap-x-2 gap-y-1">
                                 <span class="text-[10px] text-gray-500">ID: ${bfEsc(p.id)}</span>
@@ -5251,6 +5671,7 @@ function viewOrderDetails(orderId) {
 
         function openAddProductModal() {
             resetAdminAnglePreviews();
+            resetNewProdSizeStock();
             document.getElementById('addProductModal').classList.remove('hidden');
         }
 
@@ -5321,6 +5742,32 @@ function viewOrderDetails(orderId) {
             });
         }
 
+        function readNewProdSizeStock() {
+            const map = {};
+            (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).forEach(sz => {
+                const el = document.getElementById('newProdStock_' + sz);
+                const n = el ? parseInt(el.value, 10) : 0;
+                map[String(sz)] = (Number.isFinite(n) && n >= 0) ? n : 0;
+            });
+            return map;
+        }
+        function updateNewProdStockTotal() {
+            const map = readNewProdSizeStock();
+            const total = (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).reduce((sum, sz) => sum + (parseInt(map[String(sz)],10)||0), 0);
+            const totalEl = document.getElementById('newProdStockTotal');
+            if (totalEl) totalEl.textContent = String(total);
+            const hidden = document.getElementById('newProdStock');
+            if (hidden) hidden.value = String(total);
+            return { map, total };
+        }
+        function resetNewProdSizeStock() {
+            (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).forEach(sz => {
+                const el = document.getElementById('newProdStock_' + sz);
+                if (el) el.value = '0';
+            });
+            updateNewProdStockTotal();
+        }
+
         // 3-angle thumbnail switcher on catalog cards
         function setProductAngle(btn) {
             const card = btn.closest('.glass-card');
@@ -5343,6 +5790,7 @@ function viewOrderDetails(orderId) {
                 showToast('Add at least one angle image - upload a file or type its path');
                 return;
             }
+            const sizeStockDraft = updateNewProdStockTotal();
             const newP = {
                 // Fully dynamic reference ID: unique even if two models are added in
                 // the same millisecond - no manual hardcoding anywhere in the flow
@@ -5350,17 +5798,16 @@ function viewOrderDetails(orderId) {
                 name: document.getElementById('newProdName').value,
                 category: document.getElementById('newProdCat').value,
                 price: parseInt(document.getElementById('newProdPrice').value),
-                stock: parseInt(document.getElementById('newProdStock').value),
+                stock: sizeStockDraft.total,
+                sizeStock: sizeStockDraft.map,
                 img: front || side || top,  // card default: Front view (or first available angle)
                 imgFront: front,
                 imgSide: side,
                 imgTop: top
             };
 
-            // Register the owner's stock count (persisted with the catalog sync)
-            stockLevels[newP.id] = isNaN(newP.stock) ? DEFAULT_STOCK : newP.stock;
-            saveStockLevels();
-            document.dispatchEvent(new CustomEvent('bfStockChanged', { detail: { id: newP.id } }));
+            // Register the owner's per-size stock (total auto-synced as sum)
+            setSizeStockMap(newP.id, newP.sizeStock, { silent: false });
 
             // ===== Register on the STOREFRONT =====
             // Unshifting into PRODUCTS instantly leads New Arrivals ("all"), the home
@@ -5391,6 +5838,8 @@ function viewOrderDetails(orderId) {
                 images: imgs,
                 description: 'Handpicked by the boutique owner - fresh addition to the collection.',
                 sizes: [6, 7, 8, 9, 10, 11],
+                stock: sizeStockDraft.total,
+                sizeStock: { ...sizeStockDraft.map },
                 imgFront: newP.imgFront,
                 imgSide: newP.imgSide,
                 imgTop: newP.imgTop
@@ -5549,20 +5998,50 @@ function getDeletedProductIds() {
                 });
         }
 
+        function readEditStockMap() {
+            const map = {};
+            (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).forEach(sz => {
+                const el = document.getElementById('editStock_' + sz);
+                const n = el ? parseInt(el.value, 10) : 0;
+                map[String(sz)] = (Number.isFinite(n) && n >= 0) ? n : 0;
+            });
+            return map;
+        }
+        function updateEditStockTotal() {
+            const map = readEditStockMap();
+            const total = (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).reduce((sum, sz) => sum + (parseInt(map[String(sz)],10)||0), 0);
+            const el = document.getElementById('editStockTotal');
+            if (el) el.textContent = String(total);
+            return { map, total };
+        }
         function quickEditStock(id) {
-            const newStock = prompt("Enter updated stock count for ID " + id + ":");
-            if(newStock !== null) {
-                const prod = PRODUCTS.find(p => p.id === id);
-                if(prod) {
-                    const parsed = parseInt(newStock);
-                    stockLevels[id] = isNaN(parsed) ? getStock(id) : parsed;
-                    saveStockLevels();
-                    // LIVE STOREFRONT SYNC: refresh the customer-facing stock badges instantly
-                    document.dispatchEvent(new CustomEvent('bfStockChanged', { detail: { id } }));
-                    renderProductsGrid();
-                    showToast(`Stock updated for ${id}: ${stockLevels[id]} pairs`);
+            const prod = (typeof findProductAnywhere === 'function') ? findProductAnywhere(id) : (PRODUCTS.find(p => p.id === id));
+            if (!prod) return;
+            const map = (typeof getSizeStockMap === 'function') ? getSizeStockMap(id) : normalizeSizeStock(null, getStock(id));
+            document.getElementById('editStockProductId').value = id;
+            document.getElementById('editStockProductLabel').textContent = (prod.name || id) + ' (' + id + ')';
+            (typeof STANDARD_SIZES !== 'undefined' ? STANDARD_SIZES : [6,7,8,9,10,11]).forEach(sz => {
+                const el = document.getElementById('editStock_' + sz);
+                if (el) el.value = String(parseInt(map[String(sz)], 10) || 0);
+            });
+            updateEditStockTotal();
+            document.getElementById('editStockModal').classList.remove('hidden');
+        }
+        function saveEditStock() {
+            const id = document.getElementById('editStockProductId').value;
+            if (!id) return;
+            const { map, total } = updateEditStockTotal();
+            setSizeStockMap(id, map, { silent: false });
+            renderProductsGrid();
+            closeModal('editStockModal');
+            // sync backend product record (fire-and-forget) so stock fields persist across devices
+            try {
+                const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x => x && x.id === id) : null;
+                if (p && typeof postProductToBackend === 'function' && typeof backendEnabled === 'function' && backendEnabled()) {
+                    postProductToBackend(p);
                 }
-            }
+            } catch (e) {}
+            showToast(`Stock updated for ${id}: ${total} pairs total (sizes 6–11 saved)`);
         }
 
         function filterOrdersTable() {

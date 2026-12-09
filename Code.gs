@@ -45,7 +45,7 @@
  */
 
 /** Header definitions — single source of truth for all sheets. */
-var PRODUCTS_HEADER = ['id', 'title', 'category', 'price', 'image', 'description', 'stock'];
+var PRODUCTS_HEADER = ['id', 'title', 'category', 'price', 'image', 'description', 'stock', 'sizeStock'];
 var ORDERS_HEADER = ['id', 'name', 'mobile', 'items', 'size', 'color', 'price', 'address', 'status', 'source', 'paymentMode'];
 var TOKENS_HEADER = ['Token', 'Timestamp'];
 // Intended live spreadsheet (user-facing): "BasicFootgear_app".
@@ -591,9 +591,12 @@ function doGet(e) {
     rows = readRows_(sheet, PRODUCTS_HEADER.length);
     for (i = 0; i < rows.length; i++) {
       if (String(rows[i][0]) === wantId) {
+        var sizeStockVal = rows[i][7];
+        if (typeof sizeStockVal === 'string') { try { sizeStockVal = JSON.parse(sizeStockVal); } catch (e) {} }
         return jsonOut_({
           id: rows[i][0], title: rows[i][1], category: rows[i][2], price: rows[i][3],
-          image: rows[i][4], description: rows[i][5], stock: rows[i][6]
+          image: rows[i][4], description: rows[i][5], stock: rows[i][6],
+          sizeStock: (sizeStockVal && typeof sizeStockVal === 'object') ? sizeStockVal : undefined
         });
       }
     }
@@ -640,9 +643,12 @@ function doGet(e) {
   rows = readRows_(sheet, PRODUCTS_HEADER.length);
   out = [];
   for (i = 0; i < rows.length; i++) {
+    var ss = rows[i][7];
+    if (typeof ss === 'string') { try { ss = JSON.parse(ss); } catch (e2) { ss = undefined; } }
     out.push({
       id: rows[i][0], title: rows[i][1], category: rows[i][2], price: rows[i][3],
-      image: rows[i][4], description: rows[i][5], stock: rows[i][6]
+      image: rows[i][4], description: rows[i][5], stock: rows[i][6],
+      sizeStock: (ss && typeof ss === 'object') ? ss : undefined
     });
   }
   return jsonOut_(out);
@@ -765,10 +771,35 @@ if (type === 'push') {
 
     // default: product save (type === 'product')
     var productsSheet = getSheet_('Products', PRODUCTS_HEADER);
+    // Ensure sizeStock header exists for older sheets (backward compatible)
+    try {
+      var lastCol = productsSheet.getLastColumn();
+      if (lastCol < PRODUCTS_HEADER.length) {
+        productsSheet.getRange(1, lastCol + 1, 1, PRODUCTS_HEADER.length - lastCol).setValues([PRODUCTS_HEADER.slice(lastCol)]);
+      } else {
+        var hdr = productsSheet.getRange(1, 1, 1, PRODUCTS_HEADER.length).getValues()[0];
+        if (String(hdr[7] || '').trim() !== 'sizeStock') {
+          productsSheet.getRange(1, PRODUCTS_HEADER.length).setValue('sizeStock');
+        }
+      }
+    } catch (eHdr) {}
+    var sizeStockCell = '';
+    if (d.sizeStock && typeof d.sizeStock === 'object') {
+      try { sizeStockCell = JSON.stringify(d.sizeStock); } catch (eSS) { sizeStockCell = ''; }
+    } else if (typeof d.sizeStock === 'string') {
+      sizeStockCell = d.sizeStock;
+    }
+    // If total stock missing but sizeStock present, compute total server-side for consistency.
+    var stockCell = (d.stock != null ? d.stock : '');
+    if ((stockCell === '' || stockCell === null) && d.sizeStock && typeof d.sizeStock === 'object') {
+      var sum = 0; ['6','7','8','9','10','11'].forEach(function(k){ var n = parseInt(d.sizeStock[k], 10); if (isFinite(n) && n > 0) sum += n; });
+      stockCell = sum;
+    }
     upsertRow_(productsSheet, PRODUCTS_HEADER, [
       d.id || '', d.title || d.name || '', d.category || '',
       d.price != null ? d.price : '', d.image || '',
-      d.description || '', d.stock != null ? d.stock : ''
+      d.description || '', stockCell,
+      sizeStockCell
     ]);
     return jsonOut_({ status: 'saved' });
   } catch (err) {
